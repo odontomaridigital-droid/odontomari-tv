@@ -262,7 +262,7 @@ const loadWx = async () => {
 loadWx(); setInterval(loadWx, 20*60*1000);
 
 /* ---------- notícias (RSS via rss2json) ---------- */
-const RUINS = /(morre|morr[ei]|mort[eoa]s?\b|óbito|luto|explos|acident|batida|colis|capot|atropel|crime|crimin|assassin|homic|tiro|baleado|esfaque|pres[oa]s?\b|prisão|polícia|polici|violên|tragéd|incênd|desastre|vítima|guerra|ataque|bomba|estupr|sequestr|roub|furt|tráfico|droga|suicíd|ferid|afog|desapare|enchente|deslizamento|terremoto|epidemia|surto)/i;
+const RUINS = /(morre|morr[ei]|mort[eoa]s?\b|óbito|luto|explos|acident|batida|colis|capot|atropel|crime|crimin|assassin|homic|tiro|baleado|esfaque|pres[oa]s?\b|prisão|polícia|polici|violên|tragéd|incênd|desastre|vítima|guerra|ataque|bomba|estupr|sequestr|roub|furt|tráfico|droga|suicíd|ferid|afog|desapare|enchente|deslizamento|terremoto|epidemia|surto|temporal|temporais|alerta|defesa civil|lula|bolsonaro|stf|supremo|congresso|senado|câmara|deput|senador|vereador|governador|prefeit|ministr|presiden|eleiç|eleito|partido|governo|justiça|tribunal|juiz|operação|investig|corrup|denúnc|fraude|golpe|cpi|impost|fiscal)/i;
 const boa = t => !RUINS.test(t || '');
 const setTicker = items => {
   const run = $('run');
@@ -290,7 +290,7 @@ const pickImg = it => it.enclosure?.link || it.thumbnail || ((it.description||''
 const loadFoto = async () => {
   try {
     const j = await (await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(CONFIG.feedComFoto))).json();
-    const list = (j.items||[]).filter(it => it.title && boa(it.title + ' ' + (it.description||'').slice(0,300))).map(it => ({t: it.title.trim(), img: pickImg(it), au: it.author||''})).filter(n => n.img).slice(0, 15);
+    const list = (j.items||[]).filter(it => it.title && boa(it.title + ' ' + (it.description||'').slice(0,300))).map(it => ({t: it.title.trim(), img: pickImg(it), au: it.author||''})).filter(n => n.img && !/logo|\.svg|ebc\.png|placeholder|default/i.test(n.img)).slice(0, 15);
     if (list.length) fotoNews = list;
   } catch (e) {}
 };
@@ -301,7 +301,7 @@ const fillNews = el => {
   const n = fotoNews[newsIdx++ % fotoNews.length];
   box.classList.toggle('noimg', !n.img);
   box.querySelector('img')?.remove();
-  if (n.img) { const im = new Image(); im.src = n.img; im.onerror = () => { im.remove(); box.classList.add('noimg'); }; box.prepend(im); }
+  if (n.img) { const im = new Image(); im.onload = () => { if (im.naturalWidth < 400) { im.remove(); box.classList.add('noimg'); } }; im.src = n.img; im.onerror = () => { im.remove(); box.classList.add('noimg'); }; box.prepend(im); }
   box.querySelector('h1').textContent = n.t;
   box.querySelector('.cr').textContent = 'Fonte: Agência Brasil' + (n.au ? ' · ' + n.au : '') + ' · Licença CC BY';
   return true;
