@@ -1,0 +1,42 @@
+{
+  "atualizado_em": "2026-12-12T19:20:00-03:00",
+  "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela.",
+  "itens": [
+    { "tipo": "card", "tag": "Boas festas", "titulo": "A equipe Odontomari deseja um Natal cheio de sorrisos",
+      "texto": "Obrigada pela confiança neste ano. Que 2027 chegue com saúde, alegria e muitos motivos para sorrir.",
+      "arte": "calendario", "fundo": "vermelho", "de": "2026-12-12", "ate": "2026-12-31" },
+
+    { "tipo": "card", "tag": "Você sabia?", "titulo": "Por que a nossa cidade se chama Americana?",
+      "texto": "Depois da Guerra Civil dos Estados Unidos, famílias norte-americanas se mudaram para a região. A vila ficou conhecida como \"Vila dos Americanos\" e o nome pegou.",
+      "arte": "lampada", "fundo": "vermelho", "ate": "2026-12-26" },
+
+    { "tipo": "card", "tag": "Curiosidade", "titulo": "O polvo tem três corações",
+      "texto": "Dois deles bombeiam sangue para as brânquias e o terceiro leva o sangue para o resto do corpo. E o sangue dele é azul!",
+      "arte": "lampada", "fundo": "cinza", "ate": "2026-12-26" },
+
+    { "tipo": "card", "tag": "Mito ou verdade?", "titulo": "Dá para ver a Muralha da China do espaço a olho nu?",
+      "texto": "Mito! Ela é muito comprida, mas estreita demais e da mesma cor do terreno. Os próprios astronautas dizem que não conseguem enxergá-la sem ajuda.",
+      "arte": "quiz", "fundo": "vermelho", "ate": "2026-12-26" },
+
+    { "tipo": "card", "tag": "Mito ou verdade?", "titulo": "A banana é uma fruta do tipo baga, e o morango não?",
+      "texto": "Verdade! Para a botânica, a banana é uma baga. Já o morango não é, porque as \"sementinhas\" de fora é que são os frutos de verdade.",
+      "arte": "prato", "fundo": "cinza", "ate": "2026-12-26" },
+
+    { "tipo": "card", "tag": "Pets", "titulo": "O focinho do cachorro é como uma impressão digital",
+      "texto": "As marquinhas do nariz de cada cão formam um desenho único. Não existem dois focinhos iguais.",
+      "arte": "pata", "fundo": "vermelho", "ate": "2026-12-26" },
+
+    { "tipo": "card", "tag": "Pets", "titulo": "Gatos dormem de 12 a 16 horas por dia",
+      "texto": "Eles guardam energia para os momentos de caça e brincadeira, que costumam acontecer no começo da manhã e no fim da tarde.",
+      "arte": "pata", "fundo": "cinza", "ate": "2026-12-26" },
+
+    { "tipo": "card", "tag": "Esporte", "titulo": "Quanto corre um jogador de futebol?",
+      "texto": "Em uma partida, um meio-campista costuma percorrer de 10 a 12 quilômetros. É como dar 25 voltas numa pista de atletismo.",
+      "arte": "bola", "fundo": "vermelho", "ate": "2026-12-26" }
+  ],
+  "aguardando_aprovacao": [
+    { "tipo": "card", "tag": "Você sabia?", "titulo": "O esmalte é a parte mais dura do corpo humano",
+      "texto": "Ele é mais duro que os ossos. Mas não se regenera sozinho, por isso cuidar dele todos os dias faz tanta diferença.",
+      "arte": "dente", "fundo": "cinza", "saude": true, "aprovado": false }
+  ]
+}
