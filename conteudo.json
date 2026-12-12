@@ -1,6 +1,6 @@
 {
   "atualizado_em": "2026-12-12T19:30:00-03:00",
-  "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA).",
+  "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
       "tipo": "card",
@@ -106,5 +106,18 @@
       "saude": true,
       "aprovado": false
     }
+  ],
+  "aprovados_saude": [],
+  "pendentes_fixos_saude": [
+    "card-escovacao",
+    "card-fio-dental",
+    "card-gengiva",
+    "card-6-meses",
+    "imagens/01-escovacao.jpg",
+    "imagens/02-fio-dental.jpg",
+    "imagens/03-gengiva.jpg",
+    "imagens/04-carie.jpg",
+    "imagens/05-retorno.jpg",
+    "imagens/06-canal.jpg"
   ]
 }

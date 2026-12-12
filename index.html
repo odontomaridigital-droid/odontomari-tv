@@ -148,7 +148,7 @@ const CONFIG = {
   // Mensagens da clínica que aparecem entre as notícias no rodapé
   recados: [
     'Agende sua avaliação na recepção',
-    'Troque sua escova de dentes a cada 3 meses',
+    'Siga a gente no Instagram: @draodontomari',
     'Odontomari · Semeando Sorrisos'
   ],
 
@@ -175,9 +175,9 @@ const CONFIG = {
   */
   playlist: [
     { tipo:'boasvindas' },
-    { tipo:'card', tag:'Dica de saúde', titulo:'Escove os dentes por 2 minutos, 3 vezes ao dia',
+    { tipo:'card', saude:true, id:'card-escovacao', tag:'Dica de saúde', titulo:'Escove os dentes por 2 minutos, 3 vezes ao dia',
       texto:'Use creme dental com flúor e não esqueça a língua. Escovar com calma vale mais do que escovar com força.', arte:'escova', fundo:'vermelho' },
-    { tipo:'card', tag:'Você sabia?', titulo:'O fio dental limpa onde a escova não alcança',
+    { tipo:'card', saude:true, id:'card-fio-dental', tag:'Você sabia?', titulo:'O fio dental limpa onde a escova não alcança',
       texto:'Passe o fio todos os dias, de preferência antes de dormir, para proteger as gengivas e evitar cáries entre os dentes.', arte:'fio', fundo:'cinza' },
     { tipo:'noticia' },
     { tipo:'avaliacao' },
@@ -187,9 +187,9 @@ const CONFIG = {
       texto:'O que foi planejado no computador ganha forma nas nossas próprias impressoras 3D, com precisão e sem depender de terceiros.', foto:'impressora' },
     { tipo:'card', tag:'Fluxo digital', titulo:'Do escaneamento à peça pronta',
       texto:'Escaneamos, planejamos no computador e produzimos aqui dentro. Você acompanha cada etapa na tela.', arte:'fluxo', fundo:'vermelho' },
-    { tipo:'card', tag:'Atenção', titulo:'Gengiva sangrando ao escovar?',
+    { tipo:'card', saude:true, id:'card-gengiva', tag:'Atenção', titulo:'Gengiva sangrando ao escovar?',
       texto:'Sangramento é um sinal de alerta. Converse com nossa equipe para uma avaliação.', arte:'gengiva', fundo:'vermelho' },
-    { tipo:'card', tag:'Prevenção', titulo:'Visite o dentista pelo menos a cada 6 meses',
+    { tipo:'card', saude:true, id:'card-6-meses', tag:'Prevenção', titulo:'Visite o dentista pelo menos a cada 6 meses',
       texto:'Consultas regulares encontram problemas cedo, quando o tratamento é mais simples.', arte:'dente', fundo:'cinza' },
     { tipo:'noticia' },
     // { tipo:'video', src:'videos/clinica1.mp4' },
@@ -328,7 +328,7 @@ const init = async () => {
   let midia = [];
   try { const r = await fetch(CONFIG.midiaAutomatica + '?t=' + Date.now()); if (r.ok) { const txt = await r.text(); midiaAtual = txt; midia = JSON.parse(txt); } } catch (e) {}
   // conteúdo automático do robô (GitHub), com cópia guardada para quando a internet cair
-  let extras = [];
+  let extras = [], aprovados = new Set();
   try {
     let txt = null;
     try { const r = await fetch(CONFIG.conteudoOnline + '?t=' + Date.now(), {cache:'no-store'}); if (r.ok) txt = await r.text(); } catch (e) {}
@@ -336,15 +336,19 @@ const init = async () => {
     else { try { txt = localStorage.getItem('tvConteudo'); } catch (e) {} }
     conteudoAtual = txt;
     if (txt) {
+      aprovados = new Set(JSON.parse(txt).aprovados_saude || []);
       const hoje = new Date().toLocaleDateString('sv-SE');
       extras = (JSON.parse(txt).itens || []).filter(it =>
         it && (it.tipo === 'card' || ((it.tipo === 'imagem' || it.tipo === 'video') && typeof it.src === 'string' &&
                it.src.startsWith('https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@'))) &&
         (!it.de || it.de <= hoje) && (!it.ate || it.ate >= hoje) &&
-        (!it.saude || it.aprovado === true)).map(it => it.tipo === 'card' ? it : {tipo: it.tipo, src: it.src});
+        (!it.saude || it.aprovado === true || aprovados.has(it.id))).map(it => it.tipo === 'card' ? it : {tipo: it.tipo, src: it.src});
     }
   } catch (e) { extras = []; }
-  const base = CONFIG.playlist.concat(extras);
+  // Saúde só entra com aprovação da Dra. Marinalva (lista "aprovados_saude" no conteudo.json).
+  // As imagens da pasta "imagens" são todas de saúde: só aparecem se aprovadas pelo nome do arquivo.
+  const base = CONFIG.playlist.filter(it => !it.saude || aprovados.has(it.id)).concat(extras);
+  midia = midia.filter(m => !String(m.src).startsWith('imagens/') || aprovados.has(decodeURIComponent(m.src)));
   // intercala: 2 itens da playlist, 1 vídeo/imagem
   let m = 0;
   base.forEach((it, i) => { plan.push(it); if (i % 2 === 1 && m < midia.length) plan.push(midia[m++]); });
