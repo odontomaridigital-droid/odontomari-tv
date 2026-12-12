@@ -9,3 +9,4 @@ Conteúdo da TV da sala de espera da Odontomari (tv.odontomari.com.br).
   - `aguardando_aprovacao`: itens de saúde que ainda não foram aprovados; não aparecem na tela.
 - `listar.php` – lista os vídeos e imagens das pastas do cPanel.
 - `midia/` – backup dos vídeos, imagens e fotos que estão no cPanel, e da página antiga.
+- `videos-auto/` – vídeos animados curtos feitos pelo robô com `gerador/gerar_video.py` (modelos: mito_verdade, voce_sabia, contagem). A TV toca esses vídeos pelo jsDelivr, com o endereço fixado no commit.

@@ -336,9 +336,10 @@ const init = async () => {
     if (txt) {
       const hoje = new Date().toLocaleDateString('sv-SE');
       extras = (JSON.parse(txt).itens || []).filter(it =>
-        it && (it.tipo === 'card' || (it.tipo === 'imagem' && it.src)) &&
+        it && (it.tipo === 'card' || ((it.tipo === 'imagem' || it.tipo === 'video') && typeof it.src === 'string' &&
+               it.src.startsWith('https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@'))) &&
         (!it.de || it.de <= hoje) && (!it.ate || it.ate >= hoje) &&
-        (!it.saude || it.aprovado === true));
+        (!it.saude || it.aprovado === true)).map(it => it.tipo === 'card' ? it : {tipo: it.tipo, src: it.src});
     }
   } catch (e) { extras = []; }
   const base = CONFIG.playlist.concat(extras);
