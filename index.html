@@ -262,6 +262,8 @@ const loadWx = async () => {
 loadWx(); setInterval(loadWx, 20*60*1000);
 
 /* ---------- notícias (RSS via rss2json) ---------- */
+const RUINS = /(morre|morr[ei]|mort[eoa]s?\b|óbito|luto|explos|acident|batida|colis|capot|atropel|crime|crimin|assassin|homic|tiro|baleado|esfaque|pres[oa]s?\b|prisão|polícia|polici|violên|tragéd|incênd|desastre|vítima|guerra|ataque|bomba|estupr|sequestr|roub|furt|tráfico|droga|suicíd|ferid|afog|desapare|enchente|deslizamento|terremoto|epidemia|surto)/i;
+const boa = t => !RUINS.test(t || '');
 const setTicker = items => {
   const run = $('run');
   const rec = CONFIG.recados.map(r => `<em>${esc(r)}</em>`);
@@ -278,7 +280,7 @@ const loadNews = async () => {
   for (const f of CONFIG.feeds) {
     try {
       const j = await (await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(f))).json();
-      (j.items || []).slice(0, 8).forEach(it => it.title && all.push(it.title.trim()));
+      (j.items || []).filter(it => it.title && boa(it.title + ' ' + (it.description||'').slice(0,300))).slice(0, 8).forEach(it => all.push(it.title.trim()));
     } catch (e) {}
   }
   setTicker([...new Set(all)]);
@@ -288,7 +290,7 @@ const pickImg = it => it.enclosure?.link || it.thumbnail || ((it.description||''
 const loadFoto = async () => {
   try {
     const j = await (await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(CONFIG.feedComFoto))).json();
-    const list = (j.items||[]).filter(it => it.title).slice(0, 15).map(it => ({t: it.title.trim(), img: pickImg(it), au: it.author||''}));
+    const list = (j.items||[]).filter(it => it.title && boa(it.title + ' ' + (it.description||'').slice(0,300))).map(it => ({t: it.title.trim(), img: pickImg(it), au: it.author||''})).filter(n => n.img).slice(0, 15);
     if (list.length) fotoNews = list;
   } catch (e) {}
 };
@@ -354,6 +356,10 @@ const init = async () => {
 };
 
 let cur = -1, timer;
+/* Som: TVs e navegadores só liberam áudio automático depois de um toque/tecla (ou com o
+   "Autoplay de vídeos" ligado no Fully Kiosk). Ao apertar qualquer tecla do controle, o som volta. */
+const liberaSom = () => { const v = document.querySelector('.slide.on video'); if (v && CONFIG.somNosVideos) { v.muted = false; v.play().catch(() => {}); } };
+['click','keydown','touchstart'].forEach(ev => addEventListener(ev, liberaSom));
 const pronto = v => new Promise(res => {
   if (v.readyState >= 3) return res(true);
   const ok = () => res(true); v.addEventListener('canplay', ok, {once:true});
