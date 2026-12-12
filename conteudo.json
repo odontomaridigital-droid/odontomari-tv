@@ -104,7 +104,9 @@
       "arte": "dente",
       "fundo": "cinza",
       "saude": true,
-      "aprovado": false
+      "aprovado": false,
+      "id": "robo-2026-12-12-esmalte",
+      "ate": "2026-12-31"
     }
   ],
   "aprovados_saude": [],

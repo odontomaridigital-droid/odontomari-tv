@@ -1,0 +1,144 @@
+<?php
+/* Página de aprovação da TV — Odontomari
+   Fica em tv.odontomari.com.br/aprovar (pasta protegida por senha no cPanel: "Privacidade de diretórios").
+   Lê o que está aguardando no conteudo.json do GitHub e grava as decisões em ../aprovacoes.json,
+   que a TV consulta a cada 5 minutos. */
+header('Content-Type: text/html; charset=utf-8');
+header('Cache-Control: no-store');
+header('X-Frame-Options: DENY');
+session_start();
+
+// Segurança: só funciona com a senha do cPanel ativa nesta pasta.
+$usuario = $_SERVER['REMOTE_USER'] ?? $_SERVER['PHP_AUTH_USER'] ?? $_SERVER['REDIRECT_REMOTE_USER'] ?? '';
+$protegida = $usuario !== '';
+
+const CONTEUDO = 'https://raw.githubusercontent.com/odontomaridigital-droid/odontomari-tv/main/conteudo.json';
+$arqAprov = __DIR__ . '/../aprovacoes.json';
+
+// Cards de saúde que já existiam na TV antes (estão dentro da página da TV)
+$FIXOS = [
+  'card-escovacao'  => ['tag'=>'Dica de saúde','titulo'=>'Escove os dentes por 2 minutos, 3 vezes ao dia','texto'=>'Use creme dental com flúor e não esqueça a língua. Escovar com calma vale mais do que escovar com força.'],
+  'card-fio-dental' => ['tag'=>'Você sabia?','titulo'=>'O fio dental limpa onde a escova não alcança','texto'=>'Passe o fio todos os dias, de preferência antes de dormir, para proteger as gengivas e evitar cáries entre os dentes.'],
+  'card-gengiva'    => ['tag'=>'Atenção','titulo'=>'Gengiva sangrando ao escovar?','texto'=>'Sangramento é um sinal de alerta. Converse com nossa equipe para uma avaliação.'],
+  'card-6-meses'    => ['tag'=>'Prevenção','titulo'=>'Visite o dentista pelo menos a cada 6 meses','texto'=>'Consultas regulares encontram problemas cedo, quando o tratamento é mais simples.'],
+];
+
+function baixa($url) {
+  $ctx = stream_context_create(['http'=>['timeout'=>10,'header'=>"User-Agent: odontomari-tv\r\n"]]);
+  $t = @file_get_contents($url . '?t=' . time(), false, $ctx);
+  if ($t === false && function_exists('curl_init')) {
+    $c = curl_init($url . '?t=' . time());
+    curl_setopt_array($c, [CURLOPT_RETURNTRANSFER=>true, CURLOPT_TIMEOUT=>10, CURLOPT_USERAGENT=>'odontomari-tv']);
+    $t = curl_exec($c); curl_close($c);
+  }
+  return $t ?: '';
+}
+function le_aprov($arq) {
+  $j = is_file($arq) ? json_decode(file_get_contents($arq), true) : null;
+  if (!is_array($j)) $j = [];
+  return ['aprovados'=>array_values($j['aprovados'] ?? []), 'recusados'=>array_values($j['recusados'] ?? []), 'historico'=>$j['historico'] ?? []];
+}
+function grava_aprov($arq, $id, $acao, $quem) {
+  $f = fopen($arq, 'c+'); if (!$f) return false;
+  flock($f, LOCK_EX);
+  $j = json_decode(stream_get_contents($f), true); if (!is_array($j)) $j = [];
+  $a = array_values(array_diff($j['aprovados'] ?? [], [$id]));
+  $r = array_values(array_diff($j['recusados'] ?? [], [$id]));
+  if ($acao === 'aprovar') $a[] = $id;
+  if ($acao === 'recusar') $r[] = $id;
+  $h = $j['historico'] ?? [];
+  array_unshift($h, ['id'=>$id, 'acao'=>$acao, 'quando'=>date('c')]);
+  $novo = ['aprovados'=>$a, 'recusados'=>$r, 'historico'=>array_slice($h, 0, 200)];
+  ftruncate($f, 0); rewind($f);
+  fwrite($f, json_encode($novo, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+  fflush($f); flock($f, LOCK_UN); fclose($f);
+  return true;
+}
+$e = function($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); };
+
+if (empty($_SESSION['tok'])) $_SESSION['tok'] = bin2hex(random_bytes(16));
+$msg = '';
+if ($protegida && $_SERVER['REQUEST_METHOD'] === 'POST') {
+  $id = preg_replace('/[^A-Za-z0-9._\/-]/', '', $_POST['id'] ?? '');
+  $acao = $_POST['acao'] ?? '';
+  if (hash_equals($_SESSION['tok'], $_POST['tok'] ?? '') && $id !== '' && in_array($acao, ['aprovar','recusar','desfazer'], true)) {
+    grava_aprov($arqAprov, $id, $acao, $usuario);
+    $msg = ['aprovar'=>'Aprovado. Aparece na TV em até 5 minutos.', 'recusar'=>'Recusado. Não vai para a TV.', 'desfazer'=>'Decisão desfeita. Voltou para a fila.'][$acao];
+  }
+  header('Location: ./?ok=' . urlencode($msg)); exit;
+}
+$msg = $_GET['ok'] ?? '';
+
+// Monta a lista
+$conteudo = json_decode(baixa(CONTEUDO), true) ?: [];
+$aprov = le_aprov($arqAprov);
+$decididos = array_merge($aprov['aprovados'], $aprov['recusados']);
+$hoje = (new DateTime('now', new DateTimeZone('America/Sao_Paulo')))->format('Y-m-d');
+$itens = [];
+foreach ($conteudo['aguardando_aprovacao'] ?? [] as $it) {
+  if (empty($it['id'])) continue;
+  if (!empty($it['ate']) && $it['ate'] < $hoje) continue;
+  $itens[] = ['id'=>$it['id'], 'tipo'=>'card', 'tag'=>$it['tag'] ?? '', 'titulo'=>$it['titulo'] ?? '', 'texto'=>$it['texto'] ?? '', 'origem'=>'Robô'];
+}
+foreach ($conteudo['pendentes_fixos_saude'] ?? [] as $id) {
+  if (isset($FIXOS[$id])) $itens[] = ['id'=>$id, 'tipo'=>'card', 'origem'=>'Card antigo da TV'] + $FIXOS[$id];
+  elseif (strpos($id, 'imagens/') === 0) $itens[] = ['id'=>$id, 'tipo'=>'imagem', 'src'=>'../' . $id, 'origem'=>'Imagem da pasta "imagens"'];
+}
+$pend = array_values(array_filter($itens, function($i) use ($decididos) { return !in_array($i['id'], $decididos, true); }));
+$feitos = array_values(array_filter($itens, function($i) use ($decididos) { return in_array($i['id'], $decididos, true); }));
+?><!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Aprovação da TV · Odontomari</title>
+<style>
+:root{--red:#b8121b;--ink:#1d1d1f;--mute:#6b6b70;--bg:#f6f6f7;--line:#e4e4e7;--ok:#1e7a3c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--red);color:#fff;padding:18px 16px}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;opacity:.9;font-size:14px}
+main{max-width:640px;margin:0 auto;padding:16px}
+.msg{background:#e8f5ec;color:var(--ok);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-weight:600}
+.aviso{background:#fff4e5;color:#8a4b00;border-radius:10px;padding:14px;line-height:1.5}
+h2{font-size:16px;margin:22px 0 10px}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.prev{display:grid;grid-template-columns:1fr 30%;min-height:150px}
+.prev .t{padding:14px}.prev .a{background:var(--red)}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+.prev h3{margin:8px 0 6px;font-size:18px;line-height:1.2}.prev p{margin:0;color:var(--mute);font-size:14px;line-height:1.4}
+.img{display:block;width:100%;height:auto;background:#000}
+.orig{font-size:12px;color:var(--mute);padding:8px 14px 0}
+.bt{display:flex;gap:10px;padding:12px 14px 14px}
+.bt form{flex:1}.bt button{width:100%;padding:13px;border-radius:10px;font-size:16px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.bt .sim{background:var(--ok);color:#fff;border-color:var(--ok)}
+.vazio{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mute)}
+.feito{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.feito b.s{color:var(--ok)}.feito b.n{color:var(--red)}.feito button{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
+</style></head><body>
+<header><h1>Aprovação da TV</h1><p>Odontomari · conteúdo de saúde para a sala de espera</p></header>
+<main>
+<?php if (!$protegida): ?>
+  <div class="aviso"><b>Página ainda sem senha.</b> Por segurança ela só funciona depois que a pasta <b>tv/aprovar</b> for protegida no cPanel, em "Privacidade de diretórios".</div>
+<?php else: ?>
+  <?php if ($msg): ?><div class="msg"><?= $e($msg) ?></div><?php endif; ?>
+  <h2><?= count($pend) ?> aguardando sua aprovação</h2>
+  <?php if (!$pend): ?><div class="vazio">Nada para aprovar agora.</div><?php endif; ?>
+  <?php foreach ($pend as $i): ?>
+    <div class="item">
+      <?php if ($i['tipo'] === 'imagem'): ?>
+        <img class="img" src="<?= $e($i['src']) ?>" alt="">
+      <?php else: ?>
+        <div class="prev"><div class="t"><span class="tag"><?= $e($i['tag']) ?></span><h3><?= $e($i['titulo']) ?></h3><p><?= $e($i['texto']) ?></p></div><div class="a"></div></div>
+      <?php endif; ?>
+      <div class="orig"><?= $e($i['origem']) ?></div>
+      <div class="bt">
+        <form method="post"><input type="hidden" name="tok" value="<?= $e($_SESSION['tok']) ?>"><input type="hidden" name="id" value="<?= $e($i['id']) ?>"><input type="hidden" name="acao" value="recusar"><button>✕ Recusar</button></form>
+        <form method="post"><input type="hidden" name="tok" value="<?= $e($_SESSION['tok']) ?>"><input type="hidden" name="id" value="<?= $e($i['id']) ?>"><input type="hidden" name="acao" value="aprovar"><button class="sim">✓ Aprovar</button></form>
+      </div>
+    </div>
+  <?php endforeach; ?>
+  <?php if ($feitos): ?>
+    <h2>Já decididos</h2>
+    <?php foreach ($feitos as $i): $ok = in_array($i['id'], $aprov['aprovados'], true); ?>
+      <div class="feito"><span><?= $ok ? '<b class="s">Aprovado</b>' : '<b class="n">Recusado</b>' ?> · <?= $e($i['tipo'] === 'imagem' ? basename($i['id']) : $i['titulo']) ?></span>
+        <form method="post"><input type="hidden" name="tok" value="<?= $e($_SESSION['tok']) ?>"><input type="hidden" name="id" value="<?= $e($i['id']) ?>"><input type="hidden" name="acao" value="desfazer"><button>Desfazer</button></form></div>
+    <?php endforeach; ?>
+  <?php endif; ?>
+<?php endif; ?>
+</main></body></html>

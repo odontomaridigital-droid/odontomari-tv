@@ -323,12 +323,14 @@ const build = s => {
   else el.innerHTML = `<div class="card"><div class="txt"><span class="tag">${esc(s.tag||'')}</span><h1>${esc(s.titulo||'')}</h1><p>${esc(s.texto||'')}</p></div>${s.foto&&FOTOS[s.foto]?`<div class="art foto" style="background-image:url(${FOTOS[s.foto]})"></div>`:`<div class="art ${s.fundo==='cinza'?'gray':''}">${ART[s.arte]||ART.dente}</div>`}</div>`;
   main.insertBefore(el, dots); return el;
 };
-let slides = [], plan = [], midiaAtual = null, conteudoAtual = null;
+let slides = [], plan = [], midiaAtual = null, conteudoAtual = null, aprovAtual = null;
 const init = async () => {
   let midia = [];
   try { const r = await fetch(CONFIG.midiaAutomatica + '?t=' + Date.now()); if (r.ok) { const txt = await r.text(); midiaAtual = txt; midia = JSON.parse(txt); } } catch (e) {}
   // conteúdo automático do robô (GitHub), com cópia guardada para quando a internet cair
   let extras = [], aprovados = new Set();
+  // aprovações feitas pela Dra. na página tv.odontomari.com.br/aprovar
+  try { const ra = await fetch('aprovacoes.json?t=' + Date.now(), {cache:'no-store'}); if (ra.ok) { aprovAtual = await ra.text(); (JSON.parse(aprovAtual).aprovados || []).forEach(x => aprovados.add(x)); } } catch (e) {}
   try {
     let txt = null;
     try { const r = await fetch(CONFIG.conteudoOnline + '?t=' + Date.now(), {cache:'no-store'}); if (r.ok) txt = await r.text(); } catch (e) {}
@@ -336,9 +338,10 @@ const init = async () => {
     else { try { txt = localStorage.getItem('tvConteudo'); } catch (e) {} }
     conteudoAtual = txt;
     if (txt) {
-      aprovados = new Set(JSON.parse(txt).aprovados_saude || []);
+      (JSON.parse(txt).aprovados_saude || []).forEach(x => aprovados.add(x));
       const hoje = new Date().toLocaleDateString('sv-SE');
-      extras = (JSON.parse(txt).itens || []).filter(it =>
+      const cj = JSON.parse(txt);
+      extras = (cj.itens || []).concat(cj.aguardando_aprovacao || []).filter(it =>
         it && (it.tipo === 'card' || ((it.tipo === 'imagem' || it.tipo === 'video') && typeof it.src === 'string' &&
                it.src.startsWith('https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@'))) &&
         (!it.de || it.de <= hoje) && (!it.ate || it.ate >= hoje) &&
@@ -431,7 +434,11 @@ setInterval(async () => {
 setInterval(async () => {
   try {
     const r = await fetch(CONFIG.conteudoOnline + '?t=' + Date.now(), {cache:'no-store'});
-    if (r.ok) { const txt = await r.text(); if (txt && txt !== conteudoAtual) location.reload(); }
+    if (r.ok) { const txt = await r.text(); if (txt && txt !== conteudoAtual) return location.reload(); }
+  } catch (e) {}
+  try {
+    const ra = await fetch('aprovacoes.json?t=' + Date.now(), {cache:'no-store'});
+    if (ra.ok) { const t2 = await ra.text(); if (t2 !== aprovAtual) location.reload(); }
   } catch (e) {}
 }, 5*60*1000);
 
