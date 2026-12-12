@@ -262,7 +262,7 @@ const loadWx = async () => {
 loadWx(); setInterval(loadWx, 20*60*1000);
 
 /* ---------- notícias (RSS via rss2json) ---------- */
-const RUINS = /(morre|morr[ei]|mort[eoa]s?\b|óbito|luto|explos|acident|batida|colis|capot|atropel|crime|crimin|assassin|homic|tiro|baleado|esfaque|pres[oa]s?\b|prisão|polícia|polici|violên|tragéd|incênd|desastre|vítima|guerra|ataque|bomba|estupr|sequestr|roub|furt|tráfico|droga|suicíd|ferid|afog|desapare|enchente|deslizamento|terremoto|epidemia|surto|temporal|temporais|alerta|defesa civil|lula|bolsonaro|stf|supremo|congresso|senado|câmara|deput|senador|vereador|governador|prefeit|ministr|presiden|eleiç|eleito|partido|governo|justiça|tribunal|juiz|operação|investig|corrup|denúnc|fraude|golpe|cpi|impost|fiscal)/i;
+const RUINS = /(morre|morr[ei]|mort[eoa]s?\b|óbito|luto|explos|acident|batida|colis|capot|atropel|crime|crimin|assassin|homic|tiro|baleado|esfaque|pres[oa]s?\b|prisão|polícia|polici|violên|tragéd|incênd|desastre|vítima|guerra|ataque|bomba|estupr|sequestr|roub|furt|tráfico|droga|suicíd|ferid|afog|desapare|enchente|deslizamento|terremoto|epidemia|surto|temporal|temporais|alerta|defesa civil|lula|bolsonaro|stf|supremo|congresso|senado|câmara|deput|senador|vereador|governador|prefeit|ministr|presiden|eleiç|eleito|partido|governo|justiça|tribunal|juiz|operação|investig|corrup|denúnc|fraude|golpe|cpi|impost|fiscal|alag|inund|interdit|saque|saquead|rios? |nível dos rios|chuva forte|chuvas fortes|saúde|doenç|médic|hospital|remédio|medicament|vacina|câncer|tratament|sintoma|diagnóst|vírus|dengue|gripe|covid|infec|hiperidrose|cirurg|paciente|grávid|gestant|nascimento)/i;
 const boa = t => !RUINS.test(t || '');
 const setTicker = items => {
   const run = $('run');
