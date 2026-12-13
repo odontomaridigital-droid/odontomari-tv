@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera vídeos animados curtos (sem áudio) para a TV da Odontomari.
+"""Gera vídeos animados curtos (sem áudio) para a TV da Odontomari — versão 2, com efeitos.
 
 Uso:  python3 gerador/gerar_video.py especificacao.json saida.mp4
 
@@ -8,8 +8,12 @@ Modelos (campo "modelo" do JSON):
   voce_sabia    {"titulo": "...", "texto": "...", "tag": "Você sabia?" (opcional)}
   contagem      {"evento": "o Natal", "data": "2026-12-25"}   -> "Faltam X dias para o Natal"
 Limites para caber: pergunta/título até 90 caracteres, explicação/texto até 170.
+
+Efeitos: entrada com faixas diagonais, fundo em movimento com partículas, texto palavra por
+palavra, brilho passando no texto, anel de contagem, carimbo com tremor, flash e confete,
+número rolando, barra de progresso e encerramento com o logo e o Instagram da clínica.
 """
-import json, os, subprocess, sys, datetime
+import json, os, subprocess, sys, datetime, math, random
 import numpy as np
 import cv2
 from PIL import Image, ImageDraw, ImageFont
@@ -17,6 +21,35 @@ from PIL import Image, ImageDraw, ImageFont
 AQUI = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1280, 720, 30
 RED, RED_D, INK, WHITE = (184, 18, 27), (110, 8, 14), (29, 29, 31), (255, 255, 255)
+GRAY, LIGHT = (160, 160, 164), (246, 246, 247)
+GREEN = (30, 140, 70)
+INSTAGRAM = '@draodontomari'
+OUTRO = 2.4          # duração do encerramento com o logo
+TRANS = 0.7          # duração das faixas de transição
+
+
+# ---------------------------------------------------------------- utilidades
+def cl(x):
+    return min(max(x, 0.0), 1.0)
+
+
+def out_cubic(x):
+    x = cl(x); return 1 - (1 - x) ** 3
+
+
+def out_back(x, s=1.7):
+    x = cl(x); x -= 1; return 1 + (s + 1) * x ** 3 + s * x ** 2
+
+
+def in_out(x):
+    x = cl(x); return 3 * x * x - 2 * x * x * x
+
+
+def janela(t, ini, dur=0.6, fim=None, saida=0.4):
+    a = out_cubic((t - ini) / dur)
+    if fim is not None:
+        a *= 1 - out_cubic((t - fim) / saida)
+    return a
 
 
 def fonte(tam, peso=b'ExtraBold'):
@@ -28,34 +61,35 @@ def fonte(tam, peso=b'ExtraBold'):
     return f
 
 
-def quebra(texto, f, largura):
-    linhas, atual = [], ''
-    for p in texto.split():
-        t = (atual + ' ' + p).strip()
-        if f.getlength(t) <= largura or not atual:
-            atual = t
-        else:
-            linhas.append(atual); atual = p
-    if atual:
-        linhas.append(atual)
-    return linhas
+def com_alpha(img, a):
+    if a >= 0.999:
+        return img
+    arr = np.array(img)
+    arr[..., 3] = (arr[..., 3].astype(np.float32) * a).astype(np.uint8)
+    return Image.fromarray(arr)
 
 
-def bloco(texto, tam, cor, largura, peso=b'ExtraBold', alinhar='center', entre=1.18, max_linhas=4):
-    """Desenha um bloco de texto num RGBA do tamanho certo; reduz a fonte se passar de max_linhas."""
-    while True:
-        f = fonte(tam, peso)
-        linhas = quebra(texto, f, largura)
-        if len(linhas) <= max_linhas or tam <= 22:
-            break
-        tam = int(tam * 0.9)
-    alt = int(tam * entre)
-    im = Image.new('RGBA', (largura, alt * len(linhas) + tam // 3), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    for i, l in enumerate(linhas):
-        x = {'center': (largura - f.getlength(l)) / 2, 'left': 0}[alinhar]
-        d.text((x, i * alt), l, font=f, fill=cor)
-    return im
+def cola(base, el, cx, cy, alpha=1.0, escala=1.0, dy=0.0, dx=0.0):
+    if alpha <= 0.01 or escala <= 0.01:
+        return
+    if abs(escala - 1) > 0.005:
+        el = el.resize((max(1, int(el.width * escala)), max(1, int(el.height * escala))), Image.BILINEAR)
+    el = com_alpha(el, alpha)
+    base.alpha_composite(el, (int(cx - el.width / 2 + dx), int(cy - el.height / 2 + dy)))
+
+
+def brilho(img, p, largura=0.10, forca=0.75):
+    """Faixa de luz diagonal passando sobre a parte visível de img (p de 0 a 1)."""
+    if p <= 0 or p >= 1:
+        return img
+    arr = np.array(img).astype(np.float32)
+    h, w = arr.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    c = -0.3 * w + p * 1.6 * w
+    band = np.exp(-(((xx + yy * 0.45) - c) / (w * largura)) ** 2) * forca
+    a = arr[..., 3:4] / 255.0
+    arr[..., :3] = arr[..., :3] + (255 - arr[..., :3]) * band[..., None] * a
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
 
 
 def pilula(texto, tam, fundo, cor):
@@ -69,98 +103,309 @@ def pilula(texto, tam, fundo, cor):
     return im
 
 
-def fundo_vermelho():
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    r = np.sqrt(((xx - W * 0.5) / W) ** 2 + ((yy - H * 0.4) / H) ** 2) * 1.6
-    r = np.clip(r, 0, 1)[..., None]
-    a, b = np.array(RED, np.float32), np.array(RED_D, np.float32)
-    img = (a * (1 - r) + b * r).astype(np.uint8)
-    # círculos suaves de decoração
-    deco = np.zeros_like(img)
-    cv2.circle(deco, (int(W * 0.9), int(H * 0.15)), 220, (255, 255, 255), -1, cv2.LINE_AA)
-    cv2.circle(deco, (int(W * 0.06), int(H * 0.95)), 160, (255, 255, 255), -1, cv2.LINE_AA)
-    return cv2.addWeighted(img, 1, deco, 0.06, 0)
+# ------------------------------------------------------- texto em palavras
+class Texto:
+    """Texto quebrado em linhas; guarda cada palavra (para animar) e o bloco inteiro (para o brilho)."""
+
+    def __init__(self, texto, tam, cor, largura, peso=b'ExtraBold', entre=1.18, max_linhas=4, sombra=False):
+        while True:
+            f = fonte(tam, peso)
+            linhas, atual = [], []
+            for p in texto.split():
+                t = ' '.join(atual + [p])
+                if f.getlength(t) <= largura or not atual:
+                    atual.append(p)
+                else:
+                    linhas.append(atual); atual = [p]
+            if atual:
+                linhas.append(atual)
+            if len(linhas) <= max_linhas or tam <= 22:
+                break
+            tam = int(tam * 0.9)
+        self.tam, alt, esp = tam, int(tam * entre), f.getlength(' ')
+        self.w, self.h = largura, alt * len(linhas) + tam // 3
+        self.bloco = Image.new('RGBA', (self.w, self.h), (0, 0, 0, 0))
+        self.palavras, self.linhas = [], []
+        pad = 8
+        for i, ln in enumerate(linhas):
+            frase = ' '.join(ln)
+            x = (largura - f.getlength(frase)) / 2
+            self.linhas.append([])
+            for p in ln:
+                pw = int(f.getlength(p)) + 2 * pad
+                im = Image.new('RGBA', (pw, alt + tam // 3 + 2 * pad), (0, 0, 0, 0))
+                d = ImageDraw.Draw(im)
+                if sombra:
+                    d.text((pad + 2, pad + 3), p, font=f, fill=(0, 0, 0, 70))
+                d.text((pad, pad), p, font=f, fill=cor)
+                self.palavras.append((im, x - pad, i * alt - pad))
+                self.linhas[-1].append(len(self.palavras) - 1)
+                self.bloco.alpha_composite(im, (int(x - pad), int(i * alt - pad)) if x - pad >= 0 else (0, int(i * alt - pad)))
+                x += f.getlength(p) + esp
+
+    def palavra_a_palavra(self, base, cx, cy, t, ini, passo=0.07, dur=0.5, alpha=1.0, dy_extra=0.0):
+        x0, y0 = cx - self.w / 2, cy - self.h / 2 + dy_extra
+        for k, (im, x, y) in enumerate(self.palavras):
+            p = (t - ini - k * passo) / dur
+            if p <= 0:
+                continue
+            a = out_cubic(p) * alpha
+            sub = (1 - out_back(p, 2.2)) * 38
+            el = com_alpha(im, a)
+            base.alpha_composite(el, (int(x0 + x), int(y0 + y + sub)))
+
+    def linha_a_linha(self, base, cx, cy, t, ini, passo=0.22, dur=0.6, alpha=1.0):
+        x0, y0 = cx - self.w / 2, cy - self.h / 2
+        for i, idx in enumerate(self.linhas):
+            p = (t - ini - i * passo) / dur
+            if p <= 0:
+                continue
+            a = out_cubic(p) * alpha
+            sub = (1 - out_cubic(p)) * 26
+            for k in idx:
+                im, x, y = self.palavras[k]
+                base.alpha_composite(com_alpha(im, a), (int(x0 + x), int(y0 + y + sub)))
+
+    def fim_entrada(self, ini, passo=0.07, dur=0.5):
+        return ini + passo * len(self.palavras) + dur
 
 
-def fundo_claro():
-    img = np.full((H, W, 3), (246, 246, 247), np.uint8)
-    cv2.rectangle(img, (0, H - 14), (W, H), RED, -1)
-    return img
+# ------------------------------------------------------------ fundos vivos
+class Fundo:
+    def __init__(self, tipo, seed=7):
+        self.tipo = tipo
+        BW, BH = W + 240, H + 160
+        if tipo == 'vermelho':
+            yy, xx = np.mgrid[0:BH, 0:BW].astype(np.float32)
+            r = np.sqrt(((xx - BW * 0.5) / BW) ** 2 + ((yy - BH * 0.4) / BH) ** 2) * 1.6
+            r = np.clip(r, 0, 1)[..., None]
+            a, b = np.array(RED, np.float32), np.array(RED_D, np.float32)
+            img = (a * (1 - r) + b * r).astype(np.uint8)
+            deco = np.zeros_like(img)
+            cv2.circle(deco, (int(BW * 0.88), int(BH * 0.16)), 230, (255, 255, 255), -1, cv2.LINE_AA)
+            cv2.circle(deco, (int(BW * 0.08), int(BH * 0.92)), 170, (255, 255, 255), -1, cv2.LINE_AA)
+            cv2.circle(deco, (int(BW * 0.18), int(BH * 0.18)), 60, (255, 255, 255), 3, cv2.LINE_AA)
+            self.big = cv2.addWeighted(img, 1, deco, 0.06, 0)
+            cor_part, alfa_part = (255, 255, 255), (40, 110)
+        else:
+            img = np.full((BH, BW, 3), LIGHT, np.uint8)
+            deco = np.zeros_like(img)
+            cv2.circle(deco, (int(BW * 0.92), int(BH * 0.12)), 260, (255, 255, 255), -1, cv2.LINE_AA)
+            cv2.circle(deco, (int(BW * 0.05), int(BH * 0.95)), 200, (255, 255, 255), -1, cv2.LINE_AA)
+            self.big = cv2.subtract(img, (deco * 0.03).astype(np.uint8))
+            cor_part, alfa_part = RED, (25, 60)
+        rnd = random.Random(seed)
+        self.parts = []
+        for _ in range(26):
+            r = rnd.choice([4, 6, 9, 14, 22])
+            spr = np.zeros((r * 4, r * 4), np.uint8)
+            cv2.circle(spr, (r * 2, r * 2), r, 255, -1, cv2.LINE_AA)
+            spr = cv2.GaussianBlur(spr, (0, 0), r * 0.35 + 0.5)
+            a = rnd.randint(*alfa_part) / 255.0
+            rgba = np.zeros((r * 4, r * 4, 4), np.uint8)
+            rgba[..., :3] = cor_part
+            rgba[..., 3] = (spr * a).astype(np.uint8)
+            self.parts.append((Image.fromarray(rgba), rnd.uniform(0, W), rnd.uniform(0, H),
+                               rnd.uniform(12, 45), rnd.uniform(0, 6.28), rnd.uniform(8, 30)))
+
+    def quadro(self, t):
+        ox = int(120 + 90 * math.sin(t * 0.33))
+        oy = int(80 + 55 * math.cos(t * 0.27))
+        base = Image.fromarray(self.big[oy:oy + H, ox:ox + W]).convert('RGBA')
+        for spr, x, y, vel, fase, amp in self.parts:
+            yy = (y - vel * t) % (H + 120) - 60
+            xx = x + amp * math.sin(t * 0.8 + fase)
+            base.alpha_composite(spr, (int(xx), int(yy)))
+        return base
 
 
-def suave(x):  # easeOutCubic com corte 0..1
-    x = min(max(x, 0.0), 1.0)
-    return 1 - (1 - x) ** 3
+# --------------------------------------------------------------- confete
+class Confete:
+    def __init__(self, t0, cx, cy, cores, n=70, seed=3, forca=1.0):
+        rnd = random.Random(seed)
+        self.t0, self.ps = t0, []
+        for _ in range(n):
+            ang = rnd.uniform(0, 2 * math.pi)
+            v = rnd.uniform(250, 720) * forca
+            self.ps.append((cx, cy, math.cos(ang) * v, math.sin(ang) * v - 260, rnd.choice(cores),
+                            rnd.uniform(7, 15), rnd.uniform(4, 8), rnd.uniform(0, 6.28), rnd.uniform(-9, 9)))
+
+    def desenha(self, base, t):
+        dt = t - self.t0
+        if dt <= 0 or dt > 2.6:
+            return
+        d = ImageDraw.Draw(base)
+        fade = 1 - cl((dt - 1.6) / 1.0)
+        for x, y, vx, vy, cor, a, b, rot, vr in self.ps:
+            arr = 1.0 / (1 + 1.4 * dt)          # arrasto do ar
+            px = x + vx * dt * arr
+            py = y + vy * dt * arr + 420 * dt * dt
+            r = rot + vr * dt
+            ca, sa = math.cos(r), math.sin(r)
+            esc = fade
+            pts = [(px + (ca * ux - sa * uy) * esc, py + (sa * ux + ca * uy) * esc)
+                   for ux, uy in ((-a, -b), (a, -b), (a, b), (-a, b))]
+            d.polygon(pts, fill=cor + (int(255 * fade),))
 
 
-def janela(t, ini, dur=0.6, fim=None, saida=0.4):
-    """opacidade 0..1: entra em ini, sai em fim."""
-    a = suave((t - ini) / dur)
-    if fim is not None:
-        a *= 1 - suave((t - fim) / saida)
-    return a
+# ----------------------------------------------------- pós-efeitos (numpy)
+def faixas(frame, p):
+    """Faixas diagonais (vermelho escuro, cinza, vermelho). p: 0 fora à esquerda, 1 cobrindo tudo, 2 fora à direita."""
+    if p <= 0 or p >= 2:
+        return frame
+    cores = [(RED_D[2], RED_D[1], RED_D[0]), (GRAY[2], GRAY[1], GRAY[0]), (RED[2], RED[1], RED[0])]
+    inc, larg = 260, W + 2 * 260
+    for i, cor in enumerate(cores):
+        if p <= 1:
+            x0 = -larg + in_out((p - i * 0.12) / 0.76) * larg
+        else:
+            x0 = in_out((p - 1 - (2 - i) * 0.12) / 0.76) * larg
+        if x0 <= -larg + 1 or x0 >= W + inc:
+            continue
+        pts = np.array([[x0 + inc, 0], [x0 + inc + larg, 0], [x0 + larg, H], [x0, H]], np.int32)
+        cv2.fillPoly(frame, [pts], cor, cv2.LINE_AA)
+    return frame
 
 
-def cola(base, el, cx, cy, alpha=1.0, escala=1.0, dy=0.0):
-    if alpha <= 0.01 or escala <= 0.01:
-        return
-    if abs(escala - 1) > 0.005:
-        el = el.resize((max(1, int(el.width * escala)), max(1, int(el.height * escala))), Image.LANCZOS)
-    if alpha < 0.999:
-        el = el.copy(); el.putalpha(el.getchannel('A').point(lambda v: int(v * alpha)))
-    base.alpha_composite(el, (int(cx - el.width / 2), int(cy - el.height / 2 + dy)))
+def tremor(frame, forca):
+    if forca <= 0.3:
+        return frame
+    dx, dy = random.uniform(-forca, forca), random.uniform(-forca, forca)
+    M = np.float32([[1, 0, dx], [0, 1, dy]])
+    return cv2.warpAffine(frame, M, (W, H), borderMode=cv2.BORDER_REPLICATE)
 
 
-def assinatura(claro):
-    logo = Image.open(os.path.join(AQUI, 'logo.png')).convert('RGBA')
-    logo = logo.resize((int(logo.width * 230 / logo.height), 230), Image.LANCZOS)
-    cartao = Image.new('RGBA', (logo.width + 60, logo.height + 50), (0, 0, 0, 0))
-    ImageDraw.Draw(cartao).rounded_rectangle((0, 0, cartao.width - 1, cartao.height - 1), 28, fill=(255, 255, 255, 255))
-    cartao.alpha_composite(logo, (30, 25))
-    return cartao
+def flash(frame, a):
+    if a <= 0.01:
+        return frame
+    return cv2.addWeighted(frame, 1 - a, np.full_like(frame, 255), a, 0)
 
 
+def anel(base, cx, cy, raio, frac, cor, esp=12, trilho=(255, 255, 255, 60)):
+    """Anel de progresso suave (desenhado em 2x e reduzido)."""
+    s = 2
+    tam = (raio + esp) * 2 * s + 8
+    im = Image.new('RGBA', (tam, tam), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    c = tam / 2
+    bb = (c - raio * s, c - raio * s, c + raio * s, c + raio * s)
+    d.ellipse(bb, outline=trilho, width=esp * s)
+    if frac > 0.001:
+        d.arc(bb, -90, -90 + 360 * frac, fill=cor, width=esp * s)
+    im = im.resize((tam // s, tam // s), Image.LANCZOS)
+    base.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
+
+
+# ------------------------------------------------------------- encerramento
+_OUTRO = {}
+
+
+def outro_quadro(t_rel):
+    if 'fundo' not in _OUTRO:
+        _OUTRO['fundo'] = Fundo('claro', seed=11)
+        logo = Image.open(os.path.join(AQUI, 'logo.png')).convert('RGBA')
+        logo = logo.resize((int(logo.width * 300 / logo.height), 300), Image.LANCZOS)
+        cartao = Image.new('RGBA', (logo.width + 80, logo.height + 60), (0, 0, 0, 0))
+        ImageDraw.Draw(cartao).rounded_rectangle((0, 0, cartao.width - 1, cartao.height - 1), 32, fill=(255, 255, 255, 255))
+        cartao.alpha_composite(logo, (40, 30))
+        _OUTRO['cartao'] = cartao
+        _OUTRO['insta'] = pilula('Siga ' + INSTAGRAM, 26, RED + (255,), WHITE)
+    base = _OUTRO['fundo'].quadro(t_rel + 3)
+    c = _OUTRO['cartao']
+    e = out_back((t_rel - 0.05) / 0.6, 1.6)
+    img = brilho(c, (t_rel - 0.8) / 0.9, 0.12, 0.6)
+    cola(base, img, W / 2, H / 2 - 40, janela(t_rel, 0.0, 0.3), escala=0.6 + 0.4 * e)
+    cola(base, _OUTRO['insta'], W / 2, H / 2 + c.height / 2 + 10, janela(t_rel, 0.7, 0.5),
+         dy=(1 - out_back((t_rel - 0.7) / 0.5)) * 30)
+    return base
+
+
+# ------------------------------------------------------------------ modelos
 def cenas_mito(spec):
     resp = spec['resposta'].strip().upper()
     certo = resp == 'VERDADE'
+    cor_resp = GREEN if certo else RED
     tag = pilula('MITO OU VERDADE?', 30, (255, 255, 255, 255), RED)
-    perg = bloco(spec['pergunta'], 62, WHITE, 1080, max_linhas=3)
-    num = {n: bloco(str(n), 190, WHITE, 300) for n in (3, 2, 1)}
-    selo = pilula(resp + '!', 92, (255, 255, 255, 255), (30, 130, 60) if certo else RED)
-    expl = bloco(spec['explicacao'], 40, WHITE, 1040, peso=b'Medium', max_linhas=4)
-    ass = assinatura(False)
+    perg = Texto(spec['pergunta'], 62, WHITE, 1080, max_linhas=3, sombra=True)
+    num = {n: Texto(str(n), 150, WHITE, 300).bloco for n in (3, 2, 1)}
+    selo = pilula(resp + '!', 92, (255, 255, 255, 255), cor_resp)
+    expl = Texto(spec['explicacao'], 40, WHITE, 1040, peso=b'Medium', max_linhas=4, sombra=True)
     total = 17.0
+    T_RESP = 8.5
+    conf = Confete(T_RESP + 0.15, W / 2, 350,
+                   [(255, 255, 255), (255, 210, 80), (120, 220, 140)] if certo else [(255, 255, 255), (255, 170, 170), (60, 0, 0)],
+                   n=80)
+    fim_perg = perg.fim_entrada(0.9)
 
-    def quadro(t, base):
-        cola(base, tag, W / 2, 120, janela(t, 0.2, fim=8.3, saida=0.3), dy=(1 - janela(t, 0.2)) * -40)
-        y_perg = 300 - 120 * suave((t - 8.4) / 0.6)
-        cola(base, perg, W / 2, y_perg, janela(t, 0.8, 0.8, fim=15.6), dy=(1 - janela(t, 0.8, 0.8)) * 40)
-        for i, n in enumerate((3, 2, 1)):
-            ini = 5.0 + i * 1.1
-            a = janela(t, ini, 0.25, fim=ini + 0.8, saida=0.25)
-            cola(base, num[n], W / 2, 540, a, escala=1.3 - 0.3 * suave((t - ini) / 0.4))
-        ss = suave((t - 8.6) / 0.35)
-        cola(base, selo, W / 2, 345, janela(t, 8.6, 0.3, fim=15.6), escala=1.6 - 0.6 * ss)
-        cola(base, expl, W / 2, 445 + expl.height / 2, janela(t, 9.6, 0.8, fim=15.6), dy=(1 - janela(t, 9.6, 0.8)) * 30)
-        cola(base, ass, W / 2, H / 2, janela(t, 15.8, 0.6), escala=0.9 + 0.1 * suave((t - 15.8) / 0.6))
-    return total, fundo_vermelho(), quadro
+    def quadro(t, base, post):
+        cola(base, tag, W / 2, 110, janela(t, 0.45, 0.5, fim=8.2, saida=0.3), dy=(1 - out_back((t - 0.45) / 0.55)) * -70)
+        sobe = out_cubic((t - 8.2) / 0.6)
+        y_perg = 300 - 135 * sobe
+        a_perg = 1 - out_cubic((t - 15.0) / 0.4)
+        if t < fim_perg:
+            perg.palavra_a_palavra(base, W / 2, y_perg, t, 0.9, alpha=a_perg)
+        else:
+            cola(base, brilho(perg.bloco, (t - 3.6) / 1.1), W / 2, y_perg, a_perg)
+        # contagem 3-2-1 com anel
+        if 4.7 < t < 8.35:
+            a_ring = janela(t, 4.7, 0.3, fim=8.0, saida=0.3)
+            frac = 1 - cl((t - 5.0) / 3.1)
+            ring_img = Image.new('RGBA', (300, 300), (0, 0, 0, 0))
+            anel(ring_img, 150, 150, 108, frac, (255, 255, 255, 255))
+            cola(base, ring_img, W / 2, 545, a_ring)
+            for i, n in enumerate((3, 2, 1)):
+                ini = 5.0 + i * 1.03
+                a = janela(t, ini, 0.18, fim=ini + 0.85, saida=0.2)
+                cola(base, num[n], W / 2, 548, a, escala=0.55 + 0.45 * out_back((t - ini) / 0.35, 2.4))
+        # resposta
+        if t >= T_RESP:
+            conf.desenha(base, t)                    # confete por trás do carimbo
+            e = out_back((t - T_RESP) / 0.45, 2.0)
+            s = selo if t < 12.0 else brilho(selo, (t - 12.0) / 0.9)
+            cola(base, s, W / 2, 350, janela(t, T_RESP, 0.12, fim=15.0), escala=2.3 - 1.3 * e)
+        expl.linha_a_linha(base, W / 2, 455 + expl.h / 2, t, 9.7, alpha=1 - out_cubic((t - 15.0) / 0.4))
+        post['flash'] = 0.55 * (1 - cl((t - T_RESP - 0.12) / 0.25)) if t >= T_RESP + 0.12 else 0
+        post['tremor'] = 14 * (1 - cl((t - T_RESP - 0.15) / 0.4)) if t >= T_RESP + 0.15 else 0
+    return total, Fundo('vermelho'), quadro, WHITE
 
 
 def cenas_sabia(spec):
-    tag = pilula(spec.get('tag') or 'VOCÊ SABIA?', 30, RED, WHITE)
-    tit = bloco(spec['titulo'], 66, INK, 1100, max_linhas=3)
-    txt = bloco(spec['texto'], 40, (90, 90, 96), 1040, peso=b'Medium', max_linhas=4)
-    ass = assinatura(True)
-    total = 14.0
-    topo = (H - (tit.height + 40 + txt.height)) / 2 + 35
-    y0 = topo + tit.height / 2
+    tag = pilula(spec.get('tag') or 'VOCÊ SABIA?', 30, RED + (255,), WHITE)
+    tit = Texto(spec['titulo'], 66, INK, 1100, max_linhas=3)
+    txt = Texto(spec['texto'], 40, (90, 90, 96), 1040, peso=b'Medium', max_linhas=4)
+    total = 14.5
+    topo = (H - (tit.h + 60 + txt.h)) / 2 + 40
+    y_tit = topo + tit.h / 2
+    y_linha = topo + tit.h + 18
+    y_txt = y_linha + 32 + txt.h / 2
+    fim_tit = tit.fim_entrada(0.8)
+    fim_cena = total - OUTRO - 0.5
 
-    def quadro(t, base):
-        cola(base, tag, W / 2, 110, janela(t, 0.2, fim=12.4), dy=(1 - janela(t, 0.2)) * -40)
-        cola(base, tit, W / 2, y0, janela(t, 0.7, 0.8, fim=12.4), dy=(1 - janela(t, 0.7, 0.8)) * 40)
-        cola(base, txt, W / 2, y0 + tit.height / 2 + txt.height / 2 + 40, janela(t, 2.6, 0.9, fim=12.4), dy=(1 - janela(t, 2.6, 0.9)) * 30)
-        cola(base, ass, W / 2, H / 2, janela(t, 12.7, 0.6), escala=0.9 + 0.1 * suave((t - 12.7) / 0.6))
-    return total, fundo_claro(), quadro
+    def quadro(t, base, post):
+        a_out = 1 - out_cubic((t - fim_cena) / 0.4)
+        cola(base, tag, W / 2, 105, janela(t, 0.4, 0.5) * a_out, dx=(1 - out_back((t - 0.4) / 0.6, 1.8)) * -700)
+        if t < fim_tit:
+            tit.palavra_a_palavra(base, W / 2, y_tit, t, 0.8, alpha=a_out)
+        else:
+            cola(base, tit.bloco, W / 2, y_tit, a_out)
+        # traço vermelho que se desenha sob o título
+        L = 220 * out_cubic((t - fim_tit + 0.2) / 0.7)
+        if L > 2 and a_out > 0.01:
+            d = ImageDraw.Draw(base)
+            d.rounded_rectangle((W / 2 - L / 2, y_linha, W / 2 + L / 2, y_linha + 8), 4,
+                                fill=RED + (int(255 * a_out),))
+        txt.linha_a_linha(base, W / 2, y_txt, t, fim_tit + 0.3, alpha=a_out)
+        # brilho vermelho passando no título (no fundo claro, um "reflexo" vermelho fica melhor)
+        p = (t - (fim_tit + 2.6)) / 1.0
+        if 0 < p < 1 and a_out > 0.5:
+            arr = np.array(tit.bloco).astype(np.float32)
+            h, w = arr.shape[:2]
+            yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+            c = -0.3 * w + p * 1.6 * w
+            band = np.exp(-(((xx + yy * 0.45) - c) / (w * 0.09)) ** 2)[..., None]
+            arr[..., :3] = arr[..., :3] * (1 - band) + np.array(RED, np.float32) * band
+            cola(base, Image.fromarray(arr.astype(np.uint8)), W / 2, y_tit, a_out)
+    return total, Fundo('claro'), quadro, RED
 
 
 def cenas_contagem(spec):
@@ -168,35 +413,85 @@ def cenas_contagem(spec):
     dias = (datetime.date.fromisoformat(spec['data']) - hoje).days
     if dias < 1:
         raise SystemExit('contagem: a data precisa ser no futuro')
-    topo = bloco('Faltam', 54, WHITE, 900, peso=b'SemiBold')
-    unid = bloco('dia para ' + spec['evento'] if dias == 1 else 'dias para ' + spec['evento'], 56, WHITE, 1100, max_linhas=2)
-    ass = assinatura(False)
-    total = 10.0
+    topo = Texto('Faltam' if dias > 1 else 'Falta', 54, WHITE, 900, peso=b'SemiBold', sombra=True)
+    unid = Texto(('dia para ' if dias == 1 else 'dias para ') + spec['evento'], 56, WHITE, 1100, max_linhas=2, sombra=True)
+    numeros = {}
+    total = 10.5
+    T_POUSO = 2.5
+    conf = Confete(T_POUSO, W / 2, 360, [(255, 255, 255), (255, 210, 80), (255, 160, 160)], n=90, seed=5)
+    fim_cena = total - OUTRO - 0.5
 
-    def quadro(t, base):
-        cola(base, topo, W / 2, 170, janela(t, 0.2, fim=8.4), dy=(1 - janela(t, 0.2)) * -30)
-        n = int(round(dias * suave((t - 0.6) / 1.8)))
-        numero = bloco(str(max(n, 0)), 230, WHITE, 900)
-        cola(base, numero, W / 2, 360, janela(t, 0.5, 0.4, fim=8.4))
-        cola(base, unid, W / 2, 545, janela(t, 2.3, 0.7, fim=8.4), dy=(1 - janela(t, 2.3, 0.7)) * 30)
-        cola(base, ass, W / 2, H / 2, janela(t, 8.6, 0.6), escala=0.9 + 0.1 * suave((t - 8.6) / 0.6))
-    return total, fundo_vermelho(), quadro
+    def num_img(n):
+        if n not in numeros:
+            numeros[n] = Texto(str(n), 230, WHITE, 900, sombra=True).bloco
+        return numeros[n]
+
+    def quadro(t, base, post):
+        a_out = 1 - out_cubic((t - fim_cena) / 0.4)
+        topo.palavra_a_palavra(base, W / 2, 165, t, 0.3, alpha=a_out)
+        # número rolando: cada valor novo sobe de baixo
+        if t >= 0.6:
+            prog = in_out((t - 0.6) / (T_POUSO - 0.6))
+            v = dias * prog
+            if t >= T_POUSO:
+                conf.desenha(base, t)
+            n = dias if prog >= 1 else int(round(v))
+            troca = (v + 0.5) % 1.0 if prog < 1 else 1.0     # 0 logo após mudar de número
+            dy = -40 * (1 - out_cubic(troca / 0.5)) if prog < 1 else 0
+            pulso = 1 + 0.18 * (1 - out_cubic((t - T_POUSO) / 0.5)) if t >= T_POUSO else 1
+            img = num_img(n)
+            if t > 4.2:
+                img = brilho(img, (t - 4.2) / 0.9)
+            cola(base, img, W / 2, 360, a_out, escala=pulso, dy=-dy)
+            if t >= T_POUSO:
+                rr = 150 + 260 * out_cubic((t - T_POUSO) / 0.7)
+                aa = 1 - cl((t - T_POUSO) / 0.7)
+                if aa > 0.02:
+                    ring = Image.new('RGBA', (int(rr * 2 + 40),) * 2, (0, 0, 0, 0))
+                    anel(ring, ring.width / 2, ring.height / 2, int(rr), 1.0, (255, 255, 255, int(200 * aa)), esp=6,
+                         trilho=(0, 0, 0, 0))
+                    base.alpha_composite(ring, (int(W / 2 - ring.width / 2), int(360 - ring.height / 2)))
+        unid.palavra_a_palavra(base, W / 2, 548, t, T_POUSO + 0.1, alpha=a_out)
+        post['flash'] = 0.3 * (1 - cl((t - T_POUSO) / 0.25)) if t >= T_POUSO else 0
+    return total, Fundo('vermelho', seed=9), quadro, WHITE
 
 
 MODELOS = {'mito_verdade': cenas_mito, 'voce_sabia': cenas_sabia, 'contagem': cenas_contagem}
 
 
+def renderiza(spec, t_unico=None):
+    """Gera os quadros. Com t_unico, devolve só o quadro daquele instante (para conferir)."""
+    total, fundo, quadro, cor_barra = MODELOS[spec['modelo']](spec)
+    t_outro = total - OUTRO
+    tempos = [t_unico] if t_unico is not None else [i / FPS for i in range(int(total * FPS))]
+    for t in tempos:
+        post = {}
+        if t < t_outro - TRANS * 0.5:  # troca de cena no meio das faixas
+            base = fundo.quadro(t)
+            quadro(t, base, post)
+            barra = cor_barra
+        else:
+            base = outro_quadro(t - (t_outro - TRANS * 0.5))
+            barra = RED
+        frame = cv2.cvtColor(np.array(base), cv2.COLOR_RGBA2BGR)
+        frame = tremor(frame, post.get('tremor', 0))
+        frame = flash(frame, post.get('flash', 0))
+        # barra de progresso
+        cv2.rectangle(frame, (0, H - 6), (int(W * t / total), H), (barra[2], barra[1], barra[0]), -1)
+        # faixas: abertura e passagem para o encerramento
+        frame = faixas(frame, 1 + t / TRANS)
+        frame = faixas(frame, 2 * (t - (t_outro - TRANS)) / TRANS)
+        yield frame
+
+
 def gerar(spec, saida):
-    total, fundo, quadro = MODELOS[spec['modelo']](spec)
-    fundo_rgba = Image.fromarray(fundo).convert('RGBA')
-    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
-           '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p',
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS),
+           '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p',
            '-movflags', '+faststart', saida]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    for i in range(int(total * FPS)):
-        base = fundo_rgba.copy()
-        quadro(i / FPS, base)
-        p.stdin.write(base.convert('RGB').tobytes())
+    random.seed(1)
+    for frame in renderiza(spec):
+        p.stdin.write(frame.tobytes())
     p.stdin.close()
     if p.wait() != 0:
         raise SystemExit('ffmpeg falhou')
