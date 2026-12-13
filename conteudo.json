@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-13T11:47:49-03:00",
+  "atualizado_em": "2026-12-13T19:20:32-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -123,6 +123,16 @@
       "titulo": "Você sabia: a primeira Copa do Mundo foi em 1930",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@481ca3fa7800fced75017f8093eba73a38d72919/videos-auto/2026-12-13-sabia-copa-1930.mp4",
       "ate": "2026-12-25"
+    },
+    {
+      "tipo": "card",
+      "tag": "Frase do dia",
+      "titulo": "Nada é para levar, tudo é para viver aqui.",
+      "texto": "Ass.: A Vida",
+      "arte": "lampada",
+      "fundo": "vermelho",
+      "de": "2026-12-13",
+      "ate": "2026-12-27"
     }
   ],
   "aguardando_aprovacao": [
