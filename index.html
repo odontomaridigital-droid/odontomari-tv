@@ -204,11 +204,10 @@ const CONFIG = {
   // Som dos vídeos: true = toca com áudio (na TV box, ative "Autoplay de vídeos" no Fully Kiosk)
   somNosVideos: true,
 
-  // Música ambiente baixinha tocando o tempo todo. Deixe '' para desligar. Volume de 0 a 1;
-  // enquanto um vídeo toca com som, ela abaixa para não atrapalhar.
-  // Música atual: "The Beat of Nature", de folk_acoustic (Pixabay, Licença de Conteúdo Pixabay: uso livre,
-  // sem atribuição obrigatória). O arquivo fica no cPanel, na mesma pasta desta página (tv/musica-ambiente.mp3).
-  musicaAmbiente: 'musica-ambiente.mp3',
+  // Música de fundo: toca todas as músicas (mp3) da pasta "musicas" no cPanel, em ordem sorteada,
+  // trocando ao fim de cada uma. Para pôr música nova, é só subir o mp3 nessa pasta. Deixe '' para desligar.
+  // Use só músicas livres (ex.: Pixabay, Licença de Conteúdo Pixabay). Volume de 0 a 1; abaixa durante vídeos com som.
+  musicaAmbiente: 'musicas.php',
   volumeMusica: 0.18,
   volumeMusicaNoVideo: 0.06,
 
@@ -445,9 +444,30 @@ let cur = -1, timer;
 /* Som: TVs e navegadores só liberam áudio automático depois de um toque/tecla (ou com o
    "Autoplay de vídeos" ligado no Fully Kiosk). Ao apertar qualquer tecla do controle, o som volta. */
 /* Música ambiente: toca em loop; abaixa sozinha enquanto um vídeo toca com som e volta devagar depois. */
-const musica = CONFIG.musicaAmbiente ? new Audio(CONFIG.musicaAmbiente) : null;
-if (musica) { musica.loop = true; musica.preload = 'auto'; musica.volume = CONFIG.volumeMusica; }
-const tocaMusica = () => { if (musica && musica.paused) musica.play().catch(() => {}); };
+const musica = CONFIG.musicaAmbiente ? new Audio() : null;
+let filaMusicas = [], ultimaMusica = '';
+const proximaMusica = async () => {
+  if (!musica) return;
+  if (!filaMusicas.length) {
+    let lista = [];
+    try {
+      if (/\.php(\?|$)/.test(CONFIG.musicaAmbiente)) lista = await (await fetch(CONFIG.musicaAmbiente + '?t=' + Date.now(), {cache:'no-store'})).json();
+      else lista = [CONFIG.musicaAmbiente];
+    } catch (e) {}
+    filaMusicas = embaralha(lista);
+    if (filaMusicas.length > 1 && filaMusicas[0] === ultimaMusica) filaMusicas.push(filaMusicas.shift());  // não repete em seguida
+  }
+  if (!filaMusicas.length) return;
+  ultimaMusica = filaMusicas.shift();
+  musica.src = ultimaMusica;
+  musica.play().catch(() => {});
+};
+if (musica) {
+  musica.preload = 'auto'; musica.volume = CONFIG.volumeMusica;
+  musica.addEventListener('ended', proximaMusica);
+  musica.addEventListener('error', () => setTimeout(proximaMusica, 3000));  // arquivo com problema: pula
+}
+const tocaMusica = () => { if (!musica) return; if (!musica.src) proximaMusica(); else if (musica.paused) musica.play().catch(() => {}); };
 if (musica) setInterval(() => {
   const v = document.querySelector('.slide.on video');
   const alvo = (v && !v.muted && !v.paused) ? CONFIG.volumeMusicaNoVideo : CONFIG.volumeMusica;
