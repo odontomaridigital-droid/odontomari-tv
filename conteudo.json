@@ -35,7 +35,7 @@
       "tag": "Pets",
       "titulo": "O focinho do cachorro é como uma impressão digital",
       "texto": "As marquinhas do nariz de cada cão formam um desenho único. Não existem dois focinhos iguais.",
-      "arte": "pata",
+      "arte": "focinho",
       "fundo": "vermelho",
       "ate": "2026-12-26"
     },
@@ -51,13 +51,13 @@
     {
       "tipo": "video",
       "titulo": "Mito ou verdade: raio cai duas vezes no mesmo lugar?",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f614fb30870b9cd9fa5eeea9fdc9fa843e4f8e83/videos-auto/2026-12-12-mito-raio.mp4",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@481ca3fa7800fced75017f8093eba73a38d72919/videos-auto/2026-12-12-mito-raio.mp4",
       "ate": "2026-12-26"
     },
     {
       "tipo": "video",
       "titulo": "Você sabia: o mel praticamente não estraga",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f614fb30870b9cd9fa5eeea9fdc9fa843e4f8e83/videos-auto/2026-12-12-sabia-mel.mp4",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@481ca3fa7800fced75017f8093eba73a38d72919/videos-auto/2026-12-12-sabia-mel.mp4",
       "ate": "2026-12-26"
     },
     {
@@ -108,20 +108,20 @@
     {
       "tipo": "video",
       "titulo": "Contagem: faltam 12 dias para o Natal",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f614fb30870b9cd9fa5eeea9fdc9fa843e4f8e83/videos-auto/2026-12-13-contagem-natal.mp4",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@481ca3fa7800fced75017f8093eba73a38d72919/videos-auto/2026-12-13-contagem-natal.mp4",
       "de": "2026-12-13",
       "ate": "2026-12-13"
     },
     {
       "tipo": "video",
       "titulo": "Mito ou verdade: o camelo guarda água nas corcovas?",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f614fb30870b9cd9fa5eeea9fdc9fa843e4f8e83/videos-auto/2026-12-13-mito-camelo.mp4",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@481ca3fa7800fced75017f8093eba73a38d72919/videos-auto/2026-12-13-mito-camelo.mp4",
       "ate": "2026-12-25"
     },
     {
       "tipo": "video",
       "titulo": "Você sabia: a primeira Copa do Mundo foi em 1930",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f614fb30870b9cd9fa5eeea9fdc9fa843e4f8e83/videos-auto/2026-12-13-sabia-copa-1930.mp4",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@481ca3fa7800fced75017f8093eba73a38d72919/videos-auto/2026-12-13-sabia-copa-1930.mp4",
       "ate": "2026-12-25"
     }
   ],
