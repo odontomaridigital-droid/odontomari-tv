@@ -204,6 +204,12 @@ const CONFIG = {
   // Som dos vídeos: true = toca com áudio (na TV box, ative "Autoplay de vídeos" no Fully Kiosk)
   somNosVideos: true,
 
+  // Música ambiente baixinha tocando o tempo todo (criada pelo robô, sem direitos autorais de terceiros).
+  // Deixe '' para desligar. Volume de 0 a 1; enquanto um vídeo toca com som, ela abaixa para não atrapalhar.
+  musicaAmbiente: 'https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f614fb30870b9cd9fa5eeea9fdc9fa843e4f8e83/audio/musica-ambiente.mp3',
+  volumeMusica: 0.25,
+  volumeMusicaNoVideo: 0.06,
+
   // Tempo de cada card na tela, em segundos (vídeos tocam até o fim)
   segundosPorCard: 12,
 
@@ -435,7 +441,17 @@ const init = async () => {
 let cur = -1, timer;
 /* Som: TVs e navegadores só liberam áudio automático depois de um toque/tecla (ou com o
    "Autoplay de vídeos" ligado no Fully Kiosk). Ao apertar qualquer tecla do controle, o som volta. */
-const liberaSom = () => { const v = document.querySelector('.slide.on video'); if (v && CONFIG.somNosVideos) { v.muted = false; v.play().catch(() => {}); } };
+/* Música ambiente: toca em loop; abaixa sozinha enquanto um vídeo toca com som e volta devagar depois. */
+const musica = CONFIG.musicaAmbiente ? new Audio(CONFIG.musicaAmbiente) : null;
+if (musica) { musica.loop = true; musica.preload = 'auto'; musica.volume = CONFIG.volumeMusica; }
+const tocaMusica = () => { if (musica && musica.paused) musica.play().catch(() => {}); };
+if (musica) setInterval(() => {
+  const v = document.querySelector('.slide.on video');
+  const alvo = (v && !v.muted && !v.paused) ? CONFIG.volumeMusicaNoVideo : CONFIG.volumeMusica;
+  const d = alvo - musica.volume;
+  musica.volume = Math.min(1, Math.max(0, Math.abs(d) < 0.02 ? alvo : musica.volume + Math.sign(d) * 0.02));
+}, 100);
+const liberaSom = () => { tocaMusica(); const v = document.querySelector('.slide.on video'); if (v && CONFIG.somNosVideos) { v.muted = false; v.play().catch(() => {}); } };
 ['click','keydown','touchstart'].forEach(ev => addEventListener(ev, liberaSom));
 const pronto = v => new Promise(res => {
   if (v.readyState >= 3) return res(true);
@@ -451,6 +467,7 @@ const show = async i => {
   if (plan[i].tipo !== 'video' && cur !== -1) faixas();
   slides.forEach((s, k) => s.classList.toggle('on', k === i));
   cur = i;
+  tocaMusica();
   const v = slides[i].querySelector('video');
   if (v) {
     v.currentTime = 0;

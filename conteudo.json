@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-13T11:47:00-03:00",
+  "atualizado_em": "2026-12-13T11:47:49-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -51,13 +51,13 @@
     {
       "tipo": "video",
       "titulo": "Mito ou verdade: raio cai duas vezes no mesmo lugar?",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@fba5ce7a2b144f4aef7ccada28a8ae8dc8c3c730/videos-auto/2026-12-12-mito-raio.mp4",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f614fb30870b9cd9fa5eeea9fdc9fa843e4f8e83/videos-auto/2026-12-12-mito-raio.mp4",
       "ate": "2026-12-26"
     },
     {
       "tipo": "video",
       "titulo": "Você sabia: o mel praticamente não estraga",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@fba5ce7a2b144f4aef7ccada28a8ae8dc8c3c730/videos-auto/2026-12-12-sabia-mel.mp4",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f614fb30870b9cd9fa5eeea9fdc9fa843e4f8e83/videos-auto/2026-12-12-sabia-mel.mp4",
       "ate": "2026-12-26"
     },
     {
@@ -108,20 +108,20 @@
     {
       "tipo": "video",
       "titulo": "Contagem: faltam 12 dias para o Natal",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@fba5ce7a2b144f4aef7ccada28a8ae8dc8c3c730/videos-auto/2026-12-13-contagem-natal.mp4",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f614fb30870b9cd9fa5eeea9fdc9fa843e4f8e83/videos-auto/2026-12-13-contagem-natal.mp4",
       "de": "2026-12-13",
       "ate": "2026-12-13"
     },
     {
       "tipo": "video",
       "titulo": "Mito ou verdade: o camelo guarda água nas corcovas?",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@fba5ce7a2b144f4aef7ccada28a8ae8dc8c3c730/videos-auto/2026-12-13-mito-camelo.mp4",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f614fb30870b9cd9fa5eeea9fdc9fa843e4f8e83/videos-auto/2026-12-13-mito-camelo.mp4",
       "ate": "2026-12-25"
     },
     {
       "tipo": "video",
       "titulo": "Você sabia: a primeira Copa do Mundo foi em 1930",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@fba5ce7a2b144f4aef7ccada28a8ae8dc8c3c730/videos-auto/2026-12-13-sabia-copa-1930.mp4",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f614fb30870b9cd9fa5eeea9fdc9fa843e4f8e83/videos-auto/2026-12-13-sabia-copa-1930.mp4",
       "ate": "2026-12-25"
     }
   ],
