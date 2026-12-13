@@ -204,10 +204,12 @@ const CONFIG = {
   // Som dos vídeos: true = toca com áudio (na TV box, ative "Autoplay de vídeos" no Fully Kiosk)
   somNosVideos: true,
 
-  // Música ambiente baixinha tocando o tempo todo (criada pelo robô, sem direitos autorais de terceiros).
-  // Deixe '' para desligar. Volume de 0 a 1; enquanto um vídeo toca com som, ela abaixa para não atrapalhar.
-  musicaAmbiente: 'https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f614fb30870b9cd9fa5eeea9fdc9fa843e4f8e83/audio/musica-ambiente.mp3',
-  volumeMusica: 0.25,
+  // Música ambiente baixinha tocando o tempo todo. Deixe '' para desligar. Volume de 0 a 1;
+  // enquanto um vídeo toca com som, ela abaixa para não atrapalhar.
+  // Música atual: "The Beat of Nature", de folk_acoustic (Pixabay, Licença de Conteúdo Pixabay: uso livre,
+  // sem atribuição obrigatória). O arquivo fica no cPanel, na mesma pasta desta página (tv/musica-ambiente.mp3).
+  musicaAmbiente: 'musica-ambiente.mp3',
+  volumeMusica: 0.18,
   volumeMusicaNoVideo: 0.06,
 
   // Tempo de cada card na tela, em segundos (vídeos tocam até o fim)
