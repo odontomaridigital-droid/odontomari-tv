@@ -1,0 +1,9 @@
+# TV Odontomari: a página, a aprovação e as listas (php/json) nunca ficam guardadas em cache,
+# para a TV box sempre buscar a versão mais nova ao recarregar. Músicas, vídeos e imagens continuam com cache normal.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html?|php|json)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+</IfModule>
