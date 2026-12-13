@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera vídeos animados curtos (sem áudio) para a TV da Odontomari — versão 2, com efeitos.
+"""Gera vídeos animados curtos para a TV da Odontomari — versão 2, com efeitos visuais e sonoros.
 
 Uso:  python3 gerador/gerar_video.py especificacao.json saida.mp4
 
@@ -12,6 +12,7 @@ Limites para caber: pergunta/título até 90 caracteres, explicação/texto até
 Efeitos: entrada com faixas diagonais, fundo em movimento com partículas, texto palavra por
 palavra, brilho passando no texto, anel de contagem, carimbo com tremor, flash e confete,
 número rolando, barra de progresso e encerramento com o logo e o Instagram da clínica.
+Som (gerador/som.py): tique na contagem 3-2-1, "plim" na resposta/no número e no logo final.
 """
 import json, os, subprocess, sys, datetime, math, random
 import numpy as np
@@ -495,6 +496,16 @@ def gerar(spec, saida):
     p.stdin.close()
     if p.wait() != 0:
         raise SystemExit('ffmpeg falhou')
+    # efeitos sonoros (sintetizados em gerador/som.py)
+    sys.path.insert(0, AQUI)
+    import som
+    total = MODELOS[spec['modelo']](spec)[0]
+    os.replace(saida, saida + '.mudo.mp4')
+    try:
+        som.poe_no_video(saida + '.mudo.mp4', spec['modelo'], total, saida)
+    finally:
+        if os.path.exists(saida + '.mudo.mp4'):
+            os.remove(saida + '.mudo.mp4')
 
 
 if __name__ == '__main__':
