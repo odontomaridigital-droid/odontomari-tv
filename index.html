@@ -94,6 +94,46 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 .ticker .run span{margin-right:3vw}
 .ticker .run em{font-style:normal;color:var(--red);margin-right:3vw;font-weight:800}
 @keyframes roll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+
+/* ---- animações dos cards (v2): tudo com transform/opacity, leve para a TV box ---- */
+:root{--cardT:12s}
+@keyframes subir{from{opacity:0;transform:translateY(1.6vw)}to{opacity:1;transform:none}}
+@keyframes palavra{0%{opacity:0;transform:translateY(1.6vw)}65%{opacity:1;transform:translateY(-.25vw)}100%{opacity:1;transform:none}}
+@keyframes entraEsq{0%{opacity:0;transform:translateX(-8vw)}70%{opacity:1;transform:translateX(.5vw)}100%{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.55) rotate(-8deg)}70%{opacity:1;transform:scale(1.06) rotate(1deg)}100%{opacity:1;transform:none}}
+@keyframes flutua{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-1.2vw) rotate(1.5deg)}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes bolha{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(-95vh);opacity:0}}
+@keyframes enche{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes faixa{from{transform:translateX(-150%) skewX(-18deg)}to{transform:translateX(250%) skewX(-18deg)}}
+.slide .w{display:inline-block;opacity:0;white-space:pre}
+.slide.on .w{animation:palavra .65s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.4s + var(--i) * .08s)}
+.card .sub{display:block;width:7vw;height:.45vw;border-radius:.3vw;background:var(--red);transform:scaleX(0);transform-origin:left;margin-top:-.4vw}
+.slide.on .card .sub{animation:enche .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--fimT,1.2s)}
+.slide.on .card .tag,.slide.on .news .tag{animation:entraEsq .75s cubic-bezier(.2,.8,.2,1) .15s both}
+.slide.on .card .txt p,.slide.on .card .txt>div{animation:subir .8s ease-out both;animation-delay:calc(var(--fimT,1.2s) + .25s)}
+.card .art{isolation:isolate}
+.card .art>svg,.card .art>.qrbox{position:relative;z-index:1}
+.slide.on .card .art>svg{animation:pop .85s cubic-bezier(.2,.8,.2,1) .3s both,flutua 4.5s ease-in-out 1.2s infinite}
+.slide.on .card .art>.qrbox{animation:pop .85s cubic-bezier(.2,.8,.2,1) .3s both}
+.slide.on .card .art.foto{animation:kb var(--cardT) linear both}
+.card .art .b{position:absolute;bottom:-4vw;border-radius:50%;background:rgba(255,255,255,.22);z-index:0;opacity:0}
+.card .art.gray .b{background:rgba(184,18,27,.13)}
+.slide.on .card .art .b{animation:bolha linear infinite}
+.slide .prog{position:absolute;left:0;bottom:0;width:100%;height:.45vw;background:var(--red);transform:scaleX(0);transform-origin:left;z-index:4;opacity:.9}
+.slide.on .prog{animation:enche var(--cardT) linear both}
+.slide.on .news img{animation:kb var(--cardT) linear both}
+.slide.on .news h1{animation:subir .9s ease-out .45s both}
+.slide.on .news .cr{animation:subir .9s ease-out .8s both}
+.slide.on .welcome img{animation:pop 1s cubic-bezier(.2,.8,.2,1) .2s both}
+.slide.on .welcome h1{animation:subir .9s ease-out .8s both}
+.slide.on .welcome .script{animation:subir .9s ease-out 1.3s both}
+.slide.on .welcome p{animation:subir .9s ease-out 1.7s both}
+.swipe{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.swipe i{position:absolute;top:-10%;bottom:-10%;left:0;width:55%;animation:faixa 1.05s cubic-bezier(.65,0,.35,1) both}
+.swipe i:nth-child(1){background:var(--red-d)}
+.swipe i:nth-child(2){background:var(--gray);animation-delay:.07s}
+.swipe i:nth-child(3){background:var(--red);animation-delay:.14s}
 </style>
 </head>
 <body>
@@ -324,6 +364,35 @@ const build = s => {
   else el.innerHTML = `<div class="card"><div class="txt"><span class="tag">${esc(s.tag||'')}</span><h1>${esc(s.titulo||'')}</h1><p>${esc(s.texto||'')}</p></div>${s.foto&&FOTOS[s.foto]?`<div class="art foto" style="background-image:url(${FOTOS[s.foto]})"></div>`:`<div class="art ${s.fundo==='cinza'?'gray':''}">${ART[s.arte]||ART.dente}</div>`}</div>`;
   main.insertBefore(el, dots); return el;
 };
+
+/* ---------- animações dos cards (v2) ---------- */
+document.documentElement.style.setProperty('--cardT', CONFIG.segundosPorCard + 's');
+const palavras = h => {            // separa o título em palavras para entrarem uma a uma
+  if (!h) return 0;
+  const ws = h.textContent.trim().split(/\s+/).filter(Boolean);
+  h.innerHTML = ws.map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}${i < ws.length - 1 ? ' ' : ''}</span>`).join('');
+  return ws.length;
+};
+const anima = (el, s) => {
+  if (s.tipo === 'video') return;
+  const card = el.querySelector('.card');
+  if (card) {
+    const n = palavras(card.querySelector('h1'));
+    const fim = (0.4 + n * 0.08 + 0.5).toFixed(2) + 's';
+    card.style.setProperty('--fimT', fim);
+    const h = card.querySelector('h1'); if (h) h.insertAdjacentHTML('afterend', '<i class="sub"></i>');
+    const art = card.querySelector('.art:not(.foto)');
+    if (art) art.insertAdjacentHTML('afterbegin', Array.from({length: 7}, (_, k) => {
+      const t = 1.2 + Math.random() * 3.2, d = 7 + Math.random() * 7;
+      return `<i class="b" style="left:${(5 + Math.random() * 85).toFixed(1)}%;width:${t}vw;height:${t}vw;animation-duration:${d.toFixed(1)}s;animation-delay:-${(Math.random() * d).toFixed(1)}s"></i>`;
+    }).join(''));
+  }
+  el.insertAdjacentHTML('beforeend', '<div class="prog"></div>');
+};
+const faixas = () => {
+  const sw = document.createElement('div'); sw.className = 'swipe'; sw.innerHTML = '<i></i><i></i><i></i>';
+  main.appendChild(sw); setTimeout(() => sw.remove(), 1400);
+};
 let slides = [], plan = [], midiaAtual = null, conteudoAtual = null, aprovAtual = null;
 const init = async () => {
   let midia = [];
@@ -357,7 +426,7 @@ const init = async () => {
   let m = 0;
   base.forEach((it, i) => { plan.push(it); if (i % 2 === 1 && m < midia.length) plan.push(midia[m++]); });
   while (m < midia.length) plan.push(midia[m++]);
-  slides = plan.map(build);
+  slides = plan.map(s => { const el = build(s); anima(el, s); return el; });
   dots.style.display = 'none';
   if (qrLink && qrLink!=='https://g.page/r/Ca-YvF6XFe2PEBM/review' && window.QRCode) { const q = document.getElementById('qr'); if (q) new QRCode(q, {text: qrLink, width: 512, height: 512, colorDark:'#1d1d1f'}); }
   next();
@@ -379,6 +448,7 @@ const show = async i => {
   const vid = slides[i].querySelector('video');
   if (vid && !(await pronto(vid))) { cur = i; return next(); }  // vídeo não carregou: pula, tenta na próxima volta
   if (plan[i].tipo === 'noticia' && !fillNews(slides[i])) { cur = i; return next(); }
+  if (plan[i].tipo !== 'video' && cur !== -1) faixas();
   slides.forEach((s, k) => s.classList.toggle('on', k === i));
   cur = i;
   const v = slides[i].querySelector('video');
