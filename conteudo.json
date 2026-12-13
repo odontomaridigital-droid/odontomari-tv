@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-12T19:30:00-03:00",
+  "atualizado_em": "2026-12-13T06:46:31-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -23,24 +23,6 @@
     },
     {
       "tipo": "card",
-      "tag": "Curiosidade",
-      "titulo": "O polvo tem três corações",
-      "texto": "Dois deles bombeiam sangue para as brânquias e o terceiro leva o sangue para o resto do corpo. E o sangue dele é azul!",
-      "arte": "lampada",
-      "fundo": "cinza",
-      "ate": "2026-12-26"
-    },
-    {
-      "tipo": "card",
-      "tag": "Mito ou verdade?",
-      "titulo": "Dá para ver a Muralha da China do espaço a olho nu?",
-      "texto": "Mito! Ela é muito comprida, mas estreita demais e da mesma cor do terreno. Os próprios astronautas dizem que não conseguem enxergá-la sem ajuda.",
-      "arte": "quiz",
-      "fundo": "vermelho",
-      "ate": "2026-12-26"
-    },
-    {
-      "tipo": "card",
       "tag": "Mito ou verdade?",
       "titulo": "A banana é uma fruta do tipo baga, e o morango não?",
       "texto": "Verdade! Para a botânica, a banana é uma baga. Já o morango não é, porque as \"sementinhas\" de fora é que são os frutos de verdade.",
@@ -55,15 +37,6 @@
       "texto": "As marquinhas do nariz de cada cão formam um desenho único. Não existem dois focinhos iguais.",
       "arte": "pata",
       "fundo": "vermelho",
-      "ate": "2026-12-26"
-    },
-    {
-      "tipo": "card",
-      "tag": "Pets",
-      "titulo": "Gatos dormem de 12 a 16 horas por dia",
-      "texto": "Eles guardam energia para os momentos de caça e brincadeira, que costumam acontecer no começo da manhã e no fim da tarde.",
-      "arte": "pata",
-      "fundo": "cinza",
       "ate": "2026-12-26"
     },
     {
@@ -88,11 +61,68 @@
       "ate": "2026-12-26"
     },
     {
+      "tipo": "card",
+      "tag": "Agenda Americana",
+      "titulo": "Terça (15/12) tem coral e Banda Municipal na Praça",
+      "texto": "Às 19h, Coral InCantus; às 20h, Banda Municipal Monsenhor Nazareno Maggi. Na Praça Comendador Müller, no Centro. Grátis, no EnCantos e Luzes de Natal.",
+      "arte": "calendario",
+      "fundo": "cinza",
+      "ate": "2026-12-15"
+    },
+    {
+      "tipo": "card",
+      "tag": "Agenda Americana",
+      "titulo": "O Trem Iluminado de Natal vem para Americana",
+      "texto": "Chega na quinta (17/12), por volta das 22h, à Estação Cultura (Av. Dr. Antônio Lobo, 166). Visitação gratuita até sexta (18/12), às 19h.",
+      "arte": "calendario",
+      "fundo": "vermelho",
+      "ate": "2026-12-18"
+    },
+    {
+      "tipo": "card",
+      "tag": "Agenda Americana",
+      "titulo": "Sábado (19/12) tem o encerramento do Natal na Praça",
+      "texto": "Nicoli Francini às 18h30 e Sarah Farias às 20h30, na Praça Comendador Müller, no Centro. Entrada gratuita.",
+      "arte": "calendario",
+      "fundo": "cinza",
+      "ate": "2026-12-19"
+    },
+    {
+      "tipo": "card",
+      "tag": "Moda",
+      "titulo": "A calça jeans nasceu como roupa de trabalho",
+      "texto": "Em 1873, Levi Strauss e Jacob Davis patentearam a calça com rebites de metal, feita para aguentar o trabalho pesado. Só depois ela virou moda no mundo todo.",
+      "arte": "lampada",
+      "fundo": "vermelho",
+      "ate": "2026-12-27"
+    },
+    {
+      "tipo": "card",
+      "tag": "Dica para os pais",
+      "titulo": "Que tal ler uma história em voz alta hoje?",
+      "texto": "Ler junto com as crianças ajuda a ampliar o vocabulário, estimula a imaginação e cria um momento gostoso de carinho em família.",
+      "arte": "lampada",
+      "fundo": "cinza",
+      "ate": "2026-12-27"
+    },
+    {
       "tipo": "video",
-      "titulo": "Contagem: faltam 13 dias para o Natal",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@6a96c51c4719bad90c8c75d3165c727742fdf84b/videos-auto/2026-12-12-contagem-natal.mp4",
-      "de": "2026-12-12",
-      "ate": "2026-12-12"
+      "titulo": "Contagem: faltam 12 dias para o Natal",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@2042677f5f1177ccbf739b96da4843d424eeee42/videos-auto/2026-12-13-contagem-natal.mp4",
+      "de": "2026-12-13",
+      "ate": "2026-12-13"
+    },
+    {
+      "tipo": "video",
+      "titulo": "Mito ou verdade: o camelo guarda água nas corcovas?",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@2042677f5f1177ccbf739b96da4843d424eeee42/videos-auto/2026-12-13-mito-camelo.mp4",
+      "ate": "2026-12-25"
+    },
+    {
+      "tipo": "video",
+      "titulo": "Você sabia: a primeira Copa do Mundo foi em 1930",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@2042677f5f1177ccbf739b96da4843d424eeee42/videos-auto/2026-12-13-sabia-copa-1930.mp4",
+      "ate": "2026-12-25"
     }
   ],
   "aguardando_aprovacao": [
@@ -107,6 +137,18 @@
       "aprovado": false,
       "id": "robo-2026-12-12-esmalte",
       "ate": "2026-12-31"
+    },
+    {
+      "tipo": "card",
+      "tag": "Você sabia?",
+      "titulo": "A boca produz cerca de 1 litro de saliva por dia",
+      "texto": "A saliva ajuda a engolir, a sentir o gosto dos alimentos e a proteger os dentes, porque limpa a boca e equilibra a acidez.",
+      "arte": "dente",
+      "fundo": "vermelho",
+      "saude": true,
+      "aprovado": false,
+      "id": "robo-2026-12-13-saliva",
+      "ate": "2027-01-12"
     }
   ],
   "aprovados_saude": [],
