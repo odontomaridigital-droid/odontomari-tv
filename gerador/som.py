@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Sons da TV da Odontomari, sintetizados aqui mesmo (sem direitos autorais de terceiros).
 
-  efeitos(modelo, total)  -> faixa de efeitos (tique da contagem, "plim" da resposta...) em float32
-  musica(saida.mp3)       -> música ambiente calma, ~3 min, que emenda sem corte quando repete
+  efeitos(modelo, total)  -> faixa de efeitos (sopro nas faixas, tique da contagem, batida macia) em float32
+  musica(saida.mp3)       -> música ambiente calma (só acordes e baixo, sem notas de sino), ~3 min, emenda sem corte
 
 Uso direto:  python3 gerador/som.py musica saida.mp3
 """
@@ -40,28 +40,53 @@ def sino(m, dur=1.6, vol=1.0):
     return vol * s * env(n, .003, .45)
 
 
-def tique(m=84):
-    n = int(.25 * SR); t = np.arange(n) / SR
-    return np.sin(2 * np.pi * hz(m) * t) * np.exp(-t / .03) * 0.6
+def tique(m=79):
+    """Tique curto e seco da contagem 3-2-1 (madeira, não sino)."""
+    n = int(.12 * SR); t = np.arange(n) / SR
+    return np.sin(2 * np.pi * hz(m) * t) * np.exp(-t / .012) * 0.45
+
+
+def _passa_baixa(x, janela):
+    k = np.ones(max(1, int(janela))) / max(1, int(janela))
+    return np.convolve(x, k, mode='same')
+
+
+def whoosh(dur=.75, vol=1.0, seed=1):
+    """Sopro de ar acompanhando as faixas que cruzam a tela."""
+    n = int(dur * SR); t = np.arange(n) / SR
+    rng = np.random.default_rng(seed)
+    ruido = rng.standard_normal(n)
+    escuro, claro = _passa_baixa(ruido, 60), _passa_baixa(ruido, 12)
+    p = t / dur
+    brilho = np.sin(np.pi * p) ** 2                 # abre e fecha o "filtro"
+    env = np.sin(np.pi * np.clip(p, 0, 1)) ** 1.5    # sobe e desce suave
+    return vol * (escuro * (1 - brilho) + claro * brilho * 0.6) * env * 2.2
+
+
+def pop(vol=1.0):
+    """Batida macia e grave (carimbo, número que pousa): sem timbre de sino."""
+    n = int(.35 * SR); t = np.arange(n) / SR
+    f = 150 * np.exp(-t / .08) + 70
+    fase = 2 * np.pi * np.cumsum(f) / SR
+    return vol * np.sin(fase) * np.exp(-t / .09)
 
 
 def efeitos(modelo, total, outro=2.4):
-    """Momentos casados com gerar_video.py (versão 2)."""
+    """Momentos casados com gerar_video.py (versão 2). Sem sinos: sopros, tiques e batidas macias."""
     x = np.zeros(int((total + 1) * SR))
 
     def add(s, t0):
         i = int(t0 * SR); x[i:i + len(s)] += s[:len(x) - i]
+    add(whoosh(.7, .8, seed=1), 0.0)                                    # faixas abrindo
     if modelo == 'mito_verdade':
         for i in range(3):
-            add(tique(), 5.0 + i * 1.03)                        # 3, 2, 1
-        add(sino(84) + sino(88, vol=.7) + sino(91, vol=.5), 8.5)  # carimbo MITO!/VERDADE!
-    elif modelo == 'voce_sabia':
-        add(sino(79, vol=.6) + sino(84, vol=.5), 0.45)           # etiqueta entrando
+            add(tique(), 5.0 + i * 1.03)                                # 3, 2, 1
+        add(pop(1.0), 8.5); add(whoosh(.4, .35, seed=2), 8.45)                   # carimbo MITO!/VERDADE!
     elif modelo == 'contagem':
-        add(sino(84, vol=.6) + sino(88, vol=.5) + sino(91, vol=.4), 2.5)  # número pousa
-    add(sino(91, vol=.25) + sino(96, vol=.18), total - outro + 0.1)       # logo no encerramento
-    y = reverb(x, 1.5, 0.25)[:int(total * SR)]
-    return (y / np.max(np.abs(y)) * 0.5).astype(np.float32)
+        add(pop(.9), 2.5)                                               # número pousa
+    add(whoosh(.7, .8, seed=3), total - outro - 0.35)                    # faixas indo para o logo
+    y = reverb(x, 1.0, 0.15)[:int(total * SR)]
+    return (y / np.max(np.abs(y)) * 0.45).astype(np.float32)
 
 
 def musica(saida, seed=7):
@@ -79,17 +104,9 @@ def musica(saida, seed=7):
             t0 = r * ciclo + c * 2 * bar; n = int(2 * bar * SR + 2 * SR); t = np.arange(n) / SR
             pad = sum(np.sin(2 * np.pi * hz(m) * (1 + d) * t) for m in ac[1:] for d in (-.002, .002))
             e = np.minimum(1, t / 1.5) * np.clip((2 * bar + 1.5 - t) / 1.5, 0, 1)
-            add(pad * e * 0.05, t0)
+            add(pad * e * 0.07, t0)
             b = np.sin(2 * np.pi * hz(ac[0] - 12) * t) * env(n, .05, 2.5)
             add(b * 0.18, t0); add(b * 0.12, t0 + bar)
-            if r > 0:
-                notas = [s for s in escala if s % 12 in [x % 12 for x in ac] + [2, 7]]
-                for k in range(8):
-                    if rng.random() < 0.55:
-                        m = rng.choice(notas); nn = int(2.5 * SR); tt = np.arange(nn) / SR
-                        s = (np.sin(2 * np.pi * hz(m) * tt) + .25 * np.sin(2 * np.pi * 2 * hz(m) * tt)
-                             + .08 * np.sin(2 * np.pi * 3.01 * hz(m) * tt)) * env(nn, .005, .7)
-                        add(s * 0.09, t0 + k * beat + rng.random() * 0.02)
     out = reverb(out)
     M = int(total * SR); y = out[:M].copy(); cauda = out[M:]; y[:len(cauda)] += cauda[:M]  # emenda sem corte
     y = (y / np.max(np.abs(y)) * 0.6).astype(np.float32)

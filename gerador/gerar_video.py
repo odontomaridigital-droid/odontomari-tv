@@ -12,7 +12,7 @@ Limites para caber: pergunta/título até 90 caracteres, explicação/texto até
 Efeitos: entrada com faixas diagonais, fundo em movimento com partículas, texto palavra por
 palavra, brilho passando no texto, anel de contagem, carimbo com tremor, flash e confete,
 número rolando, barra de progresso e encerramento com o logo e o Instagram da clínica.
-Som (gerador/som.py): tique na contagem 3-2-1, "plim" na resposta/no número e no logo final.
+Som (gerador/som.py): sopro nas faixas, tique na contagem 3-2-1 e batida macia na resposta/no número (sem sinos).
 """
 import json, os, subprocess, sys, datetime, math, random
 import numpy as np
