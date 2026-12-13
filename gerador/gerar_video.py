@@ -110,10 +110,11 @@ class Texto:
     def __init__(self, texto, tam, cor, largura, peso=b'ExtraBold', entre=1.18, max_linhas=4, sombra=False):
         while True:
             f = fonte(tam, peso)
+            esp = f.getlength(' ') * 1.25
+            larg = lambda ws: sum(f.getlength(w) for w in ws) + esp * (len(ws) - 1)
             linhas, atual = [], []
             for p in texto.split():
-                t = ' '.join(atual + [p])
-                if f.getlength(t) <= largura or not atual:
+                if larg(atual + [p]) <= largura or not atual:
                     atual.append(p)
                 else:
                     linhas.append(atual); atual = [p]
@@ -122,14 +123,13 @@ class Texto:
             if len(linhas) <= max_linhas or tam <= 22:
                 break
             tam = int(tam * 0.9)
-        self.tam, alt, esp = tam, int(tam * entre), f.getlength(' ')
+        self.tam, alt = tam, int(tam * entre)
         self.w, self.h = largura, alt * len(linhas) + tam // 3
         self.bloco = Image.new('RGBA', (self.w, self.h), (0, 0, 0, 0))
         self.palavras, self.linhas = [], []
         pad = 8
         for i, ln in enumerate(linhas):
-            frase = ' '.join(ln)
-            x = (largura - f.getlength(frase)) / 2
+            x = (largura - larg(ln)) / 2
             self.linhas.append([])
             for p in ln:
                 pw = int(f.getlength(p)) + 2 * pad
