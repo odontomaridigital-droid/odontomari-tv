@@ -113,7 +113,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 .slide.on .card .tag,.slide.on .news .tag{animation:entraEsq .75s cubic-bezier(.2,.8,.2,1) .15s both}
 .slide.on .card .txt p,.slide.on .card .txt>div{animation:subir .8s ease-out both;animation-delay:calc(var(--fimT,1.2s) + .25s)}
 .card .art{isolation:isolate}
-.card .art>svg,.card .art>.qrbox{position:relative;z-index:1}
+.card .art>*:not(.b){position:relative;z-index:1}
 .slide.on .card .art>svg{animation:pop .85s cubic-bezier(.2,.8,.2,1) .3s both,flutua 4.5s ease-in-out 1.2s infinite}
 .slide.on .card .art>.qrbox{animation:pop .85s cubic-bezier(.2,.8,.2,1) .3s both}
 .slide.on .card .art.foto{animation:kb var(--cardT) linear both}
@@ -227,7 +227,7 @@ const CONFIG = {
     { tipo:'card', tag:'Impressão 3D', titulo:'Impressoras 3D aqui mesmo, na clínica',
       texto:'O que foi planejado no computador ganha forma nas nossas próprias impressoras 3D, com precisão e sem depender de terceiros.', foto:'impressora' },
     { tipo:'card', tag:'Fluxo digital', titulo:'Do escaneamento à peça pronta',
-      texto:'Escaneamos, planejamos no computador e produzimos aqui dentro. Você acompanha cada etapa na tela.', arte:'fluxo', fundo:'vermelho' },
+      texto:'Escaneamos seu sorriso em 3D, planejamos tudo no computador e produzimos a peça aqui mesmo, nas nossas impressoras 3D.', arte:'fluxo', fundo:'vermelho' },
     { tipo:'card', saude:true, id:'card-gengiva', tag:'Atenção', titulo:'Gengiva sangrando ao escovar?',
       texto:'Sangramento é um sinal de alerta. Converse com nossa equipe para uma avaliação.', arte:'gengiva', fundo:'vermelho' },
     { tipo:'card', saude:true, id:'card-6-meses', tag:'Prevenção', titulo:'Visite o dentista pelo menos a cada 6 meses',
