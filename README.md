@@ -11,3 +11,16 @@ Conteúdo da TV da sala de espera da Odontomari (tv.odontomari.com.br).
 - `midia/` – backup dos vídeos, imagens e fotos que estão no cPanel, e da página antiga.
 - `videos-auto/` – vídeos animados curtos feitos pelo robô com `gerador/gerar_video.py` (modelos: mito_verdade, voce_sabia, contagem; versão 2 com efeitos: faixas de transição, texto palavra por palavra, brilho, confete, contagem com anel e encerramento com logo e Instagram). A TV toca esses vídeos pelo jsDelivr, com o endereço fixado no commit. Desde 13/12 os vídeos têm efeitos sonoros (`gerador/som.py`).
 - `audio/musica-ambiente.mp3` – música ambiente da TV, criada pelo robô (sem direitos autorais de terceiros). Volume em `CONFIG.volumeMusica` no `index.html`.
+
+## Música de fundo (playlist)
+
+A TV toca todas as músicas (mp3) da pasta `musicas/` do cPanel (`/home1/odontomari/tv/musicas`), em ordem
+sorteada, trocando ao fim de cada uma. A lista vem de `musicas.php`. Os arquivos ficam só no cPanel, não no GitHub.
+
+**Renovação a cada 15 dias** (feita pelo Claude a pedido do dono, pelo navegador do app no computador dele):
+1. Entrar no cPanel (o dono digita usuário e senha).
+2. No Pixabay (pixabay.com/music), escolher 6 músicas instrumentais e calmas (violão, piano suave, bossa nova,
+   jazz tranquilo, café/lounge), sem voz, sem sinos e sem clima de festa. Só Licença de Conteúdo Pixabay.
+3. Baixar cada mp3 no navegador e subir para `tv/musicas/` (UAPI Fileman/upload_files), com nome
+   `titulo-autor.mp3` (minúsculas, sem acento).
+4. Apagar as 6 músicas mais antigas da pasta (ficam sempre 12) e conferir na TV que a playlist toca e troca.
