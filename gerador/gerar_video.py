@@ -23,7 +23,7 @@ W, H, FPS = 1280, 720, 30
 RED, RED_D, INK, WHITE = (184, 18, 27), (110, 8, 14), (29, 29, 31), (255, 255, 255)
 GRAY, LIGHT = (160, 160, 164), (246, 246, 247)
 GREEN = (30, 140, 70)
-INSTAGRAM = '@dramarinalva'
+INSTAGRAM = '@dramarinalvacordeiro'
 OUTRO = 2.4          # duração do encerramento com o logo
 TRANS = 0.7          # duração das faixas de transição
 
