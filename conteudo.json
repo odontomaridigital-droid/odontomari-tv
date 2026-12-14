@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-13T19:20:32-03:00",
+  "atualizado_em": "2026-12-14T06:46:18-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -14,44 +14,11 @@
     },
     {
       "tipo": "card",
-      "tag": "Você sabia?",
-      "titulo": "Por que a nossa cidade se chama Americana?",
-      "texto": "Depois da Guerra Civil dos Estados Unidos, famílias norte-americanas se mudaram para a região. A vila ficou conhecida como \"Vila dos Americanos\" e o nome pegou.",
-      "arte": "lampada",
-      "fundo": "vermelho",
-      "ate": "2026-12-26"
-    },
-    {
-      "tipo": "card",
-      "tag": "Mito ou verdade?",
-      "titulo": "A banana é uma fruta do tipo baga, e o morango não?",
-      "texto": "Verdade! Para a botânica, a banana é uma baga. Já o morango não é, porque as \"sementinhas\" de fora é que são os frutos de verdade.",
-      "arte": "prato",
-      "fundo": "cinza",
-      "ate": "2026-12-26"
-    },
-    {
-      "tipo": "card",
       "tag": "Pets",
       "titulo": "O focinho do cachorro é como uma impressão digital",
       "texto": "As marquinhas do nariz de cada cão formam um desenho único. Não existem dois focinhos iguais.",
       "arte": "focinho",
       "fundo": "vermelho",
-      "ate": "2026-12-26"
-    },
-    {
-      "tipo": "card",
-      "tag": "Esporte",
-      "titulo": "Quanto corre um jogador de futebol?",
-      "texto": "Em uma partida, um meio-campista costuma percorrer de 10 a 12 quilômetros. É como dar 25 voltas numa pista de atletismo.",
-      "arte": "bola",
-      "fundo": "vermelho",
-      "ate": "2026-12-26"
-    },
-    {
-      "tipo": "video",
-      "titulo": "Mito ou verdade: raio cai duas vezes no mesmo lugar?",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@481ca3fa7800fced75017f8093eba73a38d72919/videos-auto/2026-12-12-mito-raio.mp4",
       "ate": "2026-12-26"
     },
     {
@@ -107,13 +74,6 @@
     },
     {
       "tipo": "video",
-      "titulo": "Contagem: faltam 12 dias para o Natal",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@481ca3fa7800fced75017f8093eba73a38d72919/videos-auto/2026-12-13-contagem-natal.mp4",
-      "de": "2026-12-13",
-      "ate": "2026-12-13"
-    },
-    {
-      "tipo": "video",
       "titulo": "Mito ou verdade: o camelo guarda água nas corcovas?",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@481ca3fa7800fced75017f8093eba73a38d72919/videos-auto/2026-12-13-mito-camelo.mp4",
       "ate": "2026-12-25"
@@ -133,6 +93,46 @@
       "fundo": "vermelho",
       "de": "2026-12-13",
       "ate": "2026-12-27"
+    },
+    {
+      "tipo": "card",
+      "tag": "Mito ou verdade?",
+      "titulo": "O polvo tem três corações?",
+      "texto": "Verdade! Dois corações bombeiam o sangue para as brânquias e o terceiro leva o sangue para o resto do corpo. E o sangue do polvo é azulado.",
+      "arte": "quiz",
+      "fundo": "cinza",
+      "ate": "2026-12-26"
+    },
+    {
+      "tipo": "card",
+      "tag": "Esporte",
+      "titulo": "Por que a maratona tem 42,195 km?",
+      "texto": "Nas Olimpíadas de Londres, em 1908, o percurso foi ajustado para terminar em frente ao camarote real. A distância virou padrão oficial em 1921.",
+      "arte": "bola",
+      "fundo": "vermelho",
+      "ate": "2026-12-27"
+    },
+    {
+      "tipo": "card",
+      "tag": "Você sabia?",
+      "titulo": "A Torre Eiffel fica mais alta no verão",
+      "texto": "Com o calor, o ferro se dilata e a torre pode crescer cerca de 15 centímetros. No inverno, ela encolhe de volta.",
+      "arte": "lampada",
+      "fundo": "cinza",
+      "ate": "2026-12-28"
+    },
+    {
+      "tipo": "video",
+      "titulo": "Você sabia: os gatos não sentem o sabor doce",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@00397225d2d74b2b7f7a88bb054ac9300a72d46d/videos-auto/2026-12-14-sabia-gatos-doce.mp4",
+      "ate": "2026-12-27"
+    },
+    {
+      "tipo": "video",
+      "titulo": "Contagem: faltam 11 dias para o Natal",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@00397225d2d74b2b7f7a88bb054ac9300a72d46d/videos-auto/2026-12-14-contagem-natal.mp4",
+      "de": "2026-12-14",
+      "ate": "2026-12-14"
     }
   ],
   "aguardando_aprovacao": [
@@ -159,6 +159,18 @@
       "aprovado": false,
       "id": "robo-2026-12-13-saliva",
       "ate": "2027-01-12"
+    },
+    {
+      "tipo": "card",
+      "tag": "Você sabia?",
+      "titulo": "Os dentes de leite começam a se formar antes do nascimento",
+      "texto": "Eles começam a se formar ainda na gestação, por volta da 6ª semana. Por isso o bebê já nasce com os dentinhos guardados dentro da gengiva.",
+      "arte": "dente",
+      "fundo": "cinza",
+      "saude": true,
+      "aprovado": false,
+      "id": "robo-2026-12-14-dentes-de-leite",
+      "ate": "2027-01-13"
     }
   ],
   "aprovados_saude": [],
