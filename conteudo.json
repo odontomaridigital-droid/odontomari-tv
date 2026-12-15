@@ -64,6 +64,12 @@
       "ate": "2026-12-25"
     },
     {
+      "tipo": "video",
+      "titulo": "Mito ou verdade: o camelo guarda água nas corcovas?",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@481ca3fa7800fced75017f8093eba73a38d72919/videos-auto/2026-12-13-mito-camelo.mp4",
+      "ate": "2026-12-25"
+    },
+    {
       "tipo": "card",
       "tag": "Frase do dia",
       "titulo": "Nada é para levar, tudo é para viver aqui.",
