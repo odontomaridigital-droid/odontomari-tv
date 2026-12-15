@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-14T11:45:35-03:00",
+  "atualizado_em": "2026-12-15T06:46:54-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -11,21 +11,6 @@
       "fundo": "vermelho",
       "de": "2026-12-12",
       "ate": "2026-12-31"
-    },
-    {
-      "tipo": "card",
-      "tag": "Pets",
-      "titulo": "O focinho do cachorro é como uma impressão digital",
-      "texto": "As marquinhas do nariz de cada cão formam um desenho único. Não existem dois focinhos iguais.",
-      "arte": "focinho",
-      "fundo": "vermelho",
-      "ate": "2026-12-26"
-    },
-    {
-      "tipo": "video",
-      "titulo": "Você sabia: o mel praticamente não estraga",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@481ca3fa7800fced75017f8093eba73a38d72919/videos-auto/2026-12-12-sabia-mel.mp4",
-      "ate": "2026-12-26"
     },
     {
       "tipo": "card",
@@ -74,12 +59,6 @@
     },
     {
       "tipo": "video",
-      "titulo": "Mito ou verdade: o camelo guarda água nas corcovas?",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@481ca3fa7800fced75017f8093eba73a38d72919/videos-auto/2026-12-13-mito-camelo.mp4",
-      "ate": "2026-12-25"
-    },
-    {
-      "tipo": "video",
       "titulo": "Você sabia: a primeira Copa do Mundo foi em 1930",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@481ca3fa7800fced75017f8093eba73a38d72919/videos-auto/2026-12-13-sabia-copa-1930.mp4",
       "ate": "2026-12-25"
@@ -93,15 +72,6 @@
       "fundo": "vermelho",
       "de": "2026-12-13",
       "ate": "2026-12-27"
-    },
-    {
-      "tipo": "card",
-      "tag": "Mito ou verdade?",
-      "titulo": "O polvo tem três corações?",
-      "texto": "Verdade! Dois corações bombeiam o sangue para as brânquias e o terceiro leva o sangue para o resto do corpo. E o sangue do polvo é azulado.",
-      "arte": "quiz",
-      "fundo": "cinza",
-      "ate": "2026-12-26"
     },
     {
       "tipo": "card",
@@ -128,11 +98,35 @@
       "ate": "2026-12-27"
     },
     {
+      "tipo": "card",
+      "tag": "Culinária",
+      "titulo": "O panetone nasceu em Milão, na Itália",
+      "texto": "O pão doce com frutas cristalizadas é tradição de Natal por lá há séculos. Chegou ao Brasil com os imigrantes italianos e hoje não falta na ceia.",
+      "arte": "prato",
+      "fundo": "cinza",
+      "ate": "2026-12-28"
+    },
+    {
+      "tipo": "card",
+      "tag": "Pets",
+      "titulo": "O cachorro sua pelas patas",
+      "texto": "As glândulas de suor do cão ficam nas almofadinhas das patas. Para se refrescar mesmo, ele conta com a respiração ofegante, de língua de fora.",
+      "arte": "pata",
+      "fundo": "vermelho",
+      "ate": "2026-12-29"
+    },
+    {
       "tipo": "video",
-      "titulo": "Contagem: faltam 11 dias para o Natal",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@00397225d2d74b2b7f7a88bb054ac9300a72d46d/videos-auto/2026-12-14-contagem-natal.mp4",
-      "de": "2026-12-14",
-      "ate": "2026-12-14"
+      "titulo": "Mito ou verdade: um raio nunca cai duas vezes no mesmo lugar?",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@228de0e0b0a42ae8e800528ff5fa04dba8105f77/videos-auto/2026-12-15-mito-raio.mp4",
+      "ate": "2026-12-28"
+    },
+    {
+      "tipo": "video",
+      "titulo": "Contagem: faltam 10 dias para o Natal",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@228de0e0b0a42ae8e800528ff5fa04dba8105f77/videos-auto/2026-12-15-contagem-natal.mp4",
+      "de": "2026-12-15",
+      "ate": "2026-12-15"
     }
   ],
   "aguardando_aprovacao": [
@@ -171,6 +165,18 @@
       "aprovado": false,
       "id": "robo-2026-12-14-dentes-de-leite",
       "ate": "2027-01-13"
+    },
+    {
+      "tipo": "card",
+      "tag": "Você sabia?",
+      "titulo": "A escova com cerdas de náilon surgiu em 1938",
+      "texto": "Antes, as cerdas eram de pelo de animal, como o de porco. O náilon deixou a escova mais fácil de manter limpa e mais durável.",
+      "arte": "escova",
+      "fundo": "vermelho",
+      "saude": true,
+      "aprovado": false,
+      "id": "robo-2026-12-15-escova-nailon",
+      "ate": "2027-01-14"
     }
   ],
   "aprovados_saude": [],
