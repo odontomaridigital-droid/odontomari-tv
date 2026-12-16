@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-16T06:46:30-03:00",
+  "atualizado_em": "2026-12-16T11:53:00-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -29,6 +29,15 @@
       "arte": "calendario",
       "fundo": "cinza",
       "ate": "2026-12-19"
+    },
+    {
+      "tipo": "card",
+      "tag": "Agenda Americana",
+      "titulo": "Hoje (16/12) à noite tem música de Natal na Praça",
+      "texto": "Sax In Concert às 19h e apresentação de corais às 20h, na Praça Comendador Müller, no Centro. Entrada gratuita.",
+      "arte": "calendario",
+      "fundo": "cinza",
+      "ate": "2026-12-16"
     },
     {
       "tipo": "video",
