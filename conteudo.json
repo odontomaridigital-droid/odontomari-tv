@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-15T22:11:42-03:00",
+  "atualizado_em": "2026-12-16T06:46:30-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -11,15 +11,6 @@
       "fundo": "vermelho",
       "de": "2026-12-12",
       "ate": "2026-12-31"
-    },
-    {
-      "tipo": "card",
-      "tag": "Agenda Americana",
-      "titulo": "Terça (15/12) tem coral e Banda Municipal na Praça",
-      "texto": "Às 19h, Coral InCantus; às 20h, Banda Municipal Monsenhor Nazareno Maggi. Na Praça Comendador Müller, no Centro. Grátis, no EnCantos e Luzes de Natal.",
-      "arte": "calendario",
-      "fundo": "cinza",
-      "ate": "2026-12-15"
     },
     {
       "tipo": "card",
@@ -38,30 +29,6 @@
       "arte": "calendario",
       "fundo": "cinza",
       "ate": "2026-12-19"
-    },
-    {
-      "tipo": "card",
-      "tag": "Moda",
-      "titulo": "A calça jeans nasceu como roupa de trabalho",
-      "texto": "Em 1873, Levi Strauss e Jacob Davis patentearam a calça com rebites de metal, feita para aguentar o trabalho pesado. Só depois ela virou moda no mundo todo.",
-      "arte": "lampada",
-      "fundo": "vermelho",
-      "ate": "2026-12-27"
-    },
-    {
-      "tipo": "card",
-      "tag": "Dica para os pais",
-      "titulo": "Que tal ler uma história em voz alta hoje?",
-      "texto": "Ler junto com as crianças ajuda a ampliar o vocabulário, estimula a imaginação e cria um momento gostoso de carinho em família.",
-      "arte": "lampada",
-      "fundo": "cinza",
-      "ate": "2026-12-27"
-    },
-    {
-      "tipo": "video",
-      "titulo": "Você sabia: a primeira Copa do Mundo foi em 1930",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@481ca3fa7800fced75017f8093eba73a38d72919/videos-auto/2026-12-13-sabia-copa-1930.mp4",
-      "ate": "2026-12-25"
     },
     {
       "tipo": "video",
@@ -128,11 +95,35 @@
       "ate": "2026-12-28"
     },
     {
+      "tipo": "card",
+      "tag": "Moda",
+      "titulo": "O biquíni ganhou o nome de um atol no Pacífico",
+      "texto": "O francês Louis Réard lançou a peça em 1946 e deu a ela o nome do Atol de Biquíni, nas Ilhas Marshall, que estava em todos os jornais da época.",
+      "arte": "lampada",
+      "fundo": "cinza",
+      "ate": "2026-12-28"
+    },
+    {
+      "tipo": "card",
+      "tag": "Dica para os pais",
+      "titulo": "Chame as crianças para ajudar na ceia",
+      "texto": "Lavar as frutas ou arrumar os guardanapos já faz a criançada se sentir parte da festa. E a bagunça na cozinha vira lembrança boa.",
+      "arte": "lampada",
+      "fundo": "vermelho",
+      "ate": "2026-12-26"
+    },
+    {
       "tipo": "video",
-      "titulo": "Contagem: faltam 10 dias para o Natal",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@228de0e0b0a42ae8e800528ff5fa04dba8105f77/videos-auto/2026-12-15-contagem-natal.mp4",
-      "de": "2026-12-15",
-      "ate": "2026-12-15"
+      "titulo": "Mito ou verdade: o polvo tem três corações?",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8103fa3df7b111b3d079992fb06fdab195564cc8/videos-auto/2026-12-16-mito-polvo.mp4",
+      "ate": "2026-12-28"
+    },
+    {
+      "tipo": "video",
+      "titulo": "Contagem: faltam 9 dias para o Natal",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8103fa3df7b111b3d079992fb06fdab195564cc8/videos-auto/2026-12-16-contagem-natal.mp4",
+      "de": "2026-12-16",
+      "ate": "2026-12-16"
     }
   ],
   "aguardando_aprovacao": [
@@ -207,6 +198,18 @@
       "texto": "Caso do paciente de barba, com antes e depois. Frase: Um sorriso planejado para o seu rosto. Pergunte à Dra. Mari na sua consulta.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@746d30b568280c3c3d0701ce1b268fcffcf7d756/clinica/2026-12-15-caso-facetas.jpg",
       "ate": "2027-03-15"
+    },
+    {
+      "tipo": "card",
+      "tag": "Curiosidade",
+      "titulo": "O fio dental começou como um fio de seda",
+      "texto": "Em 1815, o dentista americano Levi Spear Parmly recomendou passar um fio de seda entre os dentes. O fio de náilon só chegou nos anos 1940.",
+      "arte": "fio",
+      "fundo": "cinza",
+      "saude": true,
+      "aprovado": false,
+      "id": "robo-2026-12-16-fio-seda",
+      "ate": "2027-01-15"
     }
   ],
   "aprovados_saude": [],
