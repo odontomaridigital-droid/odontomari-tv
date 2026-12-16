@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-15T11:45:30-03:00",
+  "atualizado_em": "2026-12-15T22:11:42-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -183,6 +183,30 @@
       "aprovado": false,
       "id": "robo-2026-12-15-escova-nailon",
       "ate": "2027-01-14"
+    },
+    {
+      "tipo": "video",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "clinica-2026-12-15-canal-microscopio",
+      "tag": "Peça da clínica · vídeo",
+      "titulo": "Canal com microscópio (vídeo de 12 s)",
+      "texto": "Medo de canal? Hoje o tratamento é outro. Cada detalhe ampliado. Com o seu nome, CRO e WhatsApp no final. O Fernando mandou o vídeo no WhatsApp.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@746d30b568280c3c3d0701ce1b268fcffcf7d756/clinica/2026-12-15-canal-microscopio.mp4",
+      "ate": "2027-03-15"
+    },
+    {
+      "tipo": "imagem",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "clinica-2026-12-15-caso-facetas",
+      "tag": "Peça da clínica · imagem",
+      "titulo": "Reabilitação com facetas (antes e depois)",
+      "texto": "Caso do paciente de barba, com antes e depois. Frase: Um sorriso planejado para o seu rosto. Pergunte à Dra. Mari na sua consulta.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@746d30b568280c3c3d0701ce1b268fcffcf7d756/clinica/2026-12-15-caso-facetas.jpg",
+      "ate": "2027-03-15"
     }
   ],
   "aprovados_saude": [],
