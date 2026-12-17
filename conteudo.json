@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-16T11:53:00-03:00",
+  "atualizado_em": "2026-12-17T06:58:00-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -32,21 +32,6 @@
     },
     {
       "tipo": "card",
-      "tag": "Agenda Americana",
-      "titulo": "Hoje (16/12) à noite tem música de Natal na Praça",
-      "texto": "Sax In Concert às 19h e apresentação de corais às 20h, na Praça Comendador Müller, no Centro. Entrada gratuita.",
-      "arte": "calendario",
-      "fundo": "cinza",
-      "ate": "2026-12-16"
-    },
-    {
-      "tipo": "video",
-      "titulo": "Mito ou verdade: o camelo guarda água nas corcovas?",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@481ca3fa7800fced75017f8093eba73a38d72919/videos-auto/2026-12-13-mito-camelo.mp4",
-      "ate": "2026-12-25"
-    },
-    {
-      "tipo": "card",
       "tag": "Frase do dia",
       "titulo": "Nada é para levar, tudo é para viver aqui.",
       "texto": "Ass.: A Vida",
@@ -54,24 +39,6 @@
       "fundo": "vermelho",
       "de": "2026-12-13",
       "ate": "2026-12-27"
-    },
-    {
-      "tipo": "card",
-      "tag": "Esporte",
-      "titulo": "Por que a maratona tem 42,195 km?",
-      "texto": "Nas Olimpíadas de Londres, em 1908, o percurso foi ajustado para terminar em frente ao camarote real. A distância virou padrão oficial em 1921.",
-      "arte": "bola",
-      "fundo": "vermelho",
-      "ate": "2026-12-27"
-    },
-    {
-      "tipo": "card",
-      "tag": "Você sabia?",
-      "titulo": "A Torre Eiffel fica mais alta no verão",
-      "texto": "Com o calor, o ferro se dilata e a torre pode crescer cerca de 15 centímetros. No inverno, ela encolhe de volta.",
-      "arte": "lampada",
-      "fundo": "cinza",
-      "ate": "2026-12-28"
     },
     {
       "tipo": "video",
@@ -128,11 +95,35 @@
       "ate": "2026-12-28"
     },
     {
+      "tipo": "card",
+      "tag": "Esporte",
+      "titulo": "O vôlei foi inventado em 1895, nos Estados Unidos",
+      "texto": "O professor William G. Morgan criou o jogo numa academia de Massachusetts. A ideia era ter um esporte com menos trombada que o basquete.",
+      "arte": "bola",
+      "fundo": "cinza",
+      "ate": "2026-12-29"
+    },
+    {
+      "tipo": "card",
+      "tag": "Você sabia?",
+      "titulo": "Floco de neve tem seis pontas",
+      "texto": "É o jeito que as moléculas de água se encaixam quando viram gelo. Uns são simples, outros cheios de detalhe, mas quase todos têm seis braços.",
+      "arte": "lampada",
+      "fundo": "vermelho",
+      "ate": "2026-12-30"
+    },
+    {
       "tipo": "video",
-      "titulo": "Contagem: faltam 9 dias para o Natal",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8103fa3df7b111b3d079992fb06fdab195564cc8/videos-auto/2026-12-16-contagem-natal.mp4",
-      "de": "2026-12-16",
-      "ate": "2026-12-16"
+      "titulo": "Mito ou verdade: o avestruz enterra a cabeça na areia?",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@99f573904a2942ebf05e2be6a1aaa0d5b3bbaef3/videos-auto/2026-12-17-mito-avestruz.mp4",
+      "ate": "2026-12-30"
+    },
+    {
+      "tipo": "video",
+      "titulo": "Contagem: faltam 8 dias para o Natal",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@99f573904a2942ebf05e2be6a1aaa0d5b3bbaef3/videos-auto/2026-12-17-contagem-natal.mp4",
+      "de": "2026-12-17",
+      "ate": "2026-12-17"
     }
   ],
   "aguardando_aprovacao": [
@@ -219,6 +210,17 @@
       "aprovado": false,
       "id": "robo-2026-12-16-fio-seda",
       "ate": "2027-01-15"
+    },
+    {
+      "tipo": "video",
+      "saude": true,
+      "aprovado": false,
+      "id": "robo-2026-12-17-video-troca-escova",
+      "tag": "Vídeo do robô",
+      "titulo": "Você sabia: a escova de dentes tem prazo de validade",
+      "texto": "A escova de dentes tem prazo de validade. O ideal é trocar a cada 3 ou 4 meses. Se as cerdas abrirem antes disso, já pode trocar, porque escova gasta limpa menos.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@99f573904a2942ebf05e2be6a1aaa0d5b3bbaef3/videos-auto/2026-12-17-saude-troca-escova.mp4",
+      "ate": "2027-01-07"
     }
   ],
   "aprovados_saude": [],
