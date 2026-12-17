@@ -78,7 +78,14 @@ $itens = [];
 foreach ($conteudo['aguardando_aprovacao'] ?? [] as $it) {
   if (empty($it['id'])) continue;
   if (!empty($it['ate']) && $it['ate'] < $hoje) continue;
-  $itens[] = ['id'=>$it['id'], 'tipo'=>'card', 'tag'=>$it['tag'] ?? '', 'titulo'=>$it['titulo'] ?? '', 'texto'=>$it['texto'] ?? '', 'origem'=>'Robô'];
+  $tipo = 'card'; $src = '';
+  $s = $it['src'] ?? '';
+  if (strpos($s, 'https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@') === 0) {
+    if (($it['tipo'] ?? '') === 'video') { $tipo = 'video'; $src = $s; }
+    elseif (($it['tipo'] ?? '') === 'imagem') { $tipo = 'imagem'; $src = $s; }
+  }
+  $origem = (($it['origem'] ?? '') === 'clinica') ? 'Peça da clínica' : 'Robô';
+  $itens[] = ['id'=>$it['id'], 'tipo'=>$tipo, 'src'=>$src, 'tag'=>$it['tag'] ?? '', 'titulo'=>$it['titulo'] ?? '', 'texto'=>$it['texto'] ?? '', 'origem'=>$origem];
 }
 foreach ($conteudo['pendentes_fixos_saude'] ?? [] as $id) {
   if (isset($FIXOS[$id])) $itens[] = ['id'=>$id, 'tipo'=>'card', 'origem'=>'Card antigo da TV'] + $FIXOS[$id];
@@ -103,6 +110,7 @@ h2{font-size:16px;margin:22px 0 10px}
 .tag{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
 .prev h3{margin:8px 0 6px;font-size:18px;line-height:1.2}.prev p{margin:0;color:var(--mute);font-size:14px;line-height:1.4}
 .img{display:block;width:100%;height:auto;background:#000}
+.cap{padding:12px 14px 0}.cap h3{margin:8px 0 6px;font-size:18px;line-height:1.2}.cap p{margin:0;color:var(--mute);font-size:14px;line-height:1.4}
 .orig{font-size:12px;color:var(--mute);padding:8px 14px 0}
 .bt{display:flex;gap:10px;padding:12px 14px 14px}
 .bt form{flex:1}.bt button{width:100%;padding:13px;border-radius:10px;font-size:16px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink)}
@@ -121,8 +129,12 @@ h2{font-size:16px;margin:22px 0 10px}
   <?php if (!$pend): ?><div class="vazio">Nada para aprovar agora.</div><?php endif; ?>
   <?php foreach ($pend as $i): ?>
     <div class="item">
-      <?php if ($i['tipo'] === 'imagem'): ?>
+      <?php if ($i['tipo'] === 'video'): ?>
+        <video class="img" src="<?= $e($i['src']) ?>" controls playsinline preload="metadata"></video>
+        <div class="cap"><span class="tag"><?= $e($i['tag']) ?></span><h3><?= $e($i['titulo']) ?></h3><?php if ($i['texto'] !== ''): ?><p><?= $e($i['texto']) ?></p><?php endif; ?></div>
+      <?php elseif ($i['tipo'] === 'imagem'): ?>
         <img class="img" src="<?= $e($i['src']) ?>" alt="">
+        <?php if (!empty($i['titulo'])): ?><div class="cap"><span class="tag"><?= $e($i['tag']) ?></span><h3><?= $e($i['titulo']) ?></h3><?php if ($i['texto'] !== ''): ?><p><?= $e($i['texto']) ?></p><?php endif; ?></div><?php endif; ?>
       <?php else: ?>
         <div class="prev"><div class="t"><span class="tag"><?= $e($i['tag']) ?></span><h3><?= $e($i['titulo']) ?></h3><p><?= $e($i['texto']) ?></p></div><div class="a"></div></div>
       <?php endif; ?>
@@ -136,7 +148,7 @@ h2{font-size:16px;margin:22px 0 10px}
   <?php if ($feitos): ?>
     <h2>Já decididos</h2>
     <?php foreach ($feitos as $i): $ok = in_array($i['id'], $aprov['aprovados'], true); ?>
-      <div class="feito"><span><?= $ok ? '<b class="s">Aprovado</b>' : '<b class="n">Recusado</b>' ?> · <?= $e($i['tipo'] === 'imagem' ? basename($i['id']) : $i['titulo']) ?></span>
+      <div class="feito"><span><?= $ok ? '<b class="s">Aprovado</b>' : '<b class="n">Recusado</b>' ?> · <?= $e(($i['tipo'] === 'imagem' && empty($i['titulo'])) ? basename($i['id']) : $i['titulo']) ?></span>
         <form method="post"><input type="hidden" name="tok" value="<?= $e($_SESSION['tok']) ?>"><input type="hidden" name="id" value="<?= $e($i['id']) ?>"><input type="hidden" name="acao" value="desfazer"><button>Desfazer</button></form></div>
     <?php endforeach; ?>
   <?php endif; ?>
