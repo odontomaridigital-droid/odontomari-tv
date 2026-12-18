@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-17T11:50:00-03:00",
+  "atualizado_em": "2026-12-18T06:55:00-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -42,41 +42,8 @@
     },
     {
       "tipo": "video",
-      "titulo": "Você sabia: os gatos não sentem o sabor doce",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@00397225d2d74b2b7f7a88bb054ac9300a72d46d/videos-auto/2026-12-14-sabia-gatos-doce.mp4",
-      "ate": "2026-12-27"
-    },
-    {
-      "tipo": "card",
-      "tag": "Culinária",
-      "titulo": "O panetone nasceu em Milão, na Itália",
-      "texto": "O pão doce com frutas cristalizadas é tradição de Natal por lá há séculos. Chegou ao Brasil com os imigrantes italianos e hoje não falta na ceia.",
-      "arte": "prato",
-      "fundo": "cinza",
-      "ate": "2026-12-28"
-    },
-    {
-      "tipo": "card",
-      "tag": "Pets",
-      "titulo": "O cachorro sua pelas patas",
-      "texto": "As glândulas de suor do cão ficam nas almofadinhas das patas. Para se refrescar mesmo, ele conta com a respiração ofegante, de língua de fora.",
-      "arte": "pata",
-      "fundo": "vermelho",
-      "ate": "2026-12-29"
-    },
-    {
-      "tipo": "video",
       "titulo": "Mito ou verdade: um raio nunca cai duas vezes no mesmo lugar?",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@228de0e0b0a42ae8e800528ff5fa04dba8105f77/videos-auto/2026-12-15-mito-raio.mp4",
-      "ate": "2026-12-28"
-    },
-    {
-      "tipo": "card",
-      "tag": "Moda",
-      "titulo": "O biquíni ganhou o nome de um atol no Pacífico",
-      "texto": "O francês Louis Réard lançou a peça em 1946 e deu a ela o nome do Atol de Biquíni, nas Ilhas Marshall, que estava em todos os jornais da época.",
-      "arte": "lampada",
-      "fundo": "cinza",
       "ate": "2026-12-28"
     },
     {
@@ -119,11 +86,44 @@
       "ate": "2026-12-30"
     },
     {
+      "tipo": "card",
+      "tag": "Pets",
+      "titulo": "O focinho do cachorro é único, como uma digital",
+      "texto": "As dobrinhas e marcas do nariz de cada cão formam um desenho só dele. Não existe outro focinho igual no mundo.",
+      "arte": "focinho",
+      "fundo": "cinza",
+      "ate": "2026-12-30"
+    },
+    {
+      "tipo": "card",
+      "tag": "Culinária",
+      "titulo": "A casquinha de sorvete ficou famosa em 1904",
+      "texto": "Foi na Feira Mundial de St. Louis, nos Estados Unidos. Vários vendedores passaram a servir sorvete num cone de massa, e a moda pegou.",
+      "arte": "prato",
+      "fundo": "vermelho",
+      "ate": "2026-12-31"
+    },
+    {
+      "tipo": "card",
+      "tag": "Frase do dia",
+      "titulo": "A vida fica mais leve quando a gente ri de si mesmo.",
+      "texto": "Ass.: A Vida",
+      "arte": "lampada",
+      "fundo": "cinza",
+      "ate": "2026-12-24"
+    },
+    {
       "tipo": "video",
-      "titulo": "Contagem: faltam 8 dias para o Natal",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@99f573904a2942ebf05e2be6a1aaa0d5b3bbaef3/videos-auto/2026-12-17-contagem-natal.mp4",
-      "de": "2026-12-17",
-      "ate": "2026-12-17"
+      "titulo": "Você sabia: a girafa tem 7 vértebras no pescoço, igual a gente",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@ab760487abe3c46430e296609468b5a3d98f7b68/videos-auto/2026-12-18-sabia-girafa.mp4",
+      "ate": "2026-12-31"
+    },
+    {
+      "tipo": "video",
+      "titulo": "Contagem: faltam 7 dias para o Natal",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@ab760487abe3c46430e296609468b5a3d98f7b68/videos-auto/2026-12-18-contagem-natal.mp4",
+      "de": "2026-12-18",
+      "ate": "2026-12-18"
     }
   ],
   "aguardando_aprovacao": [
@@ -221,6 +221,17 @@
       "texto": "A escova de dentes tem prazo de validade. O ideal é trocar a cada 3 ou 4 meses. Se as cerdas abrirem antes disso, já pode trocar, porque escova gasta limpa menos.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@99f573904a2942ebf05e2be6a1aaa0d5b3bbaef3/videos-auto/2026-12-17-saude-troca-escova.mp4",
       "ate": "2027-01-07"
+    },
+    {
+      "tipo": "video",
+      "saude": true,
+      "aprovado": false,
+      "id": "robo-2026-12-18-video-escovar-forca",
+      "tag": "Vídeo do robô",
+      "titulo": "Mito ou verdade: escovar os dentes com força limpa melhor?",
+      "texto": "Mito! Força demais não tira mais sujeira e, com o tempo, pode gastar o esmalte. O que limpa é escova macia, movimento suave e calma em cada dente.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@ab760487abe3c46430e296609468b5a3d98f7b68/videos-auto/2026-12-18-saude-escovar-forca.mp4",
+      "ate": "2027-01-08"
     }
   ],
   "aprovados_saude": [],
