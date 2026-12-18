@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-18T06:55:00-03:00",
+  "atualizado_em": "2026-12-18T06:58:26-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -229,8 +229,8 @@
       "id": "robo-2026-12-18-video-escovar-forca",
       "tag": "Vídeo do robô",
       "titulo": "Mito ou verdade: escovar os dentes com força limpa melhor?",
-      "texto": "Mito! Força demais não tira mais sujeira e, com o tempo, pode gastar o esmalte. O que limpa é escova macia, movimento suave e calma em cada dente.",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@ab760487abe3c46430e296609468b5a3d98f7b68/videos-auto/2026-12-18-saude-escovar-forca.mp4",
+      "texto": "Mito! Força demais não limpa melhor e, com o tempo, pode fazer a gengiva retrair e deixar os dentes sensíveis. O que limpa é escova macia e movimento suave.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8a72eae63322dfe9bcd7078f029c628540309e93/videos-auto/2026-12-18-saude-escovar-forca-gengiva.mp4",
       "ate": "2027-01-08"
     }
   ],
