@@ -66,6 +66,9 @@ if ($protegida && $_SERVER['REQUEST_METHOD'] === 'POST') {
   $acao = $_POST['acao'] ?? '';
   if (hash_equals($_SESSION['tok'], $_POST['tok'] ?? '') && $id !== '' && in_array($acao, ['aprovar','recusar','desfazer'], true)) {
     $motivo = mb_substr(trim(preg_replace('/\s+/u', ' ', (string)($_POST['motivo'] ?? ''))), 0, 300, 'UTF-8');
+    if ($acao === 'recusar' && $motivo === '') {
+      header('Location: ./?ok=' . urlencode('Não recusei ainda: escreva o motivo da recusa no campo e toque em Recusar de novo. Assim o robô e o Muse sabem o que corrigir.')); exit;
+    }
     $cont = ($acao === 'desfazer') ? [] : (json_decode(baixa(CONTEUDO), true) ?: []);
     $extra = '';
     if ($acao === 'aprovar') $extra = soc_aprovar($id, $cont);
@@ -153,7 +156,7 @@ h2{font-size:16px;margin:22px 0 10px}
       <div class="orig"><?= $e($i['origem']) ?><?= !empty($i['social']) ? ' · também vai para as redes' : '' ?></div>
       <form method="post" class="bt">
         <input type="hidden" name="tok" value="<?= $e($_SESSION['tok']) ?>"><input type="hidden" name="id" value="<?= $e($i['id']) ?>">
-        <textarea name="motivo" rows="2" maxlength="300" placeholder="Se recusar, escreva o motivo (o robô lê e corrige)"></textarea>
+        <textarea name="motivo" rows="2" maxlength="300" placeholder="Motivo da recusa (obrigatório para recusar; o robô e o Muse leem e corrigem)"></textarea>
         <div class="dois"><button name="acao" value="recusar">✕ Recusar</button><button name="acao" value="aprovar" class="sim">✓ Aprovar</button></div>
       </form>
     </div>
