@@ -200,6 +200,30 @@
       "ate": "2027-03-15"
     },
     {
+      "tipo": "video",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "clinica-2026-12-20-canal-microscopio-v2",
+      "tag": "Peça da clínica · vídeo",
+      "titulo": "Canal com microscópio (vídeo de 12 s, refeito)",
+      "texto": "Medo de canal? Hoje o tratamento é outro. Cada detalhe ampliado. Final só com nome e CRO, sem telefone, como a Dra. pediu.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4f9bc42e38b287d64466cde16f4200569bae4424/clinica/2026-12-20-canal-microscopio-v2.mp4",
+      "ate": "2027-03-15"
+    },
+    {
+      "tipo": "imagem",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "clinica-2026-12-20-caso-facetas-v2",
+      "tag": "Peça da clínica · imagem",
+      "titulo": "Reabilitação com facetas (antes e depois)",
+      "texto": "Antes e depois de reabilitação com facetas, com nome e CRO da Dra. na imagem. Sem descrição de características do paciente e sem convite para consulta.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4f9bc42e38b287d64466cde16f4200569bae4424/clinica/2026-12-20-caso-facetas-v2.jpg",
+      "ate": "2027-03-15"
+    },
+    {
       "tipo": "card",
       "tag": "Curiosidade",
       "titulo": "O fio dental começou como um fio de seda",
@@ -252,8 +276,8 @@
       "id": "clinica-2026-12-20-caso-clareamento-facetas",
       "tag": "Peça da clínica · imagem",
       "titulo": "Clareamento e facetas diretas (antes e depois)",
-      "texto": "Caso de clareamento com facetas diretas, com antes e depois. Paciente autorizou o uso das fotos, segundo o dono da clínica. Frase: Um sorriso planejado para o seu rosto. Pergunte à Dra. Mari na sua consulta.",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@a8c926715c1d3384af87bb5da0d47624d6cdd83d/clinica/2026-12-20-caso-clareamento-facetas.jpg",
+      "texto": "Antes e depois de clareamento com facetas diretas, com nome e CRO da Dra. na imagem. Antes de aprovar, confirmar o termo de consentimento (TCLE) assinado pelo paciente. Sem convite para consulta.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4f9bc42e38b287d64466cde16f4200569bae4424/clinica/2026-12-20-caso-clareamento-facetas-v2.jpg",
       "ate": "2027-03-20"
     },
     {
