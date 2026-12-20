@@ -403,7 +403,7 @@ const faixas = () => {
   const sw = document.createElement('div'); sw.className = 'swipe'; sw.innerHTML = '<i></i><i></i><i></i>';
   main.appendChild(sw); setTimeout(() => sw.remove(), 1400);
 };
-let slides = [], plan = [], midiaAtual = null, conteudoAtual = null, aprovAtual = null;
+let slides = [], plan = [], midiaAtual = null, conteudoAtual = null, aprovAtual = null, museTvAtual = null;
 const init = async () => {
   let midia = [];
   try { const r = await fetch(CONFIG.midiaAutomatica + '?t=' + Date.now()); if (r.ok) { const txt = await r.text(); midiaAtual = txt; midia = JSON.parse(txt); } } catch (e) {}
@@ -428,6 +428,18 @@ const init = async () => {
         (!it.saude || it.aprovado === true || aprovados.has(it.id))).map(it => it.tipo === 'card' ? it : {tipo: it.tipo, src: it.src});
     }
   } catch (e) { extras = []; }
+  // vídeos de TV feitos pelo Muse e já aprovados pela Dra. (lista escrita pela página de aprovação)
+  try {
+    const rm = await fetch('muse-tv.json?t=' + Date.now(), {cache:'no-store'});
+    if (rm.ok) {
+      museTvAtual = await rm.text();
+      const hojeM = new Date().toLocaleDateString('sv-SE');
+      (JSON.parse(museTvAtual).itens || []).forEach(it => {
+        if (it && typeof it.src === 'string' && /^videos-muse\/[a-z0-9-]+\.mp4$/.test(it.src) &&
+            (!it.de || it.de <= hojeM) && (!it.ate || it.ate >= hojeM)) extras.push({tipo: 'video', src: it.src});
+      });
+    }
+  } catch (e) {}
   // Saúde só entra com aprovação da Dra. Marinalva (lista "aprovados_saude" no conteudo.json).
   // As imagens da pasta "imagens" são todas de saúde: só aparecem se aprovadas pelo nome do arquivo.
   const base = CONFIG.playlist.filter(it => !it.saude || aprovados.has(it.id)).concat(extras);
@@ -552,6 +564,10 @@ setInterval(async () => {
   try {
     const ra = await fetch('aprovacoes.json?t=' + Date.now(), {cache:'no-store'});
     if (ra.ok) { const t2 = await ra.text(); if (t2 !== aprovAtual) location.reload(); }
+  } catch (e) {}
+  try {
+    const rm = await fetch('muse-tv.json?t=' + Date.now(), {cache:'no-store'});
+    if (rm.ok) { const t3 = await rm.text(); if (museTvAtual !== null && t3 !== museTvAtual) location.reload(); }
   } catch (e) {}
 }, 5*60*1000);
 

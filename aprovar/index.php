@@ -152,7 +152,7 @@ h2{font-size:16px;margin:22px 0 10px}
       <?php else: ?>
         <div class="prev"><div class="t"><span class="tag"><?= $e($i['tag']) ?></span><h3><?= $e($i['titulo']) ?></h3><p><?= $e($i['texto']) ?></p></div><div class="a"></div></div>
       <?php endif; ?>
-      <?php if (!empty($i['legenda'])): ?><div class="leg"><b>Legenda que vai para o Instagram e o TikTok:</b><br><?= nl2br($e($i['legenda'])) ?></div><?php endif; ?>
+      <?php if (!empty($i['legenda'])): ?><div class="leg"><b><?= !empty($i['tv']) ? 'Descrição interna (não aparece na tela da TV):' : 'Legenda que vai para o Instagram e o TikTok:' ?></b><br><?= nl2br($e($i['legenda'])) ?></div><?php endif; ?>
       <div class="orig"><?= $e($i['origem']) ?><?= !empty($i['social']) ? ' · também vai para as redes' : '' ?></div>
       <form method="post" class="bt">
         <input type="hidden" name="tok" value="<?= $e($_SESSION['tok']) ?>"><input type="hidden" name="id" value="<?= $e($i['id']) ?>">

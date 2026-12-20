@@ -12,6 +12,13 @@ foreach (glob(SOCIAL . '/entrada/*.mp4') ?: [] as $v) {
   if (nome_valido($n) && is_file(SOCIAL . '/entrada/' . $n . '.txt')) $aguardando[] = $n;
 }
 sort($aguardando);
+// vídeos de TV (nome termina em -tv) ficam numa lista própria, fora das datas das redes
+$e_tv = function ($n) { return substr($n, -3) === '-tv'; };
+$tv_aguardando = array_values(array_filter($aguardando, $e_tv));
+$aguardando = array_values(array_filter($aguardando, function ($n) use ($e_tv) { return !$e_tv($n); }));
+$tv_json = le_json('/home1/odontomari/tv/muse-tv.json');
+$tv_aprovados = [];
+foreach (($tv_json['itens'] ?? []) as $x) $tv_aprovados[] = ['nome' => $x['nome'] ?? '', 'no_ar_de' => $x['de'] ?? '', 'ate' => $x['ate'] ?? ''];
 
 // Posts criados pelo robô (ficam no GitHub e na tela de aprovação, não na pasta "entrada")
 $robo_aguardando = [];
@@ -32,7 +39,7 @@ $recusados = [];
 foreach (glob(SOCIAL . '/recusados/*.json') ?: [] as $j) {
   $d = le_json($j);
   if (empty($d['nome'])) continue;
-  $recusados[] = ['nome' => $d['nome'], 'quem_criou' => $d['origem'] ?? '', 'motivo' => $d['motivo'] ?? '', 'quando' => $d['quando'] ?? ''];
+  $recusados[] = ['destino' => ($e_tv($d['nome']) ? 'tv' : 'redes'), 'nome' => $d['nome'], 'quem_criou' => $d['origem'] ?? '', 'motivo' => $d['motivo'] ?? '', 'quando' => $d['quando'] ?? ''];
 }
 usort($recusados, function ($a, $b) { return strcmp($b['quando'], $a['quando']); });
 
@@ -51,5 +58,6 @@ responde(200, ['ok' => true, 'gerado_em' => date('c'),
   'aguardando_aprovacao' => $aguardando,
   'aguardando_aprovacao_robo' => $robo_aguardando,
   'aprovados_na_fila' => $aprovados,
+  'tv' => ['aguardando_aprovacao' => $tv_aguardando, 'aprovados_no_ar' => $tv_aprovados],
   'recusados' => array_slice($recusados, 0, 50),
   'datas_ocupadas' => $datas]);
