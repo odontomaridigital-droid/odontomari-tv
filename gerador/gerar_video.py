@@ -6,7 +6,7 @@ Uso:  python3 gerador/gerar_video.py especificacao.json saida.mp4 [--vertical]
 
 Modelos (campo "modelo" do JSON):
   mito_verdade  {"pergunta": "...", "resposta": "MITO"|"VERDADE", "explicacao": "..."}
-  voce_sabia    {"titulo": "...", "texto": "...", "tag": "Você sabia?" (opcional)}
+  voce_sabia    {"titulo": "...", "texto": "...", "tag": "Você sabia?" (opcional), "duracao": 14.5 (opcional, segundos; mínimo 14.5)}
   contagem      {"evento": "o Natal", "data": "2026-12-25"}   -> "Faltam X dias para o Natal"
 Limites para caber: pergunta/título até 90 caracteres, explicação/texto até 170.
 
@@ -389,7 +389,7 @@ def cenas_sabia(spec):
     tag = pilula(spec.get('tag') or 'VOCÊ SABIA?', 30 if not v else 40, RED + (255,), WHITE)
     tit = Texto(spec['titulo'], 66 if not v else 84, INK, 1100 if not v else 920, max_linhas=3 if not v else 5)
     txt = Texto(spec['texto'], 40 if not v else 50, (90, 90, 96), 1040 if not v else 920, peso=b'Medium', max_linhas=4 if not v else 6)
-    total = 14.5
+    total = max(14.5, float(spec.get('duracao', 14.5)))   # 'duracao' (s) opcional: alonga a cena do texto
     topo = (H - (tit.h + 60 + txt.h)) / 2 + 40
     y_tag = 105 if not v else topo - 120
     y_tit = topo + tit.h / 2
