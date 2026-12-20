@@ -67,7 +67,7 @@ if ($protegida && $_SERVER['REQUEST_METHOD'] === 'POST') {
   if (hash_equals($_SESSION['tok'], $_POST['tok'] ?? '') && $id !== '' && in_array($acao, ['aprovar','recusar','desfazer'], true)) {
     $motivo = mb_substr(trim(preg_replace('/\s+/u', ' ', (string)($_POST['motivo'] ?? ''))), 0, 300, 'UTF-8');
     if ($acao === 'recusar' && $motivo === '') {
-      header('Location: ./?ok=' . urlencode('Não recusei ainda: escreva o motivo da recusa no campo e toque em Recusar de novo. Assim o robô e o Muse sabem o que corrigir.')); exit;
+      header('Location: ./?ok=' . urlencode('Não recusei ainda: escreva o motivo da recusa no campo e toque em Recusar de novo. Assim o robô e o Muse sabem o que corrigir.') . '#i-' . rawurlencode($id)); exit;
     }
     $cont = ($acao === 'desfazer') ? [] : (json_decode(baixa(CONTEUDO), true) ?: []);
     $extra = '';
@@ -142,7 +142,7 @@ h2{font-size:16px;margin:22px 0 10px}
   <h2><?= count($pend) ?> aguardando sua aprovação</h2>
   <?php if (!$pend): ?><div class="vazio">Nada para aprovar agora.</div><?php endif; ?>
   <?php foreach ($pend as $i): ?>
-    <div class="item">
+    <div class="item" id="<?= $e('i-' . $i['id']) ?>">
       <?php if ($i['tipo'] === 'video'): ?>
         <video class="img" src="<?= $e($i['src']) ?>" controls playsinline preload="metadata"></video>
         <div class="cap"><span class="tag"><?= $e($i['tag']) ?></span><h3><?= $e($i['titulo']) ?></h3><?php if ($i['texto'] !== ''): ?><p><?= $e($i['texto']) ?></p><?php endif; ?></div>
