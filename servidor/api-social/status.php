@@ -54,7 +54,13 @@ $datas = [];
 foreach (array_merge($aprovados, $aguardando, array_column($robo_aguardando, 'nome')) as $n) $datas[substr($n, 0, 10)][] = $n;
 ksort($datas);
 
+$conta = function ($d) { return count(glob(SOCIAL . '/comentarios/' . $d . '/*.json') ?: []); };
+$mets = glob(SOCIAL . '/metricas/*.json') ?: [];
+sort($mets);
+
 responde(200, ['ok' => true, 'gerado_em' => date('c'),
+  'comentarios' => ['aguardando_aprovacao' => $conta('pendentes'), 'aprovados_para_publicar' => $conta('aprovados'), 'recusados' => $conta('recusados'), 'publicados' => $conta('enviados')],
+  'metricas' => ['ultimo_envio' => $mets ? basename(end($mets), '.json') : null],
   'aguardando_aprovacao' => $aguardando,
   'aguardando_aprovacao_robo' => $robo_aguardando,
   'aprovados_na_fila' => $aprovados,

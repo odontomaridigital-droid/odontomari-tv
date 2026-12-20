@@ -50,3 +50,45 @@ function le_json($arq) {
 function url_base() {
   return 'https://' . $_SERVER['HTTP_HOST'] . rtrim(dirname($_SERVER['SCRIPT_NAME']), '/');
 }
+
+/* Lê o corpo da requisição como JSON (Content-Type: application/json). */
+function corpo_json($max = 300000) {
+  $raw = (string)file_get_contents('php://input', false, null, 0, $max + 1);
+  if ($raw === '') responde(400, ['ok' => false, 'erro' => 'corpo vazio: envie um JSON no corpo da requisição (Content-Type: application/json)']);
+  if (strlen($raw) > $max) responde(413, ['ok' => false, 'erro' => 'corpo grande demais (limite ' . $max . ' bytes)']);
+  $j = json_decode($raw, true);
+  if (!is_array($j)) responde(400, ['ok' => false, 'erro' => 'JSON inválido']);
+  return $j;
+}
+
+/* Número não negativo ou null (campo que a plataforma não mostra deve ir como null, nunca como 0). */
+function num_ou_nulo($v) {
+  if ($v === null || $v === '' || is_bool($v)) return null;
+  if (is_int($v) || is_float($v) || (is_string($v) && is_numeric($v))) {
+    $n = $v + 0;
+    if ($n < 0 || $n > 1e12) return null;
+    return is_float($n) ? round($n, 2) : $n;
+  }
+  return null;
+}
+
+/* Texto limpo: sem quebras repetidas, cortado no limite. */
+function txt($v, $max) {
+  if (!is_string($v) || !mb_check_encoding($v, 'UTF-8')) return '';
+  return mb_substr(trim(preg_replace('/\s+/u', ' ', $v)), 0, $max, 'UTF-8');
+}
+
+const PLATAFORMAS = ['instagram', 'tiktok'];
+const COM_CATEGORIAS = ['agendamento', 'duvida_saude', 'elogio', 'reclamacao', 'outro'];
+
+function com_dirs() {
+  foreach (['', '/pendentes', '/aprovados', '/recusados', '/enviados'] as $d) {
+    if (!is_dir(SOCIAL . '/comentarios' . $d)) @mkdir(SOCIAL . '/comentarios' . $d, 0755, true);
+  }
+}
+/* Nome do arquivo de um comentário: plataforma-id (só letras, números, ponto, sublinhado e hífen). */
+function com_chave($plataforma, $id) {
+  $id = preg_replace('/[^A-Za-z0-9_.-]/', '', (string)$id);
+  if (!in_array($plataforma, PLATAFORMAS, true) || $id === '' || strlen($id) > 80 || $id[0] === '.') return '';
+  return $plataforma . '-' . $id;
+}

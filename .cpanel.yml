@@ -3,9 +3,9 @@ deployment:
   tasks:
     - /bin/mkdir -p /home1/odontomari/public_html/api-social
     - /bin/cp -n /home1/odontomari/tv/aprovar/index.php /home1/odontomari/backup-aprovar-index.php.txt
-    - /bin/cp servidor/api-social/.htaccess servidor/api-social/.user.ini servidor/api-social/_comum.php servidor/api-social/fila.php servidor/api-social/baixar.php servidor/api-social/enviar.php servidor/api-social/status.php servidor/api-social/temas.php /home1/odontomari/public_html/api-social/
+    - /bin/cp servidor/api-social/.htaccess servidor/api-social/.user.ini servidor/api-social/_comum.php servidor/api-social/fila.php servidor/api-social/baixar.php servidor/api-social/enviar.php servidor/api-social/status.php servidor/api-social/temas.php servidor/api-social/metricas.php servidor/api-social/comentarios.php servidor/api-social/respostas.php servidor/api-social/respondido.php /home1/odontomari/public_html/api-social/
     - /bin/cp servidor/social/.htaccess /home1/odontomari/tv/social/.htaccess
-    - /bin/cp aprovar/_social.php aprovar/midia.php aprovar/chave.php aprovar/index.php /home1/odontomari/tv/aprovar/
+    - /bin/cp aprovar/_social.php aprovar/midia.php aprovar/chave.php aprovar/index.php aprovar/comentarios.php aprovar/resultados.php /home1/odontomari/tv/aprovar/
     - /bin/mkdir -p /home1/odontomari/tv/videos-muse
     - /bin/cp -n servidor/muse-tv.json /home1/odontomari/tv/muse-tv.json
     - /bin/cp -n /home1/odontomari/tv/index.html /home1/odontomari/backup-tv-index-antes-do-muse.html

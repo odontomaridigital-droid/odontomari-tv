@@ -216,3 +216,15 @@ function soc_itens_muse() {
   }
   return $r;
 }
+
+
+/* Barra de navegação das páginas de aprovação (vídeos, comentários, resultados). */
+function soc_nav_css() {
+  return '.nav{display:flex;gap:6px;background:#8f0e15;padding:8px 10px;position:sticky;top:0;z-index:9}.nav a{flex:1;text-align:center;color:#fff;text-decoration:none;padding:9px 4px;border-radius:8px;font-size:14px;font-weight:600;background:rgba(255,255,255,.12)}.nav a.on{background:#fff;color:#b8121b}.nav b{background:#ffd34d;color:#5a3d00;border-radius:10px;padding:0 6px;margin-left:4px;font-size:12px}';
+}
+function soc_nav($ativa) {
+  $n = count(glob(soc_raiz() . '/comentarios/pendentes/*.json') ?: []);
+  $a = function ($k, $href, $txt) use ($ativa) { return '<a href="' . $href . '"' . ($ativa === $k ? ' class="on"' : '') . '>' . $txt . '</a>'; };
+  return '<nav class="nav">' . $a('videos', './', 'Vídeos') . $a('comentarios', 'comentarios.php', 'Comentários' . ($n ? '<b>' . $n . '</b>' : '')) . $a('resultados', 'resultados.php', 'Resultados') . '</nav>';
+}
+function soc_plat($p) { return $p === 'tiktok' ? 'TikTok' : ($p === 'instagram' ? 'Instagram' : (string)$p); }
