@@ -1,0 +1,7 @@
+# Nada desta pasta abre pela internet. O Muse usa a API (https://odontomari.com.br/api-social/) e a página de aprovação lê pelo servidor.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Deny from all
+</IfModule>

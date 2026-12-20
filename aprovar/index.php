@@ -14,6 +14,7 @@ $protegida = $usuario !== '';
 
 const CONTEUDO = 'https://raw.githubusercontent.com/odontomaridigital-droid/odontomari-tv/main/conteudo.json';
 $arqAprov = __DIR__ . '/../aprovacoes.json';
+require __DIR__ . '/_social.php';
 
 // Cards de saúde que já existiam na TV antes (estão dentro da página da TV)
 $FIXOS = [
@@ -38,7 +39,7 @@ function le_aprov($arq) {
   if (!is_array($j)) $j = [];
   return ['aprovados'=>array_values($j['aprovados'] ?? []), 'recusados'=>array_values($j['recusados'] ?? []), 'historico'=>$j['historico'] ?? []];
 }
-function grava_aprov($arq, $id, $acao, $quem) {
+function grava_aprov($arq, $id, $acao, $quem, $motivo = '') {
   $f = fopen($arq, 'c+'); if (!$f) return false;
   flock($f, LOCK_EX);
   $j = json_decode(stream_get_contents($f), true); if (!is_array($j)) $j = [];
@@ -47,7 +48,9 @@ function grava_aprov($arq, $id, $acao, $quem) {
   if ($acao === 'aprovar') $a[] = $id;
   if ($acao === 'recusar') $r[] = $id;
   $h = $j['historico'] ?? [];
-  array_unshift($h, ['id'=>$id, 'acao'=>$acao, 'quando'=>date('c')]);
+  $reg = ['id'=>$id, 'acao'=>$acao, 'quando'=>date('c')];
+  if ($acao === 'recusar' && $motivo !== '') $reg['motivo'] = $motivo;   // o robô lê este motivo para corrigir e refazer
+  array_unshift($h, $reg);
   $novo = ['aprovados'=>$a, 'recusados'=>$r, 'historico'=>array_slice($h, 0, 200)];
   ftruncate($f, 0); rewind($f);
   fwrite($f, json_encode($novo, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
@@ -59,11 +62,17 @@ $e = function($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); };
 if (empty($_SESSION['tok'])) $_SESSION['tok'] = bin2hex(random_bytes(16));
 $msg = '';
 if ($protegida && $_SERVER['REQUEST_METHOD'] === 'POST') {
-  $id = preg_replace('/[^A-Za-z0-9._\/-]/', '', $_POST['id'] ?? '');
+  $id = preg_replace('/[^A-Za-z0-9._:\/-]/', '', $_POST['id'] ?? '');
   $acao = $_POST['acao'] ?? '';
   if (hash_equals($_SESSION['tok'], $_POST['tok'] ?? '') && $id !== '' && in_array($acao, ['aprovar','recusar','desfazer'], true)) {
-    grava_aprov($arqAprov, $id, $acao, $usuario);
-    $msg = ['aprovar'=>'Aprovado. Aparece na TV em até 5 minutos.', 'recusar'=>'Recusado. Não vai para a TV.', 'desfazer'=>'Decisão desfeita. Voltou para a fila.'][$acao];
+    $motivo = mb_substr(trim(preg_replace('/\s+/u', ' ', (string)($_POST['motivo'] ?? ''))), 0, 300, 'UTF-8');
+    $cont = ($acao === 'desfazer') ? [] : (json_decode(baixa(CONTEUDO), true) ?: []);
+    $extra = '';
+    if ($acao === 'aprovar') $extra = soc_aprovar($id, $cont);
+    if ($acao === 'recusar') soc_recusar($id, $motivo, $cont);
+    if ($acao === 'desfazer') soc_desfazer($id);
+    grava_aprov($arqAprov, $id, $acao, $usuario, $motivo);
+    $msg = ['aprovar'=>'Aprovado. Aparece na TV em até 5 minutos.', 'recusar'=>'Recusado. O motivo foi guardado para o robô e o Muse corrigirem.', 'desfazer'=>'Decisão desfeita. Voltou para a fila.'][$acao] . $extra;
   }
   header('Location: ./?ok=' . urlencode($msg)); exit;
 }
@@ -85,12 +94,14 @@ foreach ($conteudo['aguardando_aprovacao'] ?? [] as $it) {
     elseif (($it['tipo'] ?? '') === 'imagem') { $tipo = 'imagem'; $src = $s; }
   }
   $origem = (($it['origem'] ?? '') === 'clinica') ? 'Peça da clínica' : 'Robô';
-  $itens[] = ['id'=>$it['id'], 'tipo'=>$tipo, 'src'=>$src, 'tag'=>$it['tag'] ?? '', 'titulo'=>$it['titulo'] ?? '', 'texto'=>$it['texto'] ?? '', 'origem'=>$origem];
+  $itens[] = ['id'=>$it['id'], 'tipo'=>$tipo, 'src'=>$src, 'tag'=>$it['tag'] ?? '', 'titulo'=>$it['titulo'] ?? '', 'texto'=>$it['texto'] ?? '', 'origem'=>$origem,
+             'legenda'=>trim((string)($it['legenda'] ?? '')), 'social'=>is_array($it['social'] ?? null) ? $it['social'] : null];
 }
 foreach ($conteudo['pendentes_fixos_saude'] ?? [] as $id) {
   if (isset($FIXOS[$id])) $itens[] = ['id'=>$id, 'tipo'=>'card', 'origem'=>'Card antigo da TV'] + $FIXOS[$id];
   elseif (strpos($id, 'imagens/') === 0) $itens[] = ['id'=>$id, 'tipo'=>'imagem', 'src'=>'../' . $id, 'origem'=>'Imagem da pasta "imagens"'];
 }
+foreach (soc_itens_muse() as $m) $itens[] = $m;
 $pend = array_values(array_filter($itens, function($i) use ($decididos) { return !in_array($i['id'], $decididos, true); }));
 $feitos = array_values(array_filter($itens, function($i) use ($decididos) { return in_array($i['id'], $decididos, true); }));
 ?><!DOCTYPE html>
@@ -112,8 +123,8 @@ h2{font-size:16px;margin:22px 0 10px}
 .img{display:block;width:100%;height:auto;background:#000}
 .cap{padding:12px 14px 0}.cap h3{margin:8px 0 6px;font-size:18px;line-height:1.2}.cap p{margin:0;color:var(--mute);font-size:14px;line-height:1.4}
 .orig{font-size:12px;color:var(--mute);padding:8px 14px 0}
-.bt{display:flex;gap:10px;padding:12px 14px 14px}
-.bt form{flex:1}.bt button{width:100%;padding:13px;border-radius:10px;font-size:16px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.bt{display:block;padding:12px 14px 14px}.bt textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:14px;margin-bottom:10px;resize:vertical}.dois{display:flex;gap:10px}.dois button{flex:1}.leg{margin:10px 14px 0;padding:10px 12px;background:#f6f6f7;border-radius:10px;font-size:13px;line-height:1.45;color:#333}
+.bt button{width:100%;padding:13px;border-radius:10px;font-size:16px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink)}
 .bt .sim{background:var(--ok);color:#fff;border-color:var(--ok)}
 .vazio{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mute)}
 .feito{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
@@ -138,11 +149,13 @@ h2{font-size:16px;margin:22px 0 10px}
       <?php else: ?>
         <div class="prev"><div class="t"><span class="tag"><?= $e($i['tag']) ?></span><h3><?= $e($i['titulo']) ?></h3><p><?= $e($i['texto']) ?></p></div><div class="a"></div></div>
       <?php endif; ?>
-      <div class="orig"><?= $e($i['origem']) ?></div>
-      <div class="bt">
-        <form method="post"><input type="hidden" name="tok" value="<?= $e($_SESSION['tok']) ?>"><input type="hidden" name="id" value="<?= $e($i['id']) ?>"><input type="hidden" name="acao" value="recusar"><button>✕ Recusar</button></form>
-        <form method="post"><input type="hidden" name="tok" value="<?= $e($_SESSION['tok']) ?>"><input type="hidden" name="id" value="<?= $e($i['id']) ?>"><input type="hidden" name="acao" value="aprovar"><button class="sim">✓ Aprovar</button></form>
-      </div>
+      <?php if (!empty($i['legenda'])): ?><div class="leg"><b>Legenda que vai para o Instagram e o TikTok:</b><br><?= nl2br($e($i['legenda'])) ?></div><?php endif; ?>
+      <div class="orig"><?= $e($i['origem']) ?><?= !empty($i['social']) ? ' · também vai para as redes' : '' ?></div>
+      <form method="post" class="bt">
+        <input type="hidden" name="tok" value="<?= $e($_SESSION['tok']) ?>"><input type="hidden" name="id" value="<?= $e($i['id']) ?>">
+        <textarea name="motivo" rows="2" maxlength="300" placeholder="Se recusar, escreva o motivo (o robô lê e corrige)"></textarea>
+        <div class="dois"><button name="acao" value="recusar">✕ Recusar</button><button name="acao" value="aprovar" class="sim">✓ Aprovar</button></div>
+      </form>
     </div>
   <?php endforeach; ?>
   <?php if ($feitos): ?>

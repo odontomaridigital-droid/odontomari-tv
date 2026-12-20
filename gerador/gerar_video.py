@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Gera vídeos animados curtos para a TV da Odontomari — versão 2, com efeitos visuais e sonoros.
 
-Uso:  python3 gerador/gerar_video.py especificacao.json saida.mp4
+Uso:  python3 gerador/gerar_video.py especificacao.json saida.mp4 [--vertical]
+  --vertical gera 1080x1920 (Reels/TikTok) com o texto reorganizado; sem a opção, 1280x720 (TV).
 
 Modelos (campo "modelo" do JSON):
   mito_verdade  {"pergunta": "...", "resposta": "MITO"|"VERDADE", "explicacao": "..."}
@@ -197,7 +198,7 @@ class Fundo:
             cor_part, alfa_part = RED, (25, 60)
         rnd = random.Random(seed)
         self.parts = []
-        for _ in range(26):
+        for _ in range(26 if not VERT else 60):
             r = rnd.choice([4, 6, 9, 14, 22])
             spr = np.zeros((r * 4, r * 4), np.uint8)
             cv2.circle(spr, (r * 2, r * 2), r, 255, -1, cv2.LINE_AA)
@@ -299,18 +300,28 @@ def anel(base, cx, cy, raio, frac, cor, esp=12, trilho=(255, 255, 255, 60)):
 
 # ------------------------------------------------------------- encerramento
 _OUTRO = {}
+VERT = False
+
+
+def formato(vertical):
+    """Escolhe o tamanho do vídeo: vertical 1080x1920 ou horizontal 1280x720."""
+    global W, H, VERT
+    VERT = bool(vertical)
+    W, H = (1080, 1920) if VERT else (1280, 720)
+    _OUTRO.clear()
 
 
 def outro_quadro(t_rel):
     if 'fundo' not in _OUTRO:
         _OUTRO['fundo'] = Fundo('claro', seed=11)
         logo = Image.open(os.path.join(AQUI, 'logo.png')).convert('RGBA')
-        logo = logo.resize((int(logo.width * 300 / logo.height), 300), Image.LANCZOS)
+        alt_logo = 300 if not VERT else 380
+        logo = logo.resize((int(logo.width * alt_logo / logo.height), alt_logo), Image.LANCZOS)
         cartao = Image.new('RGBA', (logo.width + 80, logo.height + 60), (0, 0, 0, 0))
         ImageDraw.Draw(cartao).rounded_rectangle((0, 0, cartao.width - 1, cartao.height - 1), 32, fill=(255, 255, 255, 255))
         cartao.alpha_composite(logo, (40, 30))
         _OUTRO['cartao'] = cartao
-        _OUTRO['insta'] = pilula('Siga ' + INSTAGRAM, 26, RED + (255,), WHITE)
+        _OUTRO['insta'] = pilula('Siga ' + INSTAGRAM, 26 if not VERT else 36, RED + (255,), WHITE)
     base = _OUTRO['fundo'].quadro(t_rel + 3)
     c = _OUTRO['cartao']
     e = out_back((t_rel - 0.05) / 0.6, 1.6)
@@ -326,22 +337,25 @@ def cenas_mito(spec):
     resp = spec['resposta'].strip().upper()
     certo = resp == 'VERDADE'
     cor_resp = GREEN if certo else RED
-    tag = pilula('MITO OU VERDADE?', 30, (255, 255, 255, 255), RED)
-    perg = Texto(spec['pergunta'], 62, WHITE, 1080, max_linhas=3, sombra=True)
-    num = {n: Texto(str(n), 150, WHITE, 300).bloco for n in (3, 2, 1)}
-    selo = pilula(resp + '!', 92, (255, 255, 255, 255), cor_resp)
-    expl = Texto(spec['explicacao'], 40, WHITE, 1040, peso=b'Medium', max_linhas=4, sombra=True)
+    v = VERT
+    tag = pilula('MITO OU VERDADE?', 30 if not v else 40, (255, 255, 255, 255), RED)
+    perg = Texto(spec['pergunta'], 62 if not v else 76, WHITE, 1080 if not v else 920, max_linhas=3 if not v else 5, sombra=True)
+    num = {n: Texto(str(n), 150 if not v else 210, WHITE, 300 if not v else 400).bloco for n in (3, 2, 1)}
+    selo = pilula(resp + '!', 92 if not v else 112, (255, 255, 255, 255), cor_resp)
+    expl = Texto(spec['explicacao'], 40 if not v else 50, WHITE, 1040 if not v else 920, peso=b'Medium', max_linhas=4 if not v else 6, sombra=True)
+    y_tag, y_perg0, sobe_px, y_ring, y_selo, y_expl = (110, 300, 135, 545, 350, 455) if not v else (260, 760, 160, 1300, 930, 1080)
+    r_ring, tam_ring = (108, 300) if not v else (150, 420)
     total = 17.0
     T_RESP = 8.5
-    conf = Confete(T_RESP + 0.15, W / 2, 350,
+    conf = Confete(T_RESP + 0.15, W / 2, y_selo,
                    [(255, 255, 255), (255, 210, 80), (120, 220, 140)] if certo else [(255, 255, 255), (255, 170, 170), (60, 0, 0)],
                    n=80)
     fim_perg = perg.fim_entrada(0.9)
 
     def quadro(t, base, post):
-        cola(base, tag, W / 2, 110, janela(t, 0.45, 0.5, fim=8.2, saida=0.3), dy=(1 - out_back((t - 0.45) / 0.55)) * -70)
+        cola(base, tag, W / 2, y_tag, janela(t, 0.45, 0.5, fim=8.2, saida=0.3), dy=(1 - out_back((t - 0.45) / 0.55)) * -70)
         sobe = out_cubic((t - 8.2) / 0.6)
-        y_perg = 300 - 135 * sobe
+        y_perg = y_perg0 - sobe_px * sobe
         a_perg = 1 - out_cubic((t - 15.0) / 0.4)
         if t < fim_perg:
             perg.palavra_a_palavra(base, W / 2, y_perg, t, 0.9, alpha=a_perg)
@@ -351,31 +365,33 @@ def cenas_mito(spec):
         if 4.7 < t < 8.35:
             a_ring = janela(t, 4.7, 0.3, fim=8.0, saida=0.3)
             frac = 1 - cl((t - 5.0) / 3.1)
-            ring_img = Image.new('RGBA', (300, 300), (0, 0, 0, 0))
-            anel(ring_img, 150, 150, 108, frac, (255, 255, 255, 255))
-            cola(base, ring_img, W / 2, 545, a_ring)
+            ring_img = Image.new('RGBA', (tam_ring, tam_ring), (0, 0, 0, 0))
+            anel(ring_img, tam_ring // 2, tam_ring // 2, r_ring, frac, (255, 255, 255, 255))
+            cola(base, ring_img, W / 2, y_ring, a_ring)
             for i, n in enumerate((3, 2, 1)):
                 ini = 5.0 + i * 1.03
                 a = janela(t, ini, 0.18, fim=ini + 0.85, saida=0.2)
-                cola(base, num[n], W / 2, 548, a, escala=0.55 + 0.45 * out_back((t - ini) / 0.35, 2.4))
+                cola(base, num[n], W / 2, y_ring + 3, a, escala=0.55 + 0.45 * out_back((t - ini) / 0.35, 2.4))
         # resposta
         if t >= T_RESP:
             conf.desenha(base, t)                    # confete por trás do carimbo
             e = out_back((t - T_RESP) / 0.45, 2.0)
             s = selo if t < 12.0 else brilho(selo, (t - 12.0) / 0.9)
-            cola(base, s, W / 2, 350, janela(t, T_RESP, 0.12, fim=15.0), escala=2.3 - 1.3 * e)
-        expl.linha_a_linha(base, W / 2, 455 + expl.h / 2, t, 9.7, alpha=1 - out_cubic((t - 15.0) / 0.4))
+            cola(base, s, W / 2, y_selo, janela(t, T_RESP, 0.12, fim=15.0), escala=2.3 - 1.3 * e)
+        expl.linha_a_linha(base, W / 2, y_expl + expl.h / 2, t, 9.7, alpha=1 - out_cubic((t - 15.0) / 0.4))
         post['flash'] = 0.55 * (1 - cl((t - T_RESP - 0.12) / 0.25)) if t >= T_RESP + 0.12 else 0
         post['tremor'] = 14 * (1 - cl((t - T_RESP - 0.15) / 0.4)) if t >= T_RESP + 0.15 else 0
     return total, Fundo('vermelho'), quadro, WHITE
 
 
 def cenas_sabia(spec):
-    tag = pilula(spec.get('tag') or 'VOCÊ SABIA?', 30, RED + (255,), WHITE)
-    tit = Texto(spec['titulo'], 66, INK, 1100, max_linhas=3)
-    txt = Texto(spec['texto'], 40, (90, 90, 96), 1040, peso=b'Medium', max_linhas=4)
+    v = VERT
+    tag = pilula(spec.get('tag') or 'VOCÊ SABIA?', 30 if not v else 40, RED + (255,), WHITE)
+    tit = Texto(spec['titulo'], 66 if not v else 84, INK, 1100 if not v else 920, max_linhas=3 if not v else 5)
+    txt = Texto(spec['texto'], 40 if not v else 50, (90, 90, 96), 1040 if not v else 920, peso=b'Medium', max_linhas=4 if not v else 6)
     total = 14.5
     topo = (H - (tit.h + 60 + txt.h)) / 2 + 40
+    y_tag = 105 if not v else topo - 120
     y_tit = topo + tit.h / 2
     y_linha = topo + tit.h + 18
     y_txt = y_linha + 32 + txt.h / 2
@@ -384,7 +400,7 @@ def cenas_sabia(spec):
 
     def quadro(t, base, post):
         a_out = 1 - out_cubic((t - fim_cena) / 0.4)
-        cola(base, tag, W / 2, 105, janela(t, 0.4, 0.5) * a_out, dx=(1 - out_back((t - 0.4) / 0.6, 1.8)) * -700)
+        cola(base, tag, W / 2, y_tag, janela(t, 0.4, 0.5) * a_out, dx=(1 - out_back((t - 0.4) / 0.6, 1.8)) * -700)
         if t < fim_tit:
             tit.palavra_a_palavra(base, W / 2, y_tit, t, 0.8, alpha=a_out)
         else:
@@ -414,22 +430,25 @@ def cenas_contagem(spec):
     dias = (datetime.date.fromisoformat(spec['data']) - hoje).days
     if dias < 1:
         raise SystemExit('contagem: a data precisa ser no futuro')
-    topo = Texto('Faltam' if dias > 1 else 'Falta', 54, WHITE, 900, peso=b'SemiBold', sombra=True)
-    unid = Texto(('dia para ' if dias == 1 else 'dias para ') + spec['evento'], 56, WHITE, 1100, max_linhas=2, sombra=True)
+    v = VERT
+    topo = Texto('Faltam' if dias > 1 else 'Falta', 54 if not v else 70, WHITE, 900, peso=b'SemiBold', sombra=True)
+    unid = Texto(('dia para ' if dias == 1 else 'dias para ') + spec['evento'], 56 if not v else 72, WHITE, 1100 if not v else 920, max_linhas=2 if not v else 3, sombra=True)
+    tam_n = 230 if not v else 340
+    y_topo, y_num, y_unid = (165, 360, 548) if not v else (640, 930, 1260)
     numeros = {}
     total = 10.5
     T_POUSO = 2.5
-    conf = Confete(T_POUSO, W / 2, 360, [(255, 255, 255), (255, 210, 80), (255, 160, 160)], n=90, seed=5)
+    conf = Confete(T_POUSO, W / 2, y_num, [(255, 255, 255), (255, 210, 80), (255, 160, 160)], n=90, seed=5)
     fim_cena = total - OUTRO - 0.5
 
     def num_img(n):
         if n not in numeros:
-            numeros[n] = Texto(str(n), 230, WHITE, 900, sombra=True).bloco
+            numeros[n] = Texto(str(n), tam_n, WHITE, 900 if not v else 960, sombra=True).bloco
         return numeros[n]
 
     def quadro(t, base, post):
         a_out = 1 - out_cubic((t - fim_cena) / 0.4)
-        topo.palavra_a_palavra(base, W / 2, 165, t, 0.3, alpha=a_out)
+        topo.palavra_a_palavra(base, W / 2, y_topo, t, 0.3, alpha=a_out)
         # número rolando: cada valor novo sobe de baixo
         if t >= 0.6:
             prog = in_out((t - 0.6) / (T_POUSO - 0.6))
@@ -443,7 +462,7 @@ def cenas_contagem(spec):
             img = num_img(n)
             if t > 4.2:
                 img = brilho(img, (t - 4.2) / 0.9)
-            cola(base, img, W / 2, 360, a_out, escala=pulso, dy=-dy)
+            cola(base, img, W / 2, y_num, a_out, escala=pulso, dy=-dy)
             if t >= T_POUSO:
                 rr = 150 + 260 * out_cubic((t - T_POUSO) / 0.7)
                 aa = 1 - cl((t - T_POUSO) / 0.7)
@@ -451,8 +470,8 @@ def cenas_contagem(spec):
                     ring = Image.new('RGBA', (int(rr * 2 + 40),) * 2, (0, 0, 0, 0))
                     anel(ring, ring.width / 2, ring.height / 2, int(rr), 1.0, (255, 255, 255, int(200 * aa)), esp=6,
                          trilho=(0, 0, 0, 0))
-                    base.alpha_composite(ring, (int(W / 2 - ring.width / 2), int(360 - ring.height / 2)))
-        unid.palavra_a_palavra(base, W / 2, 548, t, T_POUSO + 0.1, alpha=a_out)
+                    base.alpha_composite(ring, (int(W / 2 - ring.width / 2), int(y_num - ring.height / 2)))
+        unid.palavra_a_palavra(base, W / 2, y_unid, t, T_POUSO + 0.1, alpha=a_out)
         post['flash'] = 0.3 * (1 - cl((t - T_POUSO) / 0.25)) if t >= T_POUSO else 0
     return total, Fundo('vermelho', seed=9), quadro, WHITE
 
@@ -509,5 +528,7 @@ def gerar(spec, saida):
 
 
 if __name__ == '__main__':
-    gerar(json.load(open(sys.argv[1], encoding='utf-8')), sys.argv[2])
-    print('ok', sys.argv[2], os.path.getsize(sys.argv[2]), 'bytes')
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    formato('--vertical' in sys.argv)
+    gerar(json.load(open(args[0], encoding='utf-8')), args[1])
+    print('ok', args[1], os.path.getsize(args[1]), 'bytes')
