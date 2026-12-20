@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-20T07:18:41-03:00",
+  "atualizado_em": "2026-12-20T16:32:22-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -255,6 +255,46 @@
       "texto": "Caso de clareamento com facetas diretas, com antes e depois. Paciente autorizou o uso das fotos, segundo o dono da clínica. Frase: Um sorriso planejado para o seu rosto. Pergunte à Dra. Mari na sua consulta.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@a8c926715c1d3384af87bb5da0d47624d6cdd83d/clinica/2026-12-20-caso-clareamento-facetas.jpg",
       "ate": "2027-03-20"
+    },
+    {
+      "tipo": "video",
+      "origem": "robo",
+      "saude": true,
+      "aprovado": false,
+      "id": "social-2026-12-24-vespera-de-natal-fixo",
+      "tag": "Véspera de Natal",
+      "titulo": "Que a sua véspera de Natal seja de gratidão e muito sorriso",
+      "texto": "Post só para Instagram e TikTok, publicado em 24/12/2026 (data fixa).",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@65fd47a187c0c81e02bb7ce5a0260d9823589aea/social-posts/2026-12-24-vespera-de-natal-fixo-vertical.mp4",
+      "legenda": "Que a sua véspera de Natal seja de gratidão, família reunida e muito sorriso. 🎄\n\nAproveite a ceia com quem você ama. Depois, um copo de água e a escovação antes de dormir ajudam a manter o sorriso em dia.\n\nA equipe da Odontomari agradece a confiança de cada paciente neste ano e deseja uma noite linda para você e sua família.\n\nQuer começar o novo ano cuidando da saúde bucal? Agende sua avaliação na Odontomari, em Americana-SP.\n\n#Odontomari #Americana #SaudeBucal #Natal",
+      "social": {
+        "nome": "2026-12-24-vespera-de-natal-fixo",
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@65fd47a187c0c81e02bb7ce5a0260d9823589aea/social-posts/2026-12-24-vespera-de-natal-fixo-vertical.mp4",
+        "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@65fd47a187c0c81e02bb7ce5a0260d9823589aea/social-posts/2026-12-24-vespera-de-natal-fixo-normal.mp4",
+        "so_social": true
+      },
+      "de": "2027-01-03",
+      "ate": "2027-01-02"
+    },
+    {
+      "tipo": "video",
+      "origem": "robo",
+      "saude": true,
+      "aprovado": false,
+      "id": "social-2027-01-01-bem-vindo-2027-fixo",
+      "tag": "Ano Novo",
+      "titulo": "Bem-vindo, 2027! Que tal começar o ano cuidando do sorriso?",
+      "texto": "Post só para Instagram e TikTok, publicado em 01/01/2027 (data fixa).",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@65fd47a187c0c81e02bb7ce5a0260d9823589aea/social-posts/2027-01-01-bem-vindo-2027-fixo-vertical.mp4",
+      "legenda": "Bem-vindo, 2027! ✨\n\nUm novo ano é um ótimo momento para recomeçar e cuidar de você, incluindo o seu sorriso. Que tal começar o ano com uma avaliação para planejar o cuidado com a sua saúde bucal?\n\nQue 2027 traga muita saúde, tranquilidade e motivos para sorrir. A equipe da Odontomari deseja um ano lindo para você e sua família.\n\nAgende sua avaliação na Odontomari, em Americana-SP.\n\n#Odontomari #Americana #SaudeBucal #AnoNovo2027",
+      "social": {
+        "nome": "2027-01-01-bem-vindo-2027-fixo",
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@65fd47a187c0c81e02bb7ce5a0260d9823589aea/social-posts/2027-01-01-bem-vindo-2027-fixo-vertical.mp4",
+        "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@65fd47a187c0c81e02bb7ce5a0260d9823589aea/social-posts/2027-01-01-bem-vindo-2027-fixo-normal.mp4",
+        "so_social": true
+      },
+      "de": "2027-01-03",
+      "ate": "2027-01-02"
     }
   ],
   "aprovados_saude": [],
