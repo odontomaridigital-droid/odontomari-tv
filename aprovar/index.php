@@ -115,7 +115,7 @@ $feitos = array_values(array_filter($itens, function($i) use ($decididos) { retu
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:var(--red);color:#fff;padding:18px 16px}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;opacity:.9;font-size:14px}
 main{max-width:640px;margin:0 auto;padding:16px}
-.msg{background:#e8f5ec;color:var(--ok);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-weight:600}
+.msg{background:#e8f5ec;color:var(--ok);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-weight:600;position:sticky;top:8px;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.15)}.msg.alerta{background:#fff4e5;color:#8a4b00;border:2px solid #e0a000}
 .aviso{background:#fff4e5;color:#8a4b00;border-radius:10px;padding:14px;line-height:1.5}
 h2{font-size:16px;margin:22px 0 10px}
 .item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px}
@@ -138,7 +138,7 @@ h2{font-size:16px;margin:22px 0 10px}
 <?php if (!$protegida): ?>
   <div class="aviso"><b>Página ainda sem senha.</b> Por segurança ela só funciona depois que a pasta <b>tv/aprovar</b> for protegida no cPanel, em "Privacidade de diretórios".</div>
 <?php else: ?>
-  <?php if ($msg): ?><div class="msg"><?= $e($msg) ?></div><?php endif; ?>
+  <?php if ($msg): ?><div class="msg<?= strpos($msg, 'Não recusei') === 0 ? ' alerta' : '' ?>"><?= $e($msg) ?></div><?php endif; ?>
   <h2><?= count($pend) ?> aguardando sua aprovação</h2>
   <?php if (!$pend): ?><div class="vazio">Nada para aprovar agora.</div><?php endif; ?>
   <?php foreach ($pend as $i): ?>
