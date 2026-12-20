@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-20T16:32:22-03:00",
+  "atualizado_em": "2026-12-20T17:57:40-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -291,6 +291,46 @@
         "nome": "2027-01-01-bem-vindo-2027-fixo",
         "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@65fd47a187c0c81e02bb7ce5a0260d9823589aea/social-posts/2027-01-01-bem-vindo-2027-fixo-vertical.mp4",
         "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@65fd47a187c0c81e02bb7ce5a0260d9823589aea/social-posts/2027-01-01-bem-vindo-2027-fixo-normal.mp4",
+        "so_social": true
+      },
+      "de": "2027-01-03",
+      "ate": "2027-01-02"
+    },
+    {
+      "tipo": "video",
+      "origem": "robo",
+      "saude": true,
+      "aprovado": false,
+      "id": "social-2026-12-21-esmalte",
+      "tag": "Você sabia?",
+      "titulo": "O esmalte é a parte mais dura do corpo humano",
+      "texto": "Post só para Instagram e TikTok, publicado em 21/12/2026.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@6982cf43ddf66f46884c47bcd7dac21592f8e8e8/social-posts/2026-12-21-esmalte-vertical.mp4",
+      "legenda": "Você sabia? O esmalte é a parte mais dura do corpo humano. 🦷\n\nEle é mais duro que os ossos. Mas não se regenera sozinho, por isso cuidar dele todos os dias faz tanta diferença.\n\nQuer saber como está a saúde do seu sorriso? Agende sua avaliação na Odontomari, em Americana-SP.\n\n#Odontomari #Americana #SaudeBucal #Esmalte #DicaDeSaude",
+      "social": {
+        "nome": "2026-12-21-esmalte",
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@6982cf43ddf66f46884c47bcd7dac21592f8e8e8/social-posts/2026-12-21-esmalte-vertical.mp4",
+        "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@6982cf43ddf66f46884c47bcd7dac21592f8e8e8/social-posts/2026-12-21-esmalte-normal.mp4",
+        "so_social": true
+      },
+      "de": "2027-01-03",
+      "ate": "2027-01-02"
+    },
+    {
+      "tipo": "video",
+      "origem": "robo",
+      "saude": true,
+      "aprovado": false,
+      "id": "social-2026-12-22-troca-da-escova",
+      "tag": "Você sabia?",
+      "titulo": "A escova de dentes tem prazo de validade",
+      "texto": "Post só para Instagram e TikTok, publicado em 22/12/2026.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@6982cf43ddf66f46884c47bcd7dac21592f8e8e8/social-posts/2026-12-22-troca-da-escova-vertical.mp4",
+      "legenda": "Você sabia? A escova de dentes tem prazo de validade. 🪥\n\nO ideal é trocar a cada 3 ou 4 meses. Se as cerdas abrirem antes disso, já pode trocar, porque escova gasta limpa menos.\n\nQuer saber como está a saúde do seu sorriso? Agende sua avaliação na Odontomari, em Americana-SP.\n\n#Odontomari #Americana #SaudeBucal #EscovaDeDentes #DicaDeSaude",
+      "social": {
+        "nome": "2026-12-22-troca-da-escova",
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@6982cf43ddf66f46884c47bcd7dac21592f8e8e8/social-posts/2026-12-22-troca-da-escova-vertical.mp4",
+        "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@6982cf43ddf66f46884c47bcd7dac21592f8e8e8/social-posts/2026-12-22-troca-da-escova-normal.mp4",
         "so_social": true
       },
       "de": "2027-01-03",
