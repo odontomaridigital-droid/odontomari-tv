@@ -126,7 +126,7 @@ h2{font-size:16px;margin:22px 0 10px}
 .img{display:block;width:100%;height:auto;background:#000}
 .cap{padding:12px 14px 0}.cap h3{margin:8px 0 6px;font-size:18px;line-height:1.2}.cap p{margin:0;color:var(--mute);font-size:14px;line-height:1.4}
 .orig{font-size:12px;color:var(--mute);padding:8px 14px 0}
-.bt{display:block;padding:12px 14px 14px}.bt textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:14px;margin-bottom:10px;resize:vertical}.dois{display:flex;gap:10px}.dois button{flex:1}.leg{margin:10px 14px 0;padding:10px 12px;background:#f6f6f7;border-radius:10px;font-size:13px;line-height:1.45;color:#333}
+.bt{display:block;padding:12px 14px 14px}.bt textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:14px;margin-bottom:10px;resize:vertical}.dois{display:flex;gap:10px}.mic{display:block;width:100%;margin:-2px 0 10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14px}.mic.ouvindo{background:#fde8e8;border-color:#c0392b;color:#c0392b;font-weight:700}textarea.falta{border:2px solid #c0392b!important;background:#fff6f6}.dois button{flex:1}.leg{margin:10px 14px 0;padding:10px 12px;background:#f6f6f7;border-radius:10px;font-size:13px;line-height:1.45;color:#333}
 .bt button{width:100%;padding:13px;border-radius:10px;font-size:16px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink)}
 .bt .sim{background:var(--ok);color:#fff;border-color:var(--ok)}
 .vazio{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mute)}
@@ -157,6 +157,7 @@ h2{font-size:16px;margin:22px 0 10px}
       <form method="post" class="bt">
         <input type="hidden" name="tok" value="<?= $e($_SESSION['tok']) ?>"><input type="hidden" name="id" value="<?= $e($i['id']) ?>">
         <textarea name="motivo" rows="2" maxlength="300" placeholder="Motivo da recusa (obrigatório para recusar; o robô e o Muse leem e corrigem)"></textarea>
+        <button type="button" class="mic" hidden>🎤 Falar o motivo</button>
         <div class="dois"><button name="acao" value="recusar">✕ Recusar</button><button name="acao" value="aprovar" class="sim">✓ Aprovar</button></div>
       </form>
     </div>
@@ -169,4 +170,31 @@ h2{font-size:16px;margin:22px 0 10px}
     <?php endforeach; ?>
   <?php endif; ?>
 <?php endif; ?>
+<script>
+document.querySelectorAll('form.bt').forEach(function(f){
+  var ta=f.querySelector('textarea[name=motivo]'), mic=f.querySelector('.mic');
+  f.addEventListener('submit',function(ev){
+    var b=ev.submitter;
+    if(b && b.value==='recusar' && !ta.value.trim()){
+      ev.preventDefault(); ta.classList.add('falta');
+      ta.placeholder='Escreva ou fale o motivo aqui e toque em Recusar de novo';
+      ta.scrollIntoView({block:'center'}); ta.focus();
+    }
+  });
+  ta.addEventListener('input',function(){ta.classList.remove('falta');});
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR && mic){
+    mic.hidden=false; var rec=null;
+    mic.addEventListener('click',function(){
+      if(rec){rec.stop();return;}
+      rec=new SR(); rec.lang='pt-BR'; rec.interimResults=false; rec.continuous=false;
+      mic.classList.add('ouvindo'); mic.textContent='🎤 Ouvindo… toque para parar';
+      rec.onresult=function(e){var t='';for(var i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;
+        ta.value=(ta.value?ta.value+' ':'')+t.trim(); ta.value=ta.value.slice(0,300); ta.classList.remove('falta');};
+      rec.onend=rec.onerror=function(){rec=null;mic.classList.remove('ouvindo');mic.textContent='🎤 Falar o motivo';};
+      try{rec.start();}catch(x){rec=null;mic.classList.remove('ouvindo');mic.textContent='🎤 Falar o motivo';}
+    });
+  }
+});
+</script>
 </main></body></html>
