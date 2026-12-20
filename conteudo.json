@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-20T06:47:51-03:00",
+  "atualizado_em": "2026-12-20T07:18:41-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -243,6 +243,18 @@
       "texto": "Mito! O dente de leite ajuda a criança a mastigar e a falar, e guarda o lugar do dente permanente. A escovação começa no primeiro dentinho.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@5d8bb2541b0447a9670990ec419cefa709d35eed/videos-auto/2026-12-20-saude-dente-de-leite.mp4",
       "ate": "2027-01-10"
+    },
+    {
+      "tipo": "imagem",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "clinica-2026-12-20-caso-clareamento-facetas",
+      "tag": "Peça da clínica · imagem",
+      "titulo": "Clareamento e facetas diretas (antes e depois)",
+      "texto": "Caso de clareamento com facetas diretas, com antes e depois. Paciente autorizou o uso das fotos, segundo o dono da clínica. Frase: Um sorriso planejado para o seu rosto. Pergunte à Dra. Mari na sua consulta.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@a8c926715c1d3384af87bb5da0d47624d6cdd83d/clinica/2026-12-20-caso-clareamento-facetas.jpg",
+      "ate": "2027-03-20"
     }
   ],
   "aprovados_saude": [],
