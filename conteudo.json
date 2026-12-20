@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-18T07:02:56-03:00",
+  "atualizado_em": "2026-12-20T06:47:51-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -14,24 +14,6 @@
     },
     {
       "tipo": "card",
-      "tag": "Agenda Americana",
-      "titulo": "O Trem Iluminado de Natal vem para Americana",
-      "texto": "Chega na quinta (17/12), por volta das 22h, à Estação Cultura (Av. Dr. Antônio Lobo, 166). Visitação gratuita até sexta (18/12), às 19h.",
-      "arte": "calendario",
-      "fundo": "vermelho",
-      "ate": "2026-12-18"
-    },
-    {
-      "tipo": "card",
-      "tag": "Agenda Americana",
-      "titulo": "Sábado (19/12) tem o encerramento do Natal na Praça",
-      "texto": "Nicoli Francini às 18h30 e Sarah Farias às 20h30, na Praça Comendador Müller, no Centro. Entrada gratuita.",
-      "arte": "calendario",
-      "fundo": "cinza",
-      "ate": "2026-12-19"
-    },
-    {
-      "tipo": "card",
       "tag": "Frase do dia",
       "titulo": "Nada é para levar, tudo é para viver aqui.",
       "texto": "Ass.: A Vida",
@@ -42,33 +24,9 @@
     },
     {
       "tipo": "video",
-      "titulo": "Mito ou verdade: um raio nunca cai duas vezes no mesmo lugar?",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@228de0e0b0a42ae8e800528ff5fa04dba8105f77/videos-auto/2026-12-15-mito-raio.mp4",
-      "ate": "2026-12-28"
-    },
-    {
-      "tipo": "card",
-      "tag": "Dica para os pais",
-      "titulo": "Chame as crianças para ajudar na ceia",
-      "texto": "Lavar as frutas ou arrumar os guardanapos já faz a criançada se sentir parte da festa. E a bagunça na cozinha vira lembrança boa.",
-      "arte": "lampada",
-      "fundo": "vermelho",
-      "ate": "2026-12-26"
-    },
-    {
-      "tipo": "video",
       "titulo": "Mito ou verdade: o polvo tem três corações?",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8103fa3df7b111b3d079992fb06fdab195564cc8/videos-auto/2026-12-16-mito-polvo.mp4",
       "ate": "2026-12-28"
-    },
-    {
-      "tipo": "card",
-      "tag": "Esporte",
-      "titulo": "O vôlei foi inventado em 1895, nos Estados Unidos",
-      "texto": "O professor William G. Morgan criou o jogo numa academia de Massachusetts. A ideia era ter um esporte com menos trombada que o basquete.",
-      "arte": "bola",
-      "fundo": "cinza",
-      "ate": "2026-12-29"
     },
     {
       "tipo": "card",
@@ -119,11 +77,53 @@
       "ate": "2026-12-31"
     },
     {
+      "tipo": "card",
+      "tag": "Esporte",
+      "titulo": "A primeira Copa do Mundo foi em 1930, no Uruguai",
+      "texto": "Foram 13 seleções. O Uruguai, dono da casa, ganhou a final contra a Argentina por 4 a 2.",
+      "arte": "bola",
+      "fundo": "vermelho",
+      "ate": "2027-01-02"
+    },
+    {
+      "tipo": "card",
+      "tag": "Moda",
+      "titulo": "O jeans nasceu como roupa de trabalho",
+      "texto": "Em 1873, Levi Strauss e Jacob Davis registraram a calça com rebites de metal, feita para aguentar o serviço pesado.",
+      "arte": "lampada",
+      "fundo": "cinza",
+      "ate": "2027-01-03"
+    },
+    {
+      "tipo": "card",
+      "tag": "Curiosidade",
+      "titulo": "Em janeiro, a Terra fica mais perto do Sol",
+      "texto": "É no começo do mês que o planeta passa pelo ponto mais próximo. O calor do nosso verão vem da inclinação da Terra, não da distância.",
+      "arte": "lampada",
+      "fundo": "vermelho",
+      "ate": "2027-01-02"
+    },
+    {
+      "tipo": "card",
+      "tag": "Culinária",
+      "titulo": "O panetone vem de Milão, na Itália",
+      "texto": "Lá ele é tradição de Natal faz muito tempo. Chegou ao Brasil com os imigrantes italianos e hoje não falta na mesa de fim de ano.",
+      "arte": "lampada",
+      "fundo": "cinza",
+      "ate": "2026-12-28"
+    },
+    {
       "tipo": "video",
-      "titulo": "Contagem: faltam 7 dias para o Natal",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@ab760487abe3c46430e296609468b5a3d98f7b68/videos-auto/2026-12-18-contagem-natal.mp4",
-      "de": "2026-12-18",
-      "ate": "2026-12-18"
+      "titulo": "Você sabia: o gato dorme de 12 a 16 horas por dia",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@5d8bb2541b0447a9670990ec419cefa709d35eed/videos-auto/2026-12-20-sabia-gato-sono.mp4",
+      "ate": "2027-01-01"
+    },
+    {
+      "tipo": "video",
+      "titulo": "Contagem: faltam 5 dias para o Natal",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@5d8bb2541b0447a9670990ec419cefa709d35eed/videos-auto/2026-12-20-contagem-natal.mp4",
+      "de": "2026-12-20",
+      "ate": "2026-12-20"
     }
   ],
   "aguardando_aprovacao": [
@@ -232,6 +232,17 @@
       "texto": "Mito! Força demais não limpa melhor e, com o tempo, pode fazer a gengiva retrair e deixar os dentes sensíveis. O que limpa é escovar com calma, por pelo menos 2 minutos.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@29c0941a5054d85f1ebe686c2b30f99a10f64dba/videos-auto/2026-12-18-saude-escovar-forca-tempo.mp4",
       "ate": "2027-01-08"
+    },
+    {
+      "tipo": "video",
+      "saude": true,
+      "aprovado": false,
+      "id": "robo-2026-12-20-video-dente-de-leite",
+      "tag": "Vídeo do robô",
+      "titulo": "Mito ou verdade: dente de leite não precisa de cuidado porque vai cair?",
+      "texto": "Mito! O dente de leite ajuda a criança a mastigar e a falar, e guarda o lugar do dente permanente. A escovação começa no primeiro dentinho.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@5d8bb2541b0447a9670990ec419cefa709d35eed/videos-auto/2026-12-20-saude-dente-de-leite.mp4",
+      "ate": "2027-01-10"
     }
   ],
   "aprovados_saude": [],
