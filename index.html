@@ -63,7 +63,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 .brand img{height:9vw}
 .insta{justify-content:flex-start;gap:1.2vw;padding:1.1vw 1.4vw}
 .insta .iq img{width:8.5vw;height:8.5vw;display:block;background:#fff}
-.insta .il{font-size:1.05vw;color:var(--mute);font-weight:700}
+.insta .il{display:flex;align-items:center;gap:.4vw;font-size:1.1vw;color:var(--ink);font-weight:800;white-space:nowrap}
+.insta .il svg{width:1.5vw;height:1.5vw;flex:none}
 .insta .ih{font-size:1.05vw;white-space:nowrap;font-weight:800;color:var(--red);margin-top:.3vw}
 .brand .n{font-weight:800;font-size:1.9vw;line-height:1}
 .brand .n b{color:var(--red)} .brand .n span{color:var(--gray)}
@@ -92,7 +93,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 .ticker .rail{flex:1;overflow:hidden;position:relative;display:flex;align-items:center}
 .ticker .run{white-space:nowrap;font-size:1.45vw;font-weight:500;padding-left:100%;will-change:transform}
 .ticker .run span{margin-right:3vw}
-.ticker .run em{font-style:normal;color:var(--red);margin-right:3vw;font-weight:800}
+.ticker .run em{font-style:normal;color:#fff;margin-right:3vw;font-weight:800}
+.ticker .run em::before{content:"ODONTOMARI";background:var(--red);color:#fff;font-size:.95vw;font-weight:800;letter-spacing:.06em;padding:.25vw .75vw;border-radius:5vw;margin-right:.9vw;vertical-align:middle}
 @keyframes roll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 
 /* ---- animações dos cards (v2): tudo com transform/opacity, leve para a TV box ---- */
@@ -143,7 +145,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
   <aside class="side">
     <div class="box brand insta">
       <div class="iq"><img src="assets/qr-instagram.png" width="592" height="592" alt="QR code do Instagram @dramarinalvacordeiro"></div>
-      <div><div class="il">Siga no Instagram</div><div class="ih">@dramarinalvacordeiro</div></div>
+      <div><div class="il"><svg viewBox="0 0 24 24" fill="none" stroke="#b8121b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="#b8121b"/></svg>Siga no Instagram</div><div class="ih">@dramarinalvacordeiro</div></div>
     </div>
     <div class="box clock"><div class="h" id="hora">--:--</div><div class="d" id="data"></div></div>
     <div class="box wx">
