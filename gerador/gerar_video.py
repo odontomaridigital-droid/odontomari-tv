@@ -26,6 +26,20 @@ RED, RED_D, INK, WHITE = (184, 18, 27), (110, 8, 14), (29, 29, 31), (255, 255, 2
 GRAY, LIGHT = (160, 160, 164), (246, 246, 247)
 GREEN = (30, 140, 70)
 INSTAGRAM = '@dramarinalvacordeiro'
+CREME = (250, 243, 235)
+GRAFITE = (30, 30, 33)
+# Estilos do modelo voce_sabia (campo "estilo"; sem ele, escolhe um pelo título para variar a abertura)
+ESTILOS = {
+    'classico': dict(trans='faixas', fundo='claro', tit=INK, txt=(90, 90, 96), alinha='centro',
+                     tag=(RED, WHITE), traco=RED, brilho=RED, barra=RED),
+    'cortina':  dict(trans='cortina', fundo='vermelho', tit=WHITE, txt=(255, 228, 230), alinha='centro',
+                     tag=(WHITE, RED), traco=WHITE, brilho=(255, 214, 160), barra=WHITE),
+    'circulo':  dict(trans='circulo', fundo='grafite', tit=WHITE, txt=(205, 205, 211), alinha='centro',
+                     tag=(RED, WHITE), traco=RED, brilho=(255, 120, 120), barra=RED),
+    'subida':   dict(trans='subida', fundo='creme', tit=INK, txt=(100, 92, 88), alinha='esq',
+                     tag=(RED, WHITE), traco=RED, brilho=RED, barra=RED),
+}
+ESTILO = ESTILOS['classico']
 OUTRO = 2.4          # duração do encerramento com o logo
 TRANS = 0.7          # duração das faixas de transição
 
@@ -109,7 +123,7 @@ def pilula(texto, tam, fundo, cor):
 class Texto:
     """Texto quebrado em linhas; guarda cada palavra (para animar) e o bloco inteiro (para o brilho)."""
 
-    def __init__(self, texto, tam, cor, largura, peso=b'ExtraBold', entre=1.18, max_linhas=4, sombra=False):
+    def __init__(self, texto, tam, cor, largura, peso=b'ExtraBold', entre=1.18, max_linhas=4, sombra=False, alinha='centro'):
         while True:
             f = fonte(tam, peso)
             esp = f.getlength(' ') * 1.25
@@ -131,7 +145,7 @@ class Texto:
         self.palavras, self.linhas = [], []
         pad = 8
         for i, ln in enumerate(linhas):
-            x = (largura - larg(ln)) / 2
+            x = (largura - larg(ln)) / 2 if alinha == 'centro' else 10
             self.linhas.append([])
             for p in ln:
                 pw = int(f.getlength(p)) + 2 * pad
@@ -189,8 +203,20 @@ class Fundo:
             cv2.circle(deco, (int(BW * 0.18), int(BH * 0.18)), 60, (255, 255, 255), 3, cv2.LINE_AA)
             self.big = cv2.addWeighted(img, 1, deco, 0.06, 0)
             cor_part, alfa_part = (255, 255, 255), (40, 110)
+        elif tipo == 'grafite':
+            yy, xx = np.mgrid[0:BH, 0:BW].astype(np.float32)
+            r = np.sqrt(((xx - BW * 0.5) / BW) ** 2 + ((yy - BH * 0.45) / BH) ** 2) * 1.5
+            r = np.clip(r, 0, 1)[..., None]
+            a, b = np.array((62, 62, 68), np.float32), np.array((20, 20, 23), np.float32)
+            img = (a * (1 - r) + b * r).astype(np.uint8)
+            deco = np.zeros_like(img)
+            cv2.circle(deco, (int(BW * 0.9), int(BH * 0.14)), 240, (255, 255, 255), 3, cv2.LINE_AA)
+            cv2.circle(deco, (int(BW * 0.1), int(BH * 0.9)), 160, (255, 255, 255), 3, cv2.LINE_AA)
+            self.big = cv2.addWeighted(img, 1, deco, 0.10, 0)
+            cor_part, alfa_part = (255, 255, 255), (30, 90)
         else:
-            img = np.full((BH, BW, 3), LIGHT, np.uint8)
+            base = CREME if tipo == 'creme' else LIGHT
+            img = np.full((BH, BW, 3), base, np.uint8)
             deco = np.zeros_like(img)
             cv2.circle(deco, (int(BW * 0.92), int(BH * 0.12)), 260, (255, 255, 255), -1, cv2.LINE_AA)
             cv2.circle(deco, (int(BW * 0.05), int(BH * 0.95)), 200, (255, 255, 255), -1, cv2.LINE_AA)
@@ -267,6 +293,65 @@ def faixas(frame, p):
         pts = np.array([[x0 + inc, 0], [x0 + inc + larg, 0], [x0 + larg, H], [x0, H]], np.int32)
         cv2.fillPoly(frame, [pts], cor, cv2.LINE_AA)
     return frame
+
+
+def transicao(frame, p):
+    """Passagem de cena conforme o estilo. p: 0 fora, 1 cobrindo tudo, 2 fora do outro lado."""
+    t = ESTILO['trans']
+    if t == 'faixas':
+        return faixas(frame, p)
+    if p <= 0 or p >= 2:
+        return frame
+    bgr = lambda c: (c[2], c[1], c[0])
+    if t == 'cortina':
+        for i, cor in enumerate([RED_D, RED]):
+            if p <= 1:
+                x0 = -W + in_out((p - i * 0.10) / 0.80) * W
+            else:
+                x0 = in_out((p - 1 - (1 - i) * 0.10) / 0.80) * W
+            if x0 <= -W + 1 or x0 >= W:
+                continue
+            cv2.rectangle(frame, (int(x0), 0), (int(x0) + W, H), bgr(cor), -1)
+            cv2.rectangle(frame, (int(x0) + W - 14, 0), (int(x0) + W, H), bgr(WHITE), -1)
+    elif t == 'circulo':
+        R = math.hypot(W, H) / 2 + 40
+        mask = np.zeros((H, W), np.uint8)
+        if p <= 1:
+            cv2.circle(mask, (W // 2, H // 2), int(R * in_out(p)), 255, -1, cv2.LINE_AA)
+        else:
+            mask[:] = 255
+            cv2.circle(mask, (W // 2, H // 2), int(R * in_out(p - 1)), 0, -1, cv2.LINE_AA)
+        a = (mask.astype(np.float32) / 255.0)[..., None]
+        cor = np.array(bgr(RED), np.float32)
+        frame[:] = (frame * (1 - a) + cor * a).astype(np.uint8)
+        # aro branco fino na borda do círculo
+        r = int(R * in_out(p if p <= 1 else p - 1))
+        if 0 < r < R:
+            cv2.circle(frame, (W // 2, H // 2), r, bgr(WHITE), 6, cv2.LINE_AA)
+    elif t == 'subida':
+        for i, cor in enumerate([RED_D, GRAY, RED]):
+            if p <= 1:
+                y0 = H - in_out((p - i * 0.12) / 0.76) * H
+                if y0 < H:
+                    cv2.rectangle(frame, (0, int(y0)), (W, H), bgr(cor), -1)
+            else:
+                yb = H - in_out((p - 1 - (2 - i) * 0.12) / 0.76) * H
+                if yb > 0:
+                    cv2.rectangle(frame, (0, 0), (W, int(yb)), bgr(cor), -1)
+    return frame
+
+
+def escolhe_estilo(spec):
+    """Define o estilo visual. Sem o campo "estilo", varia pelo título (assim os vídeos não saem iguais)."""
+    global ESTILO
+    nome = spec.get('estilo')
+    if nome not in ESTILOS:
+        nome = 'classico'
+        if spec.get('modelo') == 'voce_sabia':
+            ordem = ['classico', 'cortina', 'circulo', 'subida']
+            nome = ordem[sum(map(ord, spec.get('titulo', ''))) % len(ordem)]
+    ESTILO = ESTILOS[nome]
+    return nome
 
 
 def tremor(frame, forca):
@@ -386,9 +471,13 @@ def cenas_mito(spec):
 
 def cenas_sabia(spec):
     v = VERT
-    tag = pilula(spec.get('tag') or 'VOCÊ SABIA?', 30 if not v else 40, RED + (255,), WHITE)
-    tit = Texto(spec['titulo'], 66 if not v else 84, INK, 1100 if not v else 920, max_linhas=3 if not v else 5)
-    txt = Texto(spec['texto'], 40 if not v else 50, (90, 90, 96), 1040 if not v else 920, peso=b'Medium', max_linhas=4 if not v else 6)
+    E = ESTILO
+    esq = E['alinha'] == 'esq'
+    tag = pilula(spec.get('tag') or 'VOCÊ SABIA?', 30 if not v else 40, E['tag'][0] + (255,), E['tag'][1])
+    tit = Texto(spec['titulo'], 66 if not v else 84, E['tit'], 1100 if not v else 920, max_linhas=3 if not v else 5,
+                alinha=E['alinha'])
+    txt = Texto(spec['texto'], 40 if not v else 50, E['txt'], 1040 if not v else 920, peso=b'Medium',
+                max_linhas=4 if not v else 6, alinha=E['alinha'])
     total = max(14.5, float(spec.get('duracao', 14.5)))   # 'duracao' (s) opcional: alonga a cena do texto
     topo = (H - (tit.h + 60 + txt.h)) / 2 + 40
     y_tag = 105 if not v else topo - 120
@@ -397,22 +486,28 @@ def cenas_sabia(spec):
     y_txt = y_linha + 32 + txt.h / 2
     fim_tit = tit.fim_entrada(0.8)
     fim_cena = total - OUTRO - 0.5
+    x_esq = (W - tit.w) / 2 + 10          # borda esquerda do texto (estilo alinhado à esquerda)
+    x_tag = x_esq + tag.width / 2 if esq else W / 2
 
     def quadro(t, base, post):
         a_out = 1 - out_cubic((t - fim_cena) / 0.4)
-        cola(base, tag, W / 2, y_tag, janela(t, 0.4, 0.5) * a_out, dx=(1 - out_back((t - 0.4) / 0.6, 1.8)) * -700)
+        cola(base, tag, x_tag, y_tag, janela(t, 0.4, 0.5) * a_out, dx=(1 - out_back((t - 0.4) / 0.6, 1.8)) * -700)
         if t < fim_tit:
             tit.palavra_a_palavra(base, W / 2, y_tit, t, 0.8, alpha=a_out)
         else:
             cola(base, tit.bloco, W / 2, y_tit, a_out)
-        # traço vermelho que se desenha sob o título
+        # traço que se desenha sob o título
         L = 220 * out_cubic((t - fim_tit + 0.2) / 0.7)
         if L > 2 and a_out > 0.01:
             d = ImageDraw.Draw(base)
-            d.rounded_rectangle((W / 2 - L / 2, y_linha, W / 2 + L / 2, y_linha + 8), 4,
-                                fill=RED + (int(255 * a_out),))
+            xa = x_esq if esq else W / 2 - L / 2
+            d.rounded_rectangle((xa, y_linha, xa + L, y_linha + 8), 4, fill=E['traco'] + (int(255 * a_out),))
+            if esq:   # barra vertical vermelha ao lado do bloco de texto
+                h_barra = (y_txt + txt.h / 2 - (y_tit - tit.h / 2)) * out_cubic((t - 0.9) / 0.9)
+                d.rounded_rectangle((x_esq - 38, y_tit - tit.h / 2, x_esq - 28, y_tit - tit.h / 2 + h_barra), 5,
+                                    fill=RED + (int(255 * a_out),))
         txt.linha_a_linha(base, W / 2, y_txt, t, fim_tit + 0.3, alpha=a_out)
-        # brilho vermelho passando no título (no fundo claro, um "reflexo" vermelho fica melhor)
+        # brilho passando no título
         p = (t - (fim_tit + 2.6)) / 1.0
         if 0 < p < 1 and a_out > 0.5:
             arr = np.array(tit.bloco).astype(np.float32)
@@ -420,9 +515,9 @@ def cenas_sabia(spec):
             yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
             c = -0.3 * w + p * 1.6 * w
             band = np.exp(-(((xx + yy * 0.45) - c) / (w * 0.09)) ** 2)[..., None]
-            arr[..., :3] = arr[..., :3] * (1 - band) + np.array(RED, np.float32) * band
+            arr[..., :3] = arr[..., :3] * (1 - band) + np.array(E['brilho'], np.float32) * band
             cola(base, Image.fromarray(arr.astype(np.uint8)), W / 2, y_tit, a_out)
-    return total, Fundo('claro'), quadro, RED
+    return total, Fundo(E['fundo']), quadro, E['barra']
 
 
 def cenas_contagem(spec):
@@ -481,6 +576,7 @@ MODELOS = {'mito_verdade': cenas_mito, 'voce_sabia': cenas_sabia, 'contagem': ce
 
 def renderiza(spec, t_unico=None):
     """Gera os quadros. Com t_unico, devolve só o quadro daquele instante (para conferir)."""
+    escolhe_estilo(spec)
     total, fundo, quadro, cor_barra = MODELOS[spec['modelo']](spec)
     t_outro = total - OUTRO
     tempos = [t_unico] if t_unico is not None else [i / FPS for i in range(int(total * FPS))]
@@ -499,8 +595,8 @@ def renderiza(spec, t_unico=None):
         # barra de progresso
         cv2.rectangle(frame, (0, H - 6), (int(W * t / total), H), (barra[2], barra[1], barra[0]), -1)
         # faixas: abertura e passagem para o encerramento
-        frame = faixas(frame, 1 + t / TRANS)
-        frame = faixas(frame, 2 * (t - (t_outro - TRANS)) / TRANS)
+        frame = transicao(frame, 1 + t / TRANS)
+        frame = transicao(frame, 2 * (t - (t_outro - TRANS)) / TRANS)
         yield frame
 
 
@@ -518,6 +614,7 @@ def gerar(spec, saida):
     # efeitos sonoros (sintetizados em gerador/som.py)
     sys.path.insert(0, AQUI)
     import som
+    escolhe_estilo(spec)
     total = MODELOS[spec['modelo']](spec)[0]
     os.replace(saida, saida + '.mudo.mp4')
     try:
