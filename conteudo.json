@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-20T17:57:40-03:00",
+  "atualizado_em": "2026-12-21T06:48:38-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -13,6 +13,13 @@
       "ate": "2026-12-31"
     },
     {
+      "tipo": "video",
+      "titulo": "Contagem: faltam 4 dias para o Natal",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@fc5ca0044a75cdce0dc3a8c933b34ee16edbe701/videos-auto/2026-12-21-contagem-natal.mp4",
+      "de": "2026-12-21",
+      "ate": "2026-12-21"
+    },
+    {
       "tipo": "card",
       "tag": "Frase do dia",
       "titulo": "Nada é para levar, tudo é para viver aqui.",
@@ -23,6 +30,15 @@
       "ate": "2026-12-27"
     },
     {
+      "tipo": "card",
+      "tag": "Estação nova",
+      "titulo": "O verão chega em 21 de dezembro",
+      "texto": "É o dia mais longo do ano em quase todo o Brasil. Depois dele, os dias vão encurtando aos pouquinhos até junho.",
+      "arte": "calendario",
+      "fundo": "cinza",
+      "ate": "2026-12-28"
+    },
+    {
       "tipo": "video",
       "titulo": "Mito ou verdade: o polvo tem três corações?",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8103fa3df7b111b3d079992fb06fdab195564cc8/videos-auto/2026-12-16-mito-polvo.mp4",
@@ -30,12 +46,12 @@
     },
     {
       "tipo": "card",
-      "tag": "Você sabia?",
-      "titulo": "Floco de neve tem seis pontas",
-      "texto": "É o jeito que as moléculas de água se encaixam quando viram gelo. Uns são simples, outros cheios de detalhe, mas quase todos têm seis braços.",
-      "arte": "lampada",
+      "tag": "Esporte",
+      "titulo": "O primeiro jogo de basquete usou cestos de pêssego",
+      "texto": "Foi em 21 de dezembro de 1891, nos Estados Unidos. Penduraram um cesto de cada lado do ginásio e jogaram com uma bola de futebol.",
+      "arte": "bola",
       "fundo": "vermelho",
-      "ate": "2026-12-30"
+      "ate": "2027-01-03"
     },
     {
       "tipo": "video",
@@ -44,22 +60,10 @@
       "ate": "2026-12-30"
     },
     {
-      "tipo": "card",
-      "tag": "Pets",
-      "titulo": "O focinho do cachorro é único, como uma digital",
-      "texto": "As dobrinhas e marcas do nariz de cada cão formam um desenho só dele. Não existe outro focinho igual no mundo.",
-      "arte": "focinho",
-      "fundo": "cinza",
-      "ate": "2026-12-30"
-    },
-    {
-      "tipo": "card",
-      "tag": "Culinária",
-      "titulo": "A casquinha de sorvete ficou famosa em 1904",
-      "texto": "Foi na Feira Mundial de St. Louis, nos Estados Unidos. Vários vendedores passaram a servir sorvete num cone de massa, e a moda pegou.",
-      "arte": "lampada",
-      "fundo": "vermelho",
-      "ate": "2026-12-31"
+      "tipo": "video",
+      "titulo": "Mito ou verdade: dá para ver a Muralha da China lá da Lua?",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@fc5ca0044a75cdce0dc3a8c933b34ee16edbe701/videos-auto/2026-12-21-mito-muralha.mp4",
+      "ate": "2027-01-04"
     },
     {
       "tipo": "card",
@@ -71,10 +75,28 @@
       "ate": "2026-12-24"
     },
     {
+      "tipo": "card",
+      "tag": "Pets",
+      "titulo": "Cachorro sua pelas patas",
+      "texto": "Ele tem glândulas de suor nas patinhas, mas elas ajudam pouco. Para se refrescar de verdade, o cachorro fica ofegante, com a língua de fora.",
+      "arte": "pata",
+      "fundo": "cinza",
+      "ate": "2027-01-04"
+    },
+    {
       "tipo": "video",
       "titulo": "Você sabia: a girafa tem 7 vértebras no pescoço, igual a gente",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@ab760487abe3c46430e296609468b5a3d98f7b68/videos-auto/2026-12-18-sabia-girafa.mp4",
       "ate": "2026-12-31"
+    },
+    {
+      "tipo": "card",
+      "tag": "Culinária",
+      "titulo": "A rabanada veio de Portugal para o nosso Natal",
+      "texto": "Lá ela já fazia parte da ceia. O pão amanhecido é o melhor para a receita, porque absorve o leite sem desmanchar.",
+      "arte": "lampada",
+      "fundo": "vermelho",
+      "ate": "2026-12-30"
     },
     {
       "tipo": "card",
@@ -87,6 +109,15 @@
     },
     {
       "tipo": "card",
+      "tag": "Mito ou verdade?",
+      "titulo": "O elefante não consegue pular?",
+      "texto": "Verdade! As pernas dele são feitas para aguentar peso, não para dar impulso. Até correndo, ele mantém pelo menos uma pata no chão.",
+      "arte": "quiz",
+      "fundo": "cinza",
+      "ate": "2027-01-04"
+    },
+    {
+      "tipo": "card",
       "tag": "Moda",
       "titulo": "O jeans nasceu como roupa de trabalho",
       "texto": "Em 1873, Levi Strauss e Jacob Davis registraram a calça com rebites de metal, feita para aguentar o serviço pesado.",
@@ -96,12 +127,30 @@
     },
     {
       "tipo": "card",
+      "tag": "Dica para os pais",
+      "titulo": "Férias em casa pedem uma caça ao tesouro",
+      "texto": "Esconda um brinquedo e espalhe bilhetes com pistas pela casa. Quem ainda não lê pode seguir desenhos.",
+      "arte": "lampada",
+      "fundo": "vermelho",
+      "ate": "2027-01-04"
+    },
+    {
+      "tipo": "card",
       "tag": "Curiosidade",
       "titulo": "Em janeiro, a Terra fica mais perto do Sol",
       "texto": "É no começo do mês que o planeta passa pelo ponto mais próximo. O calor do nosso verão vem da inclinação da Terra, não da distância.",
       "arte": "lampada",
       "fundo": "vermelho",
       "ate": "2027-01-02"
+    },
+    {
+      "tipo": "card",
+      "tag": "Natal",
+      "titulo": "As bolas de Natal imitavam frutas",
+      "texto": "As de vidro nasceram em Lauscha, na Alemanha. Antes delas, muita gente enfeitava a árvore com maçãs de verdade.",
+      "arte": "lampada",
+      "fundo": "cinza",
+      "ate": "2026-12-28"
     },
     {
       "tipo": "card",
@@ -117,13 +166,6 @@
       "titulo": "Você sabia: o gato dorme de 12 a 16 horas por dia",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@5d8bb2541b0447a9670990ec419cefa709d35eed/videos-auto/2026-12-20-sabia-gato-sono.mp4",
       "ate": "2027-01-01"
-    },
-    {
-      "tipo": "video",
-      "titulo": "Contagem: faltam 5 dias para o Natal",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@5d8bb2541b0447a9670990ec419cefa709d35eed/videos-auto/2026-12-20-contagem-natal.mp4",
-      "de": "2026-12-20",
-      "ate": "2026-12-20"
     }
   ],
   "aguardando_aprovacao": [
@@ -359,6 +401,17 @@
       },
       "de": "2027-01-03",
       "ate": "2027-01-02"
+    },
+    {
+      "tipo": "video",
+      "saude": true,
+      "aprovado": false,
+      "id": "robo-2026-12-21-video-lingua-gostos",
+      "tag": "Vídeo do robô",
+      "titulo": "Você sabia: a língua inteira sente todos os gostos",
+      "texto": "A língua inteira sente todos os gostos. Aquele mapa da escola, com o doce na ponta e o amargo no fundo, estava errado. Cada parte da língua percebe todos eles.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@fc5ca0044a75cdce0dc3a8c933b34ee16edbe701/videos-auto/2026-12-21-saude-lingua-gostos.mp4",
+      "ate": "2027-01-11"
     }
   ],
   "aprovados_saude": [],
