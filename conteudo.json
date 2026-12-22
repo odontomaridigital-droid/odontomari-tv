@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-21T06:48:38-03:00",
+  "atualizado_em": "2026-12-22T06:47:37-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -13,13 +13,6 @@
       "ate": "2026-12-31"
     },
     {
-      "tipo": "video",
-      "titulo": "Contagem: faltam 4 dias para o Natal",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@fc5ca0044a75cdce0dc3a8c933b34ee16edbe701/videos-auto/2026-12-21-contagem-natal.mp4",
-      "de": "2026-12-21",
-      "ate": "2026-12-21"
-    },
-    {
       "tipo": "card",
       "tag": "Frase do dia",
       "titulo": "Nada é para levar, tudo é para viver aqui.",
@@ -28,21 +21,6 @@
       "fundo": "vermelho",
       "de": "2026-12-13",
       "ate": "2026-12-27"
-    },
-    {
-      "tipo": "card",
-      "tag": "Estação nova",
-      "titulo": "O verão chega em 21 de dezembro",
-      "texto": "É o dia mais longo do ano em quase todo o Brasil. Depois dele, os dias vão encurtando aos pouquinhos até junho.",
-      "arte": "calendario",
-      "fundo": "cinza",
-      "ate": "2026-12-28"
-    },
-    {
-      "tipo": "video",
-      "titulo": "Mito ou verdade: o polvo tem três corações?",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8103fa3df7b111b3d079992fb06fdab195564cc8/videos-auto/2026-12-16-mito-polvo.mp4",
-      "ate": "2026-12-28"
     },
     {
       "tipo": "card",
@@ -100,15 +78,6 @@
     },
     {
       "tipo": "card",
-      "tag": "Esporte",
-      "titulo": "A primeira Copa do Mundo foi em 1930, no Uruguai",
-      "texto": "Foram 13 seleções. O Uruguai, dono da casa, ganhou a final contra a Argentina por 4 a 2.",
-      "arte": "bola",
-      "fundo": "vermelho",
-      "ate": "2027-01-02"
-    },
-    {
-      "tipo": "card",
       "tag": "Mito ou verdade?",
       "titulo": "O elefante não consegue pular?",
       "texto": "Verdade! As pernas dele são feitas para aguentar peso, não para dar impulso. Até correndo, ele mantém pelo menos uma pata no chão.",
@@ -153,19 +122,59 @@
       "ate": "2026-12-28"
     },
     {
-      "tipo": "card",
-      "tag": "Culinária",
-      "titulo": "O panetone vem de Milão, na Itália",
-      "texto": "Lá ele é tradição de Natal faz muito tempo. Chegou ao Brasil com os imigrantes italianos e hoje não falta na mesa de fim de ano.",
-      "arte": "lampada",
-      "fundo": "cinza",
-      "ate": "2026-12-28"
-    },
-    {
       "tipo": "video",
       "titulo": "Você sabia: o gato dorme de 12 a 16 horas por dia",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@5d8bb2541b0447a9670990ec419cefa709d35eed/videos-auto/2026-12-20-sabia-gato-sono.mp4",
       "ate": "2027-01-01"
+    },
+    {
+      "tipo": "card",
+      "tag": "Natal",
+      "titulo": "O pisca-pisca elétrico surgiu em 1882",
+      "texto": "Edward Johnson, sócio de Thomas Edison, enfeitou a árvore da casa dele com 80 lampadinhas vermelhas, brancas e azuis. Antes disso, eram velinhas de verdade.",
+      "arte": "lampada",
+      "fundo": "vermelho",
+      "ate": "2026-12-30"
+    },
+    {
+      "tipo": "video",
+      "titulo": "Você sabia: o flamingo fica cor-de-rosa por causa do que come",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@efec6cc50940dd0e14ee71340cd8ef41b636fc71/videos-auto/2026-12-22-sabia-flamingo.mp4",
+      "ate": "2027-01-04"
+    },
+    {
+      "tipo": "card",
+      "tag": "Mito ou verdade?",
+      "titulo": "Raio nunca cai duas vezes no mesmo lugar?",
+      "texto": "Mito! Prédio alto leva raio várias vezes. O Empire State, em Nova York, é atingido cerca de 20 vezes por ano.",
+      "arte": "quiz",
+      "fundo": "cinza",
+      "ate": "2027-01-05"
+    },
+    {
+      "tipo": "card",
+      "tag": "Ano Novo",
+      "titulo": "A palavra réveillon vem do francês",
+      "texto": "Vem do verbo réveiller, que quer dizer acordar. Era o nome da ceia que ia noite adentro, com todo mundo acordado até tarde.",
+      "arte": "calendario",
+      "fundo": "vermelho",
+      "ate": "2027-01-01"
+    },
+    {
+      "tipo": "video",
+      "titulo": "Contagem: faltam 3 dias para o Natal",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@740a99e750133572596d955c164b18bc2de71106/videos-auto/2026-12-22-contagem-natal.mp4",
+      "de": "2026-12-22",
+      "ate": "2026-12-22"
+    },
+    {
+      "tipo": "card",
+      "tag": "Pets",
+      "titulo": "O focinho do cachorro é único, como uma digital",
+      "texto": "As dobrinhas e os desenhos do nariz não se repetem de um cão para outro. Tem até quem use a marca do focinho para identificar o bichinho.",
+      "arte": "focinho",
+      "fundo": "cinza",
+      "ate": "2027-01-05"
     }
   ],
   "aguardando_aprovacao": [
@@ -412,6 +421,17 @@
       "texto": "A língua inteira sente todos os gostos. Aquele mapa da escola, com o doce na ponta e o amargo no fundo, estava errado. Cada parte da língua percebe todos eles.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@fc5ca0044a75cdce0dc3a8c933b34ee16edbe701/videos-auto/2026-12-21-saude-lingua-gostos.mp4",
       "ate": "2027-01-11"
+    },
+    {
+      "tipo": "video",
+      "saude": true,
+      "aprovado": false,
+      "id": "robo-2026-12-22-video-primeira-visita",
+      "tag": "Vídeo do robô",
+      "titulo": "Você sabia: a primeira visita da criança ao dentista pode ser antes de 1 ano",
+      "texto": "A primeira visita ao dentista pode ser antes de 1 ano. O ideal é ir quando nasce o primeiro dentinho, ou até a criança fazer 1 aninho. Ela se acostuma cedo e os pais tiram dúvidas.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@d0945a4be20e55f29bf42aa92f4f2a310e227f9e/videos-auto/2026-12-22-saude-primeira-visita.mp4",
+      "ate": "2027-01-12"
     }
   ],
   "aprovados_saude": [],
