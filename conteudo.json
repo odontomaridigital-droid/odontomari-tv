@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-23T06:48:18-03:00",
+  "atualizado_em": "2026-12-23T13:21:18-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -189,18 +189,6 @@
       "aprovado": false,
       "id": "robo-2026-12-12-esmalte",
       "ate": "2026-12-31"
-    },
-    {
-      "tipo": "card",
-      "tag": "Você sabia?",
-      "titulo": "A boca produz cerca de 1 litro de saliva por dia",
-      "texto": "A saliva ajuda a engolir, a sentir o gosto dos alimentos e a proteger os dentes, porque limpa a boca e equilibra a acidez.",
-      "arte": "dente",
-      "fundo": "vermelho",
-      "saude": true,
-      "aprovado": false,
-      "id": "robo-2026-12-13-saliva",
-      "ate": "2027-01-12"
     },
     {
       "tipo": "card",
