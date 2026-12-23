@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-23T13:21:18-03:00",
+  "atualizado_em": "2026-12-23T13:23:24-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -431,6 +431,18 @@
       "texto": "Mito! O fio limpa entre os dentes, onde a escova não alcança. O certo é passar uma vez por dia, mesmo sem nada preso.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@5fd6a0a19dff561f2937a5649f6fe0177ea6c397/videos-auto/2026-12-23-saude-fio-dental-todo-dia.mp4",
       "ate": "2027-01-13"
+    },
+    {
+      "tipo": "card",
+      "tag": "Você sabia?",
+      "titulo": "Quem sente o gosto da comida são as papilas da língua",
+      "texto": "Aquelas bolinhas em cima da língua são as papilas. Nelas ficam os botões gustativos, que percebem o doce, o salgado, o azedo, o amargo e o umami.",
+      "arte": "lampada",
+      "fundo": "vermelho",
+      "saude": true,
+      "aprovado": false,
+      "id": "robo-2026-12-23-papilas",
+      "ate": "2027-01-22"
     }
   ],
   "aprovados_saude": [],
