@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-22T06:47:37-03:00",
+  "atualizado_em": "2026-12-23T06:48:18-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -30,12 +30,6 @@
       "arte": "bola",
       "fundo": "vermelho",
       "ate": "2027-01-03"
-    },
-    {
-      "tipo": "video",
-      "titulo": "Mito ou verdade: o avestruz enterra a cabeça na areia?",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@99f573904a2942ebf05e2be6a1aaa0d5b3bbaef3/videos-auto/2026-12-17-mito-avestruz.mp4",
-      "ate": "2026-12-30"
     },
     {
       "tipo": "video",
@@ -87,30 +81,12 @@
     },
     {
       "tipo": "card",
-      "tag": "Moda",
-      "titulo": "O jeans nasceu como roupa de trabalho",
-      "texto": "Em 1873, Levi Strauss e Jacob Davis registraram a calça com rebites de metal, feita para aguentar o serviço pesado.",
-      "arte": "lampada",
-      "fundo": "cinza",
-      "ate": "2027-01-03"
-    },
-    {
-      "tipo": "card",
       "tag": "Dica para os pais",
       "titulo": "Férias em casa pedem uma caça ao tesouro",
       "texto": "Esconda um brinquedo e espalhe bilhetes com pistas pela casa. Quem ainda não lê pode seguir desenhos.",
       "arte": "lampada",
       "fundo": "vermelho",
       "ate": "2027-01-04"
-    },
-    {
-      "tipo": "card",
-      "tag": "Curiosidade",
-      "titulo": "Em janeiro, a Terra fica mais perto do Sol",
-      "texto": "É no começo do mês que o planeta passa pelo ponto mais próximo. O calor do nosso verão vem da inclinação da Terra, não da distância.",
-      "arte": "lampada",
-      "fundo": "vermelho",
-      "ate": "2027-01-02"
     },
     {
       "tipo": "card",
@@ -161,20 +137,44 @@
       "ate": "2027-01-01"
     },
     {
-      "tipo": "video",
-      "titulo": "Contagem: faltam 3 dias para o Natal",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@740a99e750133572596d955c164b18bc2de71106/videos-auto/2026-12-22-contagem-natal.mp4",
-      "de": "2026-12-22",
-      "ate": "2026-12-22"
+      "tipo": "card",
+      "tag": "Curiosidade",
+      "titulo": "O polvo tem três corações",
+      "texto": "Dois mandam o sangue para as brânquias e o terceiro leva para o resto do corpo. E o sangue dele é azul.",
+      "arte": "lampada",
+      "fundo": "vermelho",
+      "ate": "2027-01-05"
+    },
+    {
+      "tipo": "card",
+      "tag": "Moda",
+      "titulo": "O cardigã leva o nome de um conde britânico",
+      "texto": "O casaco de lã aberto na frente ficou famoso com o Conde de Cardigan, oficial do exército britânico no século 19, que vivia com a peça.",
+      "arte": "lampada",
+      "fundo": "cinza",
+      "ate": "2027-01-04"
     },
     {
       "tipo": "card",
       "tag": "Pets",
-      "titulo": "O focinho do cachorro é único, como uma digital",
-      "texto": "As dobrinhas e os desenhos do nariz não se repetem de um cão para outro. Tem até quem use a marca do focinho para identificar o bichinho.",
-      "arte": "focinho",
-      "fundo": "cinza",
-      "ate": "2027-01-05"
+      "titulo": "O gato não sente o gosto doce",
+      "texto": "A língua dele não tem o receptor desse sabor. Por isso o bolo não chama a atenção, mas o cheirinho de carne faz ele aparecer na hora.",
+      "arte": "pata",
+      "fundo": "vermelho",
+      "ate": "2027-01-06"
+    },
+    {
+      "tipo": "video",
+      "titulo": "Mito ou verdade: o peixinho dourado só lembra das coisas por 3 segundos?",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8352a0465cdf321c38b43806b310fc1caa94cda4/videos-auto/2026-12-23-mito-peixinho-dourado.mp4",
+      "ate": "2027-01-04"
+    },
+    {
+      "tipo": "video",
+      "titulo": "Contagem: faltam 2 dias para o Natal",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@c6af3099af7c9f6919fbb9c40b9a3e91eed65b38/videos-auto/2026-12-23-contagem-natal.mp4",
+      "de": "2026-12-23",
+      "ate": "2026-12-23"
     }
   ],
   "aguardando_aprovacao": [
@@ -432,6 +432,17 @@
       "texto": "A primeira visita ao dentista pode ser antes de 1 ano. O ideal é ir quando nasce o primeiro dentinho, ou até a criança fazer 1 aninho. Ela se acostuma cedo e os pais tiram dúvidas.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@d0945a4be20e55f29bf42aa92f4f2a310e227f9e/videos-auto/2026-12-22-saude-primeira-visita.mp4",
       "ate": "2027-01-12"
+    },
+    {
+      "tipo": "video",
+      "saude": true,
+      "aprovado": false,
+      "id": "robo-2026-12-23-video-fio-dental",
+      "tag": "Vídeo do robô",
+      "titulo": "Mito ou verdade: fio dental é só para quando a comida fica presa?",
+      "texto": "Mito! O fio limpa entre os dentes, onde a escova não alcança. O certo é passar uma vez por dia, mesmo sem nada preso.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@5fd6a0a19dff561f2937a5649f6fe0177ea6c397/videos-auto/2026-12-23-saude-fio-dental-todo-dia.mp4",
+      "ate": "2027-01-13"
     }
   ],
   "aprovados_saude": [],
