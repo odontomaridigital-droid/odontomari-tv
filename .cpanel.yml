@@ -6,3 +6,4 @@ deployment:
     - /bin/cp servidor/api-social/.htaccess servidor/api-social/.user.ini servidor/api-social/_comum.php servidor/api-social/fila.php servidor/api-social/baixar.php servidor/api-social/enviar.php servidor/api-social/status.php servidor/api-social/temas.php /home1/odontomari/public_html/api-social/
     - /bin/cp servidor/social/.htaccess /home1/odontomari/tv/social/.htaccess
     - /bin/cp aprovar/_social.php aprovar/midia.php aprovar/chave.php aprovar/index.php /home1/odontomari/tv/aprovar/
+    - /bin/cp index.html .htaccess /home1/odontomari/tv/

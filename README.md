@@ -15,7 +15,13 @@ Conteúdo da TV da sala de espera da Odontomari (tv.odontomari.com.br).
 ## Música de fundo (playlist)
 
 A TV toca todas as músicas (mp3) da pasta `musicas/` do cPanel (`/home1/odontomari/tv/musicas`), em ordem
-sorteada, trocando ao fim de cada uma. A lista vem de `musicas.php`. Os arquivos ficam só no cPanel, não no GitHub.
+sorteada, trocando ao fim de cada uma. A lista vem de `musicas.php`.
+
+**Banda do cPanel:** para não estourar o limite mensal, a TV toca vídeos, imagens e músicas pelo jsDelivr
+(cópia do GitHub) sempre que o arquivo existe no GitHub com o mesmo nome: `videos/` -> `midia/videos/`,
+`imagens/` -> `midia/imagens/`, `musicas/` -> `audio/musicas/`. Arquivo que só está no cPanel continua vindo de lá.
+Ao subir música ou vídeo novo no cPanel, suba também a cópia no GitHub (arquivo de até 20 MB).
+O `index.html` e o `.htaccess` vão para o cPanel pelo Deploy do Git Version Control (`.cpanel.yml`).
 
 **Renovação a cada 15 dias** (feita pelo Claude a pedido do dono, pelo navegador do app no computador dele):
 1. Entrar no cPanel (o dono digita usuário e senha).

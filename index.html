@@ -199,6 +199,11 @@ const CONFIG = {
   // do servidor entra sozinho na programação (um a cada 2 cards). Não precisa editar nada.
   midiaAutomatica: 'listar.php',
 
+  // Arquivos pesados (vídeos, imagens e músicas) vêm do jsDelivr, que serve a cópia do GitHub de graça,
+  // para não gastar a banda (limite mensal) do cPanel. Pastas: videos/ -> midia/videos/, imagens/ -> midia/imagens/,
+  // musicas/ -> audio/musicas/ no GitHub. Se o arquivo ainda não estiver no GitHub, a TV usa o do cPanel. '' desliga.
+  cdnMidia: 'https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@main/',
+
   // Conteúdo automático (curiosidades, quiz, pets, agenda...) atualizado pelo robô no GitHub.
   // Se o GitHub estiver fora do ar, a tela usa a última versão guardada e os cards fixos abaixo.
   conteudoOnline: 'https://raw.githubusercontent.com/odontomaridigital-droid/odontomari-tv/main/conteudo.json',
@@ -403,6 +408,20 @@ const faixas = () => {
   const sw = document.createElement('div'); sw.className = 'swipe'; sw.innerHTML = '<i></i><i></i><i></i>';
   main.appendChild(sw); setTimeout(() => sw.remove(), 1400);
 };
+/* Troca o endereço do cPanel pelo do jsDelivr quando o arquivo existe no GitHub (confere uma vez por arquivo). */
+const CDN_PASTAS = {'videos/': 'midia/videos/', 'imagens/': 'midia/imagens/', 'musicas/': 'audio/musicas/'};
+const cdnOk = {};
+const viaCdn = async src => {
+  const s = String(src), p = Object.keys(CDN_PASTAS).find(k => s.startsWith(k));
+  if (!CONFIG.cdnMidia || !p) return s;
+  const url = CONFIG.cdnMidia + CDN_PASTAS[p] + s.slice(p.length);
+  if (cdnOk[url] === undefined) {
+    cdnOk[url] = await Promise.race([
+      fetch(url, {method: 'HEAD'}).then(r => r.ok).catch(() => false),
+      new Promise(r => setTimeout(() => r(false), 8000))]);
+  }
+  return cdnOk[url] ? url : s;
+};
 let slides = [], plan = [], midiaAtual = null, conteudoAtual = null, aprovAtual = null;
 const init = async () => {
   let midia = [];
@@ -432,6 +451,7 @@ const init = async () => {
   // As imagens da pasta "imagens" são todas de saúde: só aparecem se aprovadas pelo nome do arquivo.
   const base = CONFIG.playlist.filter(it => !it.saude || aprovados.has(it.id)).concat(extras);
   midia = midia.filter(m => !String(m.src).startsWith('imagens/') || aprovados.has(decodeURIComponent(m.src)));
+  midia = await Promise.all(midia.map(async x => ({...x, src: await viaCdn(x.src)})));
   // intercala: 2 itens da playlist, 1 vídeo/imagem
   let m = 0;
   base.forEach((it, i) => { plan.push(it); if (i % 2 === 1 && m < midia.length) plan.push(midia[m++]); });
@@ -456,6 +476,7 @@ const proximaMusica = async () => {
       if (/\.php(\?|$)/.test(CONFIG.musicaAmbiente)) lista = await (await fetch(CONFIG.musicaAmbiente + '?t=' + Date.now(), {cache:'no-store'})).json();
       else lista = [CONFIG.musicaAmbiente];
     } catch (e) {}
+    try { lista = await Promise.all(lista.map(viaCdn)); } catch (e) {}
     filaMusicas = embaralha(lista);
     if (filaMusicas.length > 1 && filaMusicas[0] === ultimaMusica) filaMusicas.push(filaMusicas.shift());  // não repete em seguida
   }
