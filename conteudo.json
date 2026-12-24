@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-23T13:23:24-03:00",
+  "atualizado_em": "2026-12-24T06:47:37-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -23,15 +23,6 @@
       "ate": "2026-12-27"
     },
     {
-      "tipo": "card",
-      "tag": "Esporte",
-      "titulo": "O primeiro jogo de basquete usou cestos de pêssego",
-      "texto": "Foi em 21 de dezembro de 1891, nos Estados Unidos. Penduraram um cesto de cada lado do ginásio e jogaram com uma bola de futebol.",
-      "arte": "bola",
-      "fundo": "vermelho",
-      "ate": "2027-01-03"
-    },
-    {
       "tipo": "video",
       "titulo": "Mito ou verdade: dá para ver a Muralha da China lá da Lua?",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@fc5ca0044a75cdce0dc3a8c933b34ee16edbe701/videos-auto/2026-12-21-mito-muralha.mp4",
@@ -48,45 +39,12 @@
     },
     {
       "tipo": "card",
-      "tag": "Pets",
-      "titulo": "Cachorro sua pelas patas",
-      "texto": "Ele tem glândulas de suor nas patinhas, mas elas ajudam pouco. Para se refrescar de verdade, o cachorro fica ofegante, com a língua de fora.",
-      "arte": "pata",
-      "fundo": "cinza",
-      "ate": "2027-01-04"
-    },
-    {
-      "tipo": "video",
-      "titulo": "Você sabia: a girafa tem 7 vértebras no pescoço, igual a gente",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@ab760487abe3c46430e296609468b5a3d98f7b68/videos-auto/2026-12-18-sabia-girafa.mp4",
-      "ate": "2026-12-31"
-    },
-    {
-      "tipo": "card",
       "tag": "Culinária",
       "titulo": "A rabanada veio de Portugal para o nosso Natal",
       "texto": "Lá ela já fazia parte da ceia. O pão amanhecido é o melhor para a receita, porque absorve o leite sem desmanchar.",
       "arte": "lampada",
       "fundo": "vermelho",
       "ate": "2026-12-30"
-    },
-    {
-      "tipo": "card",
-      "tag": "Mito ou verdade?",
-      "titulo": "O elefante não consegue pular?",
-      "texto": "Verdade! As pernas dele são feitas para aguentar peso, não para dar impulso. Até correndo, ele mantém pelo menos uma pata no chão.",
-      "arte": "quiz",
-      "fundo": "cinza",
-      "ate": "2027-01-04"
-    },
-    {
-      "tipo": "card",
-      "tag": "Dica para os pais",
-      "titulo": "Férias em casa pedem uma caça ao tesouro",
-      "texto": "Esconda um brinquedo e espalhe bilhetes com pistas pela casa. Quem ainda não lê pode seguir desenhos.",
-      "arte": "lampada",
-      "fundo": "vermelho",
-      "ate": "2027-01-04"
     },
     {
       "tipo": "card",
@@ -170,11 +128,53 @@
       "ate": "2027-01-04"
     },
     {
+      "tipo": "card",
+      "tag": "Esporte",
+      "titulo": "O vôlei nasceu em 1895 com outro nome",
+      "texto": "Chamava mintonette. O professor William Morgan criou o jogo nos Estados Unidos como uma opção mais calma que o basquete.",
+      "arte": "bola",
+      "fundo": "vermelho",
+      "ate": "2027-01-07"
+    },
+    {
+      "tipo": "card",
+      "tag": "Pets",
+      "titulo": "O cachorro enxerga cores, só que menos",
+      "texto": "Ele vê bem o azul e o amarelo, mas confunde o vermelho com o verde. Na grama, a bolinha vermelha quase some para ele.",
+      "arte": "focinho",
+      "fundo": "cinza",
+      "ate": "2027-01-07"
+    },
+    {
+      "tipo": "card",
+      "tag": "Mito ou verdade?",
+      "titulo": "O camelo guarda água na corcova?",
+      "texto": "Mito! A corcova é uma reserva de gordura, que vira energia quando falta comida. Ele aguenta dias sem beber porque o corpo economiza água.",
+      "arte": "quiz",
+      "fundo": "vermelho",
+      "ate": "2027-01-07"
+    },
+    {
+      "tipo": "card",
+      "tag": "Dica para os pais",
+      "titulo": "Dia de chuva nas férias pede cabana na sala",
+      "texto": "Lençol, cadeiras e almofadas já resolvem. Lá dentro dá para ler história com lanterna ou fazer um piquenique.",
+      "arte": "lampada",
+      "fundo": "cinza",
+      "ate": "2027-01-07"
+    },
+    {
       "tipo": "video",
-      "titulo": "Contagem: faltam 2 dias para o Natal",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@c6af3099af7c9f6919fbb9c40b9a3e91eed65b38/videos-auto/2026-12-23-contagem-natal.mp4",
-      "de": "2026-12-23",
-      "ate": "2026-12-23"
+      "titulo": "Você sabia: o beija-flor voa de ré",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@ccd7bec8c39412b593c3b38ec668fc05ef2f6403/videos-auto/2026-12-24-sabia-beija-flor.mp4",
+      "ate": "2027-01-05"
+    },
+    {
+      "tipo": "video",
+      "titulo": "Contagem: falta 1 dia para o Natal",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@969505ad6fc0de5483481f3b1c1432ec1448f4bd/videos-auto/2026-12-24-contagem-natal.mp4",
+      "de": "2026-12-24",
+      "ate": "2026-12-24"
     }
   ],
   "aguardando_aprovacao": [
