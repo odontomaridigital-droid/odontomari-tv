@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-24T06:47:37-03:00",
+  "atualizado_em": "2026-12-24T07:15:28-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -221,9 +221,9 @@
       "aprovado": false,
       "id": "clinica-2026-12-15-canal-microscopio",
       "tag": "Peça da clínica · vídeo",
-      "titulo": "Canal com microscópio (vídeo de 12 s)",
+      "titulo": "Canal com microscopia (vídeo de 12 s)",
       "texto": "Medo de canal? Hoje o tratamento é outro. Cada detalhe ampliado. Com o seu nome, CRO e WhatsApp no final. O Fernando mandou o vídeo no WhatsApp.",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@746d30b568280c3c3d0701ce1b268fcffcf7d756/clinica/2026-12-15-canal-microscopio.mp4",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@faf69718c2395fa63ee8457782bf2847af403d9d/clinica/2026-12-24-canal-microscopia.mp4",
       "ate": "2027-03-15"
     },
     {
@@ -245,9 +245,9 @@
       "aprovado": false,
       "id": "clinica-2026-12-20-canal-microscopio-v2",
       "tag": "Peça da clínica · vídeo",
-      "titulo": "Canal com microscópio (vídeo de 12 s, refeito)",
+      "titulo": "Canal com microscopia (vídeo de 12 s, refeito)",
       "texto": "Medo de canal? Hoje o tratamento é outro. Cada detalhe ampliado. Final só com nome e CRO, sem telefone, como a Dra. pediu.",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4f9bc42e38b287d64466cde16f4200569bae4424/clinica/2026-12-20-canal-microscopio-v2.mp4",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@faf69718c2395fa63ee8457782bf2847af403d9d/clinica/2026-12-24-canal-microscopia-v2.mp4",
       "ate": "2027-03-15"
     },
     {
