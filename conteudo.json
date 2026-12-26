@@ -461,6 +461,24 @@
         "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@e4bceca5cefdc8a4fb8806f669b14a0259434f0e/social-posts/2026-12-30-protese-coroa-ponte-removivel-normal.mp4"
       },
       "ate": "2027-01-29"
+    },
+    {
+      "tipo": "video",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "social-2027-01-03-saliva-protege-os-dentes",
+      "tag": "Você sabia?",
+      "titulo": "A saliva ajuda a proteger os dentes",
+      "texto": "Vale para a TV, Instagram e TikTok em 03/01. Público: pacientes e seguidores. O robô publica na TV e o Muse no Instagram e TikTok. O vídeo diz que a saliva ajuda a levar restos de comida, equilibrar os ácidos e facilita mastigar, engolir e falar.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f37ea6369b167865bd3d338c34aa963b625759df/social-posts/2027-01-03-saliva-protege-os-dentes-normal.mp4",
+      "legenda": "Você sabia? A saliva ajuda a proteger os dentes. 💧\n\nEla ajuda a levar embora restos de comida e a equilibrar os ácidos da boca. Também facilita mastigar, engolir e falar.\n\nBeber água ao longo do dia ajuda a boca a não ficar seca.\n\n#Americana #SaudeBucal #Saliva #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nAmericana-SP",
+      "social": {
+        "nome": "2027-01-03-saliva-protege-os-dentes",
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f37ea6369b167865bd3d338c34aa963b625759df/social-posts/2027-01-03-saliva-protege-os-dentes-vertical.mp4",
+        "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f37ea6369b167865bd3d338c34aa963b625759df/social-posts/2027-01-03-saliva-protege-os-dentes-normal.mp4"
+      },
+      "ate": "2027-01-24"
     }
   ],
   "aprovados_saude": [],
