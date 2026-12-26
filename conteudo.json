@@ -435,8 +435,8 @@
     {
       "tipo": "card",
       "tag": "Você sabia?",
-      "titulo": "Quem sente o gosto da comida são as papilas da língua",
-      "texto": "Aquelas bolinhas em cima da língua são as papilas. Nelas ficam os botões gustativos, que percebem o doce, o salgado, o azedo, o amargo e o umami.",
+      "titulo": "Você sabe para que servem as bolinhas da língua?",
+      "texto": "Elas se chamam papilas. Muitas ajudam a gente a sentir o gosto da comida, como o doce, o salgado, o azedo e o amargo.",
       "arte": "lampada",
       "fundo": "vermelho",
       "saude": true,
