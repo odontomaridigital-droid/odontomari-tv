@@ -24,7 +24,7 @@
     },
     {
       "tipo": "video",
-      "titulo": "Mito ou verdade: dá para ver a Muralha da China lá da Lua?",
+      "titulo": "(TV) Mito ou verdade: dá para ver a Muralha da China lá da Lua?",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@fc5ca0044a75cdce0dc3a8c933b34ee16edbe701/videos-auto/2026-12-21-mito-muralha.mp4",
       "ate": "2027-01-04"
     },
@@ -57,7 +57,7 @@
     },
     {
       "tipo": "video",
-      "titulo": "Você sabia: o gato dorme de 12 a 16 horas por dia",
+      "titulo": "(TV) Você sabia: o gato dorme de 12 a 16 horas por dia",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@5d8bb2541b0447a9670990ec419cefa709d35eed/videos-auto/2026-12-20-sabia-gato-sono.mp4",
       "ate": "2027-01-01"
     },
@@ -72,7 +72,7 @@
     },
     {
       "tipo": "video",
-      "titulo": "Você sabia: o flamingo fica cor-de-rosa por causa do que come",
+      "titulo": "(TV) Você sabia: o flamingo fica cor-de-rosa por causa do que come",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@efec6cc50940dd0e14ee71340cd8ef41b636fc71/videos-auto/2026-12-22-sabia-flamingo.mp4",
       "ate": "2027-01-04"
     },
@@ -123,7 +123,7 @@
     },
     {
       "tipo": "video",
-      "titulo": "Mito ou verdade: o peixinho dourado só lembra das coisas por 3 segundos?",
+      "titulo": "(TV) Mito ou verdade: o peixinho dourado só lembra das coisas por 3 segundos?",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8352a0465cdf321c38b43806b310fc1caa94cda4/videos-auto/2026-12-23-mito-peixinho-dourado.mp4",
       "ate": "2027-01-04"
     },
@@ -165,13 +165,13 @@
     },
     {
       "tipo": "video",
-      "titulo": "Você sabia: o beija-flor voa de ré",
+      "titulo": "(TV) Você sabia: o beija-flor voa de ré",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@ccd7bec8c39412b593c3b38ec668fc05ef2f6403/videos-auto/2026-12-24-sabia-beija-flor.mp4",
       "ate": "2027-01-05"
     },
     {
       "tipo": "video",
-      "titulo": "Contagem: falta 1 dia para o Natal",
+      "titulo": "(TV) Contagem: falta 1 dia para o Natal",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@969505ad6fc0de5483481f3b1c1432ec1448f4bd/videos-auto/2026-12-24-contagem-natal.mp4",
       "de": "2026-12-24",
       "ate": "2026-12-24"
@@ -221,7 +221,7 @@
       "aprovado": false,
       "id": "clinica-2026-12-15-canal-microscopio",
       "tag": "Vai para: TV",
-      "titulo": "Canal com microscopia (vídeo de 12 s)",
+      "titulo": "(TV) Canal com microscopia (vídeo de 12 s)",
       "texto": "Medo de canal? Hoje o tratamento é outro. Cada detalhe ampliado. Com o seu nome, CRO e WhatsApp no final. O Fernando mandou o vídeo no WhatsApp.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@faf69718c2395fa63ee8457782bf2847af403d9d/clinica/2026-12-24-canal-microscopia.mp4",
       "ate": "2027-03-15"
@@ -245,7 +245,7 @@
       "aprovado": false,
       "id": "clinica-2026-12-20-canal-microscopio-v2",
       "tag": "Vai para: TV",
-      "titulo": "Canal com microscopia (vídeo de 12 s, refeito)",
+      "titulo": "(TV) Canal com microscopia (vídeo de 12 s, refeito)",
       "texto": "Medo de canal? Hoje o tratamento é outro. Cada detalhe ampliado. Final só com nome e CRO, sem telefone, como a Dra. pediu.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@faf69718c2395fa63ee8457782bf2847af403d9d/clinica/2026-12-24-canal-microscopia-v2.mp4",
       "ate": "2027-03-15"
@@ -278,20 +278,9 @@
       "tipo": "video",
       "saude": true,
       "aprovado": false,
-      "id": "robo-2026-12-17-video-troca-escova",
-      "tag": "Vai para: TV",
-      "titulo": "Você sabia: a escova de dentes tem prazo de validade",
-      "texto": "A escova de dentes tem prazo de validade. O ideal é trocar a cada 3 ou 4 meses. Se as cerdas abrirem antes disso, já pode trocar, porque escova gasta limpa menos.",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@99f573904a2942ebf05e2be6a1aaa0d5b3bbaef3/videos-auto/2026-12-17-saude-troca-escova.mp4",
-      "ate": "2027-01-07"
-    },
-    {
-      "tipo": "video",
-      "saude": true,
-      "aprovado": false,
       "id": "robo-2026-12-18-video-escovar-forca",
       "tag": "Vai para: TV",
-      "titulo": "Mito ou verdade: escovar os dentes com força limpa melhor?",
+      "titulo": "(TV) Mito ou verdade: escovar os dentes com força limpa melhor?",
       "texto": "Mito! Força demais não limpa melhor e, com o tempo, pode fazer a gengiva retrair e deixar os dentes sensíveis. O que limpa é escovar com calma, por pelo menos 2 minutos.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@29c0941a5054d85f1ebe686c2b30f99a10f64dba/videos-auto/2026-12-18-saude-escovar-forca-tempo.mp4",
       "ate": "2027-01-08"
@@ -302,7 +291,7 @@
       "aprovado": false,
       "id": "robo-2026-12-20-video-dente-de-leite",
       "tag": "Vai para: TV",
-      "titulo": "Mito ou verdade: dente de leite não precisa de cuidado porque vai cair?",
+      "titulo": "(TV) Mito ou verdade: dente de leite não precisa de cuidado porque vai cair?",
       "texto": "Mito! O dente de leite ajuda a criança a mastigar e a falar, e guarda o lugar do dente permanente. A escovação começa no primeiro dentinho.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@5d8bb2541b0447a9670990ec419cefa709d35eed/videos-auto/2026-12-20-saude-dente-de-leite.mp4",
       "ate": "2027-01-10"
@@ -326,7 +315,7 @@
       "aprovado": false,
       "id": "social-2026-12-24-vespera-de-natal-fixo",
       "tag": "Só Insta + TikTok",
-      "titulo": "Que a sua véspera de Natal seja de gratidão e muito sorriso",
+      "titulo": "(Instagram Reels + TikTok) Que a sua véspera de Natal seja de gratidão e muito sorriso",
       "texto": "Post só para Instagram e TikTok, publicado em 24/12/2026 (data fixa).",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8d8fc485b58472f1ce65d158fdb55908a60a2aa1/social-posts/2026-12-24-vespera-de-natal-fixo-vertical.mp4",
       "legenda": "Que a sua véspera de Natal seja de gratidão, família reunida e muito sorriso. 🎄\n\nAproveite a ceia com quem você ama. Depois, um copo de água e a escovação antes de dormir ajudam a manter o sorriso em dia.\n\nA equipe da Odontomari agradece a confiança de cada paciente neste ano e deseja uma noite linda para você e sua família.\n\nDra. Marinalva Cordeiro · CRO-SP 108.613 · Endodontia e Implantodontia\nOdontomari · Americana-SP\n\n#Odontomari #Americana #SaudeBucal #Natal",
@@ -346,7 +335,7 @@
       "aprovado": false,
       "id": "social-2027-01-01-feliz-2027-fixo",
       "tag": "Só Insta + TikTok",
-      "titulo": "Bem-vindo, 2027!",
+      "titulo": "(Instagram Reels + TikTok) Bem-vindo, 2027!",
       "texto": "Corrigido: sem logo e sem o nome do consultório. Só para Instagram e TikTok, em 01/01/2027 (data fixa).",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@45b60bff83dc63ed86d082a45495848bdeb28dbc/social-posts/2027-01-01-feliz-2027-fixo-vertical.mp4",
       "legenda": "Bem-vindo, 2027! ✨\n\nQue o novo ano traga saúde, tranquilidade e muitos motivos para sorrir.\n\nDesejo um lindo ano para você e sua família.\n\nDra. Marinalva Cordeiro · CRO-SP 108.613 · Endodontia e Implantodontia\nAmericana-SP\n\n#Americana #SaudeBucal #AnoNovo2027",
@@ -366,7 +355,7 @@
       "aprovado": false,
       "id": "social-2026-12-21-esmalte",
       "tag": "Só Insta + TikTok",
-      "titulo": "O esmalte é a parte mais dura do corpo humano",
+      "titulo": "(Instagram Reels + TikTok) O esmalte é a parte mais dura do corpo humano",
       "texto": "Refeito sem logo e sem o nome da clínica. Toque em Desfazer e aprove de novo.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@e042c3a825bb5bd74fd5866e96f544a31fbe3aae/social-posts/2026-12-21-esmalte-vertical.mp4",
       "legenda": "Você sabia? O esmalte é a parte mais dura do corpo humano. 🦷\n\nEle é mais duro que os ossos. Mas não se regenera sozinho, por isso cuidar dele todos os dias faz tanta diferença.\n\nDra. Marinalva Cordeiro · CRO-SP 108.613 · Endodontia e Implantodontia\nAmericana-SP\n\n#Americana #SaudeBucal #Esmalte #DicaDeSaude",
@@ -385,10 +374,10 @@
       "saude": true,
       "aprovado": false,
       "id": "social-2026-12-22-troca-da-escova",
-      "tag": "Só Insta + TikTok",
-      "titulo": "A escova de dentes tem prazo de validade",
-      "texto": "Refeito sem logo e sem o nome da clínica. Toque em Desfazer e aprove de novo.",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@e042c3a825bb5bd74fd5866e96f544a31fbe3aae/social-posts/2026-12-22-troca-da-escova-vertical.mp4",
+      "tag": "TV + Insta + TikTok",
+      "titulo": "(TV + Instagram Reels + TikTok) A escova de dentes tem prazo de validade",
+      "texto": "Um vídeo só: deitado na TV, em pé no Instagram Reels e no TikTok.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@e042c3a825bb5bd74fd5866e96f544a31fbe3aae/social-posts/2026-12-22-troca-da-escova-normal.mp4",
       "legenda": "Você sabia? A escova de dentes tem prazo de validade. 🪥\n\nO ideal é trocar a cada 3 ou 4 meses. Se as cerdas abrirem antes disso, já pode trocar, porque escova gasta limpa menos.\n\nDra. Marinalva Cordeiro · CRO-SP 108.613 · Endodontia e Implantodontia\nAmericana-SP\n\n#Americana #SaudeBucal #EscovaDeDentes #DicaDeSaude",
       "social": {
         "nome": "2026-12-22-troca-da-escova",
@@ -396,8 +385,7 @@
         "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@e042c3a825bb5bd74fd5866e96f544a31fbe3aae/social-posts/2026-12-22-troca-da-escova-normal.mp4",
         "so_social": true
       },
-      "de": "2027-01-03",
-      "ate": "2027-01-02"
+      "ate": "2027-01-21"
     },
     {
       "tipo": "video",
@@ -405,7 +393,7 @@
       "aprovado": false,
       "id": "robo-2026-12-21-video-lingua-gostos",
       "tag": "Vai para: TV",
-      "titulo": "Você sabia: a língua inteira sente todos os gostos",
+      "titulo": "(TV) Você sabia: a língua inteira sente todos os gostos",
       "texto": "A língua inteira sente todos os gostos. Aquele mapa da escola, com o doce na ponta e o amargo no fundo, estava errado. Cada parte da língua percebe todos eles.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@fc5ca0044a75cdce0dc3a8c933b34ee16edbe701/videos-auto/2026-12-21-saude-lingua-gostos.mp4",
       "ate": "2027-01-11"
@@ -416,7 +404,7 @@
       "aprovado": false,
       "id": "robo-2026-12-22-video-primeira-visita",
       "tag": "Vai para: TV",
-      "titulo": "Você sabia: a primeira visita da criança ao dentista pode ser antes de 1 ano",
+      "titulo": "(TV) Você sabia: a primeira visita da criança ao dentista pode ser antes de 1 ano",
       "texto": "A primeira visita ao dentista pode ser antes de 1 ano. O ideal é ir quando nasce o primeiro dentinho, ou até a criança fazer 1 aninho. Ela se acostuma cedo e os pais tiram dúvidas.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@d0945a4be20e55f29bf42aa92f4f2a310e227f9e/videos-auto/2026-12-22-saude-primeira-visita.mp4",
       "ate": "2027-01-12"
@@ -427,7 +415,7 @@
       "aprovado": false,
       "id": "robo-2026-12-23-video-fio-dental",
       "tag": "Vai para: TV",
-      "titulo": "Mito ou verdade: fio dental é só para quando a comida fica presa?",
+      "titulo": "(TV) Mito ou verdade: fio dental é só para quando a comida fica presa?",
       "texto": "Mito! O fio limpa entre os dentes, onde a escova não alcança. O certo é passar uma vez por dia, mesmo sem nada preso.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@5fd6a0a19dff561f2937a5649f6fe0177ea6c397/videos-auto/2026-12-23-saude-fio-dental-todo-dia.mp4",
       "ate": "2027-01-13"
@@ -451,7 +439,7 @@
       "aprovado": false,
       "id": "clinica-2026-12-30-protese",
       "tag": "TV + Insta + TikTok",
-      "titulo": "Coroa, ponte ou removível: qual é a diferença?",
+      "titulo": "(TV + Instagram Reels + TikTok) Coroa, ponte ou removível: qual é a diferença?",
       "texto": "Vale para a TV (vídeo horizontal) e para o Instagram e TikTok em 30/12 (vídeo vertical e a legenda abaixo).",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@45b60bff83dc63ed86d082a45495848bdeb28dbc/social-posts/2026-12-30-protese-coroa-ponte-removivel-tv.mp4",
       "legenda": "Coroa, ponte ou removível: você sabe qual é a diferença?\n\nCoroa: recobre um dente enfraquecido, como uma capa. Também pode ser feita sobre um implante.\n\nPonte: repõe um ou mais dentes perdidos e fica fixa, apoiada em dentes vizinhos ou em implantes.\n\nRemovível: repõe alguns dentes ou todos os de uma arcada, e você tira para limpar.\n\nNenhuma delas é a melhor para todo mundo. A indicação depende de uma avaliação dos dentes, da gengiva, do osso e da mordida.\n\nSalve este vídeo para consultar depois. Se ficou com alguma dúvida, comente aqui.\n\nDra. Marinalva Cordeiro | Cirurgiã-dentista | CRO-SP 108.613\nAmericana/SP\n\n#protesedentaria #coroadentaria #proteseremovivel #saudebucal #americanasp",
@@ -469,7 +457,7 @@
       "aprovado": false,
       "id": "social-2027-01-03-saliva-protege-os-dentes",
       "tag": "TV + Insta + TikTok",
-      "titulo": "A saliva ajuda a proteger os dentes",
+      "titulo": "(TV + Instagram Reels + TikTok) A saliva ajuda a proteger os dentes",
       "texto": "Vale para a TV, Instagram e TikTok em 03/01. Público: pacientes e seguidores. O robô publica na TV e o Muse no Instagram e TikTok. O vídeo diz que a saliva ajuda a levar restos de comida, equilibrar os ácidos e facilita mastigar, engolir e falar.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f37ea6369b167865bd3d338c34aa963b625759df/social-posts/2027-01-03-saliva-protege-os-dentes-normal.mp4",
       "legenda": "Você sabia? A saliva ajuda a proteger os dentes. 💧\n\nEla ajuda a levar embora restos de comida e a equilibrar os ácidos da boca. Também facilita mastigar, engolir e falar.\n\nBeber água ao longo do dia ajuda a boca a não ficar seca.\n\n#Americana #SaudeBucal #Saliva #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nAmericana-SP",
