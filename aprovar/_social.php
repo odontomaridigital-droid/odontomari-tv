@@ -63,36 +63,6 @@ function soc_remove_pub($nome) {
   foreach (['vertical', 'normal'] as $d) foreach (['mp4', 'txt'] as $x) @unlink(soc_raiz() . "/publicar/$d/$nome.$x");
 }
 
-/* Vídeos do Muse na TV: copia os APROVADOS para a pasta pública tv/muse-tv (arquivo fixo, que a TV box guarda
-   no aparelho e não baixa de novo a cada volta) e grava muse-tv/lista.json, que a TV lê.
-   Data do nome: vale até 21 dias depois; "-fixo" só do dia até 3 dias depois. */
-function soc_sync_tv() {
-  $dir = dirname(__DIR__) . '/muse-tv';
-  if (!is_dir($dir) && !@mkdir($dir, 0755, true)) return;
-  $hoje = (new DateTime('now', new DateTimeZone('America/Sao_Paulo')))->format('Y-m-d');
-  $lista = []; $manter = [];
-  foreach (soc_mapa_ler() as $id => $n) {
-    if (strpos($id, 'muse:') !== 0 || !soc_nome_valido($n)) continue;
-    $orig = soc_raiz() . "/publicar/vertical/$n.mp4";
-    if (!is_file($orig)) continue;
-    $data = substr($n, 0, 10);
-    $fixo = substr($n, -5) === '-fixo';
-    $ate = date('Y-m-d', strtotime($data . ($fixo ? ' +3 days' : ' +21 days')));
-    if ($ate < $hoje) continue;
-    if (!is_file("$dir/$n.mp4") || filesize("$dir/$n.mp4") !== filesize($orig)) {
-      if (!@copy($orig, "$dir/$n.parte") || !@rename("$dir/$n.parte", "$dir/$n.mp4")) continue;
-      @chmod("$dir/$n.mp4", 0644);
-    }
-    $item = ['nome' => $n, 'ate' => $ate];
-    if ($fixo) $item['de'] = $data;
-    $lista[] = $item; $manter[] = "$n.mp4";
-  }
-  foreach (glob("$dir/*.mp4") ?: [] as $v) if (!in_array(basename($v), $manter, true)) @unlink($v);
-  usort($lista, function ($a, $b) { return strcmp($a['nome'], $b['nome']); });
-  $json = json_encode($lista, JSON_PRETTY_PRINT);
-  if (@file_get_contents("$dir/lista.json") !== $json) { file_put_contents("$dir/lista.json", $json, LOCK_EX); @chmod("$dir/lista.json", 0644); }
-}
-
 /* Aprovar. Devolve texto extra para a mensagem da tela, ou '' quando não há versão para as redes. */
 function soc_aprovar($id, $conteudo) {
   soc_dirs();
@@ -107,7 +77,7 @@ function soc_aprovar($id, $conteudo) {
     if (!rename("$e.mp4", "$p.mp4")) { @unlink("$p.txt"); return ' Não consegui mover o vídeo.'; }
     @unlink("$e.txt"); @chmod("$p.mp4", 0644); @chmod("$p.txt", 0644);
     soc_mapa_gravar($id, $nome);
-    return ' Vídeo liberado para a TV e para o Muse publicar.';
+    return ' Vídeo liberado para o Muse publicar.';
   }
   $it = soc_item($conteudo, $id);
   $s = is_array($it['social'] ?? null) ? $it['social'] : null;
@@ -175,7 +145,7 @@ function soc_itens_muse() {
     $n = basename($v, '.mp4');
     if (!soc_nome_valido($n) || !is_file(soc_raiz() . "/entrada/$n.txt")) continue;
     $r[] = ['id' => "muse:$n", 'tipo' => 'video', 'src' => "midia.php?d=entrada&n=$n", 'tag' => 'Vídeo do Muse', 'titulo' => $n,
-            'texto' => '', 'origem' => 'Criado pelo Muse · vai para a TV, Instagram e TikTok', 'legenda' => $ler($n, 'entrada'), 'social' => null];
+            'texto' => '', 'origem' => 'Criado pelo Muse', 'legenda' => $ler($n, 'entrada'), 'social' => null];
   }
   foreach (soc_mapa_ler() as $id => $n) {
     if (strpos($id, 'muse:') !== 0 || !soc_nome_valido($n) || !is_file(soc_raiz() . "/publicar/vertical/$n.mp4")) continue;

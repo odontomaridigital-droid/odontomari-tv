@@ -75,13 +75,11 @@ if ($protegida && $_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($acao === 'recusar') soc_recusar($id, $motivo, $cont);
     if ($acao === 'desfazer') soc_desfazer($id);
     grava_aprov($arqAprov, $id, $acao, $usuario, $motivo);
-    soc_sync_tv();
     $msg = ['aprovar'=>'Aprovado. Aparece na TV em até 5 minutos.', 'recusar'=>'Recusado. O motivo foi guardado para o robô e o Muse corrigirem.', 'desfazer'=>'Decisão desfeita. Voltou para a fila.'][$acao] . $extra;
   }
   header('Location: ./?ok=' . urlencode($msg)); exit;
 }
 $msg = $_GET['ok'] ?? '';
-if ($protegida) soc_sync_tv();
 
 // Monta a lista
 $conteudo = json_decode(baixa(CONTEUDO), true) ?: [];
