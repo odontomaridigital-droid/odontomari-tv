@@ -321,7 +321,7 @@
     },
     {
       "tipo": "video",
-      "origem": "robo",
+      "origem": "clinica",
       "saude": true,
       "aprovado": false,
       "id": "social-2026-12-24-vespera-de-natal-fixo",
@@ -341,7 +341,7 @@
     },
     {
       "tipo": "video",
-      "origem": "robo",
+      "origem": "clinica",
       "saude": true,
       "aprovado": false,
       "id": "social-2027-01-01-feliz-2027-fixo",
@@ -361,7 +361,7 @@
     },
     {
       "tipo": "video",
-      "origem": "robo",
+      "origem": "clinica",
       "saude": true,
       "aprovado": false,
       "id": "social-2026-12-21-esmalte",
@@ -381,7 +381,7 @@
     },
     {
       "tipo": "video",
-      "origem": "robo",
+      "origem": "clinica",
       "saude": true,
       "aprovado": false,
       "id": "social-2026-12-22-troca-da-escova",
@@ -457,8 +457,8 @@
       "legenda": "Coroa, ponte ou removível: você sabe qual é a diferença?\n\nCoroa: recobre um dente enfraquecido, como uma capa. Também pode ser feita sobre um implante.\n\nPonte: repõe um ou mais dentes perdidos e fica fixa, apoiada em dentes vizinhos ou em implantes.\n\nRemovível: repõe alguns dentes ou todos os de uma arcada, e você tira para limpar.\n\nNenhuma delas é a melhor para todo mundo. A indicação depende de uma avaliação dos dentes, da gengiva, do osso e da mordida.\n\nSalve este vídeo para consultar depois. Se ficou com alguma dúvida, comente aqui.\n\nDra. Marinalva Cordeiro | Cirurgiã-dentista | CRO-SP 108.613\nAmericana/SP\n\n#protesedentaria #coroadentaria #proteseremovivel #saudebucal #americanasp",
       "social": {
         "nome": "2026-12-30-protese-coroa-ponte-removivel",
-        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@45b60bff83dc63ed86d082a45495848bdeb28dbc/social-posts/2026-12-30-protese-coroa-ponte-removivel-vertical.mp4",
-        "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@45b60bff83dc63ed86d082a45495848bdeb28dbc/social-posts/2026-12-30-protese-coroa-ponte-removivel-normal.mp4"
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@79baa23e4b6b7de8bd113cc802a3478432c82994/social-posts/2026-12-30-protese-coroa-ponte-removivel-vertical.mp4",
+        "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@79baa23e4b6b7de8bd113cc802a3478432c82994/social-posts/2026-12-30-protese-coroa-ponte-removivel-normal.mp4"
       },
       "ate": "2027-01-29"
     }
