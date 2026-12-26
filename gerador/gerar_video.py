@@ -12,7 +12,7 @@ Limites para caber: pergunta/título até 90 caracteres, explicação/texto até
 
 Efeitos: entrada com faixas diagonais, fundo em movimento com partículas, texto palavra por
 palavra, brilho passando no texto, anel de contagem, carimbo com tremor, flash e confete,
-número rolando, barra de progresso e encerramento com o logo e o Instagram da clínica.
+número rolando, barra de progresso e encerramento com o nome da Dra. e o Instagram da clínica.
 Som (gerador/som.py): sopro nas faixas, tique na contagem 3-2-1 e batida macia na resposta/no número (sem sinos).
 """
 import json, os, subprocess, sys, datetime, math, random
@@ -399,14 +399,14 @@ def formato(vertical):
 def outro_quadro(t_rel):
     if 'fundo' not in _OUTRO:
         _OUTRO['fundo'] = Fundo('claro', seed=11)
-        logo = Image.open(os.path.join(AQUI, 'logo.png')).convert('RGBA')
-        alt_logo = 300 if not VERT else 380
-        logo = logo.resize((int(logo.width * alt_logo / logo.height), alt_logo), Image.LANCZOS)
-        cartao = Image.new('RGBA', (logo.width + 80, logo.height + 60), (0, 0, 0, 0))
-        ImageDraw.Draw(cartao).rounded_rectangle((0, 0, cartao.width - 1, cartao.height - 1), 32, fill=(255, 255, 255, 255))
-        cartao.alpha_composite(logo, (40, 30))
+        w, h = (980, 290) if VERT else (820, 230)
+        cartao = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(cartao)
+        d.rounded_rectangle((0, 0, w - 1, h - 1), 32, fill=(255, 255, 255, 255))
+        d.text((w / 2, h * .36), 'Dra. Marinalva Cordeiro', font=fonte(62 if VERT else 52), fill=INK, anchor='mm')
+        d.text((w / 2, h * .69), 'Cirurgiã-dentista | CRO-SP 108.613', font=fonte(40 if VERT else 34, b'Medium'), fill=INK, anchor='mm')
         _OUTRO['cartao'] = cartao
-        _OUTRO['insta'] = pilula('Siga ' + INSTAGRAM, 26 if not VERT else 36, RED + (255,), WHITE)
+        _OUTRO['insta'] = pilula(INSTAGRAM, 26 if not VERT else 36, RED + (255,), WHITE)
     base = _OUTRO['fundo'].quadro(t_rel + 3)
     c = _OUTRO['cartao']
     e = out_back((t_rel - 0.05) / 0.6, 1.6)
