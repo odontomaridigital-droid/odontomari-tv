@@ -410,17 +410,6 @@
       "ate": "2027-01-12"
     },
     {
-      "tipo": "video",
-      "saude": true,
-      "aprovado": false,
-      "id": "robo-2026-12-23-video-fio-dental",
-      "tag": "Vai para: TV",
-      "titulo": "(TV) Mito ou verdade: fio dental é só para quando a comida fica presa?",
-      "texto": "Mito! O fio limpa entre os dentes, onde a escova não alcança. O certo é passar uma vez por dia, mesmo sem nada preso.",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@5fd6a0a19dff561f2937a5649f6fe0177ea6c397/videos-auto/2026-12-23-saude-fio-dental-todo-dia.mp4",
-      "ate": "2027-01-13"
-    },
-    {
       "tipo": "card",
       "tag": "Você sabia?",
       "titulo": "Você sabe para que servem as bolinhas da língua?",
