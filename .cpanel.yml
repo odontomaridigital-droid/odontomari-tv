@@ -1,4 +1,6 @@
 ---
+# ATENÇÃO (25/12/2026): NÃO rodar "Deploy HEAD Commit". Os arquivos no servidor estão mais novos que os daqui
+# (aprovar/*.php, api-social, index.html com sw.js). Antes, trazer as versões do servidor para este repositório.
 deployment:
   tasks:
     - /bin/mkdir -p /home1/odontomari/public_html/api-social
