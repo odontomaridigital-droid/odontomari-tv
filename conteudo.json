@@ -98,7 +98,7 @@
       "tipo": "card",
       "tag": "Curiosidade",
       "titulo": "O polvo tem três corações",
-      "texto": "Dois mandam o sangue para as brânquias e o terceiro leva para o resto do corpo. E o sangue dele é azul.",
+      "texto": "Dois mandam o sangue para onde ele pega o ar e o terceiro leva para o resto do corpo. E o sangue dele é azul.",
       "arte": "lampada",
       "fundo": "vermelho",
       "ate": "2027-01-05"
@@ -116,7 +116,7 @@
       "tipo": "card",
       "tag": "Pets",
       "titulo": "O gato não sente o gosto doce",
-      "texto": "A língua dele não tem o receptor desse sabor. Por isso o bolo não chama a atenção, mas o cheirinho de carne faz ele aparecer na hora.",
+      "texto": "A língua dele não percebe esse sabor. Por isso o bolo não chama a atenção, mas o cheirinho de carne faz ele aparecer na hora.",
       "arte": "pata",
       "fundo": "vermelho",
       "ate": "2027-01-06"
@@ -182,7 +182,7 @@
       "tipo": "card",
       "tag": "Você sabia?",
       "titulo": "O esmalte é a parte mais dura do corpo humano",
-      "texto": "Ele é mais duro que os ossos. Mas não se regenera sozinho, por isso cuidar dele todos os dias faz tanta diferença.",
+      "texto": "Ele é mais duro que os ossos. Mas, se estragar, ele não cresce de novo, por isso cuidar dele todos os dias faz tanta diferença.",
       "arte": "dente",
       "fundo": "cinza",
       "saude": true,
@@ -429,12 +429,12 @@
       "id": "clinica-2026-12-30-protese",
       "tag": "TV + Insta + TikTok",
       "titulo": "(TV + Instagram Reels + TikTok) Coroa, ponte ou removível: qual é a diferença?",
-      "texto": "Vale para a TV (vídeo horizontal) e para o Instagram e TikTok em 30/12 (vídeo vertical e a legenda abaixo).",
+      "texto": "Um vídeo só: deitado na TV, em pé no Instagram Reels e no TikTok em 30/12. Trocamos a palavra \"arcada\". Toque em Desfazer e aprove de novo.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@45b60bff83dc63ed86d082a45495848bdeb28dbc/social-posts/2026-12-30-protese-coroa-ponte-removivel-tv.mp4",
-      "legenda": "Coroa, ponte ou removível: você sabe qual é a diferença?\n\nCoroa: recobre um dente enfraquecido, como uma capa. Também pode ser feita sobre um implante.\n\nPonte: repõe um ou mais dentes perdidos e fica fixa, apoiada em dentes vizinhos ou em implantes.\n\nRemovível: repõe alguns dentes ou todos os de uma arcada, e você tira para limpar.\n\nNenhuma delas é a melhor para todo mundo. A indicação depende de uma avaliação dos dentes, da gengiva, do osso e da mordida.\n\nSalve este vídeo para consultar depois. Se ficou com alguma dúvida, comente aqui.\n\nDra. Marinalva Cordeiro | Cirurgiã-dentista | CRO-SP 108.613\nAmericana/SP\n\n#protesedentaria #coroadentaria #proteseremovivel #saudebucal #americanasp",
+      "legenda": "Coroa, ponte ou removível: você sabe qual é a diferença?\n\nCoroa: recobre um dente enfraquecido, como uma capa. Também pode ser feita sobre um implante.\n\nPonte: repõe um ou mais dentes perdidos e fica fixa, apoiada em dentes vizinhos ou em implantes.\n\nRemovível: repõe alguns dentes ou todos os de cima ou de baixo, e você tira para limpar.\n\nNenhuma delas é a melhor para todo mundo. A indicação depende de uma avaliação dos dentes, da gengiva, do osso e da mordida.\n\nSalve este vídeo para consultar depois. Se ficou com alguma dúvida, comente aqui.\n\nDra. Marinalva Cordeiro | Cirurgiã-dentista | CRO-SP 108.613\nAmericana/SP\n\n#protesedentaria #coroadentaria #proteseremovivel #saudebucal #americanasp",
       "social": {
         "nome": "2026-12-30-protese-coroa-ponte-removivel",
-        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@79baa23e4b6b7de8bd113cc802a3478432c82994/social-posts/2026-12-30-protese-coroa-ponte-removivel-vertical.mp4",
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@2fe6971f803c31f588cf46b597a5cf310027fcf9/social-posts/2026-12-30-protese-coroa-ponte-removivel-vertical.mp4",
         "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@e4bceca5cefdc8a4fb8806f669b14a0259434f0e/social-posts/2026-12-30-protese-coroa-ponte-removivel-normal.mp4"
       },
       "ate": "2027-01-29"
