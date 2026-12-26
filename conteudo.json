@@ -344,16 +344,16 @@
       "origem": "robo",
       "saude": true,
       "aprovado": false,
-      "id": "social-2027-01-01-bem-vindo-2027-fixo",
+      "id": "social-2027-01-01-feliz-2027-fixo",
       "tag": "Ano Novo",
-      "titulo": "Bem-vindo, 2027! Que tal começar o ano cuidando do sorriso?",
-      "texto": "Post só para Instagram e TikTok, publicado em 01/01/2027 (data fixa).",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8d8fc485b58472f1ce65d158fdb55908a60a2aa1/social-posts/2027-01-01-bem-vindo-2027-fixo-vertical.mp4",
-      "legenda": "Bem-vindo, 2027! ✨\n\nUm novo ano é um ótimo momento para recomeçar e cuidar de você, incluindo o seu sorriso.\n\nQue 2027 traga muita saúde, tranquilidade e motivos para sorrir. A equipe da Odontomari deseja um ano lindo para você e sua família.\n\nDra. Marinalva Cordeiro · CRO-SP 108.613 · Endodontia e Implantodontia\nOdontomari · Americana-SP\n\n#Odontomari #Americana #SaudeBucal #AnoNovo2027",
+      "titulo": "Bem-vindo, 2027!",
+      "texto": "Corrigido: sem logo e sem o nome do consultório. Só para Instagram e TikTok, em 01/01/2027 (data fixa).",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@45b60bff83dc63ed86d082a45495848bdeb28dbc/social-posts/2027-01-01-feliz-2027-fixo-vertical.mp4",
+      "legenda": "Bem-vindo, 2027! ✨\n\nQue o novo ano traga saúde, tranquilidade e muitos motivos para sorrir.\n\nDesejo um lindo ano para você e sua família.\n\nDra. Marinalva Cordeiro · CRO-SP 108.613 · Endodontia e Implantodontia\nAmericana-SP\n\n#Americana #SaudeBucal #AnoNovo2027",
       "social": {
-        "nome": "2027-01-01-bem-vindo-2027-fixo",
-        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8d8fc485b58472f1ce65d158fdb55908a60a2aa1/social-posts/2027-01-01-bem-vindo-2027-fixo-vertical.mp4",
-        "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8d8fc485b58472f1ce65d158fdb55908a60a2aa1/social-posts/2027-01-01-bem-vindo-2027-fixo-normal.mp4",
+        "nome": "2027-01-01-feliz-2027-fixo",
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@45b60bff83dc63ed86d082a45495848bdeb28dbc/social-posts/2027-01-01-feliz-2027-fixo-vertical.mp4",
+        "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@45b60bff83dc63ed86d082a45495848bdeb28dbc/social-posts/2027-01-01-feliz-2027-fixo-normal.mp4",
         "so_social": true
       },
       "de": "2027-01-03",
@@ -443,6 +443,24 @@
       "aprovado": false,
       "id": "robo-2026-12-23-papilas",
       "ate": "2027-01-22"
+    },
+    {
+      "tipo": "video",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "clinica-2026-12-30-protese",
+      "tag": "Prótese",
+      "titulo": "Coroa, ponte ou removível: qual é a diferença?",
+      "texto": "Vale para a TV (vídeo horizontal) e para o Instagram e TikTok em 30/12 (vídeo vertical e a legenda abaixo).",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@45b60bff83dc63ed86d082a45495848bdeb28dbc/social-posts/2026-12-30-protese-coroa-ponte-removivel-tv.mp4",
+      "legenda": "Coroa, ponte ou removível: você sabe qual é a diferença?\n\nCoroa: recobre um dente enfraquecido, como uma capa. Também pode ser feita sobre um implante.\n\nPonte: repõe um ou mais dentes perdidos e fica fixa, apoiada em dentes vizinhos ou em implantes.\n\nRemovível: repõe alguns dentes ou todos os de uma arcada, e você tira para limpar.\n\nNenhuma delas é a melhor para todo mundo. A indicação depende de uma avaliação dos dentes, da gengiva, do osso e da mordida.\n\nSalve este vídeo para consultar depois. Se ficou com alguma dúvida, comente aqui.\n\nDra. Marinalva Cordeiro | Cirurgiã-dentista | CRO-SP 108.613\nAmericana/SP\n\n#protesedentaria #coroadentaria #proteseremovivel #saudebucal #americanasp",
+      "social": {
+        "nome": "2026-12-30-protese-coroa-ponte-removivel",
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@45b60bff83dc63ed86d082a45495848bdeb28dbc/social-posts/2026-12-30-protese-coroa-ponte-removivel-vertical.mp4",
+        "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@45b60bff83dc63ed86d082a45495848bdeb28dbc/social-posts/2026-12-30-protese-coroa-ponte-removivel-normal.mp4"
+      },
+      "ate": "2027-01-29"
     }
   ],
   "aprovados_saude": [],
