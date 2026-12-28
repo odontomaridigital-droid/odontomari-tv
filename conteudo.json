@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-24T07:15:28-03:00",
+  "atualizado_em": "2026-12-28T06:52:48-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -13,62 +13,10 @@
       "ate": "2026-12-31"
     },
     {
-      "tipo": "card",
-      "tag": "Frase do dia",
-      "titulo": "Nada é para levar, tudo é para viver aqui.",
-      "texto": "Ass.: A Vida",
-      "arte": "lampada",
-      "fundo": "vermelho",
-      "de": "2026-12-13",
-      "ate": "2026-12-27"
-    },
-    {
       "tipo": "video",
       "titulo": "(TV) Mito ou verdade: dá para ver a Muralha da China lá da Lua?",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@fc5ca0044a75cdce0dc3a8c933b34ee16edbe701/videos-auto/2026-12-21-mito-muralha.mp4",
       "ate": "2027-01-04"
-    },
-    {
-      "tipo": "card",
-      "tag": "Frase do dia",
-      "titulo": "A vida fica mais leve quando a gente ri de si mesmo.",
-      "texto": "Ass.: A Vida",
-      "arte": "lampada",
-      "fundo": "cinza",
-      "ate": "2026-12-24"
-    },
-    {
-      "tipo": "card",
-      "tag": "Culinária",
-      "titulo": "A rabanada veio de Portugal para o nosso Natal",
-      "texto": "Lá ela já fazia parte da ceia. O pão amanhecido é o melhor para a receita, porque absorve o leite sem desmanchar.",
-      "arte": "lampada",
-      "fundo": "vermelho",
-      "ate": "2026-12-30"
-    },
-    {
-      "tipo": "card",
-      "tag": "Natal",
-      "titulo": "As bolas de Natal imitavam frutas",
-      "texto": "As de vidro nasceram em Lauscha, na Alemanha. Antes delas, muita gente enfeitava a árvore com maçãs de verdade.",
-      "arte": "lampada",
-      "fundo": "cinza",
-      "ate": "2026-12-28"
-    },
-    {
-      "tipo": "video",
-      "titulo": "(TV) Você sabia: o gato dorme de 12 a 16 horas por dia",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@5d8bb2541b0447a9670990ec419cefa709d35eed/videos-auto/2026-12-20-sabia-gato-sono.mp4",
-      "ate": "2027-01-01"
-    },
-    {
-      "tipo": "card",
-      "tag": "Natal",
-      "titulo": "O pisca-pisca elétrico surgiu em 1882",
-      "texto": "Edward Johnson, sócio de Thomas Edison, enfeitou a árvore da casa dele com 80 lampadinhas vermelhas, brancas e azuis. Antes disso, eram velinhas de verdade.",
-      "arte": "lampada",
-      "fundo": "vermelho",
-      "ate": "2026-12-30"
     },
     {
       "tipo": "video",
@@ -170,11 +118,54 @@
       "ate": "2027-01-05"
     },
     {
+      "tipo": "card",
+      "tag": "Frase do dia",
+      "titulo": "Quem planta sorriso colhe bom dia.",
+      "texto": "Ass.: A Vida",
+      "arte": "lampada",
+      "fundo": "vermelho",
+      "de": "2026-12-28",
+      "ate": "2027-01-04"
+    },
+    {
+      "tipo": "card",
+      "tag": "Ano Novo",
+      "titulo": "Na Espanha, a virada do ano tem 12 uvas",
+      "texto": "Lá, o costume é comer uma uva a cada badalada do relógio à meia-noite. A tradição pegou no começo do século 20 e foi parar em outros países.",
+      "arte": "lampada",
+      "fundo": "cinza",
+      "ate": "2027-01-04"
+    },
+    {
+      "tipo": "card",
+      "tag": "Esporte",
+      "titulo": "A São Silvestre é disputada desde 1925",
+      "texto": "A corrida de rua mais famosa do país foi criada pelo jornalista Cásper Líbero. Ela acontece sempre no último dia do ano, nas ruas de São Paulo.",
+      "arte": "bola",
+      "fundo": "vermelho",
+      "ate": "2027-01-08"
+    },
+    {
+      "tipo": "card",
+      "tag": "Curiosidade",
+      "titulo": "O mel pode durar milhares de anos",
+      "texto": "Já acharam mel em tumbas do Egito antigo, guardado havia séculos, e ainda bom. Com pouca água e muito açúcar, os micróbios não conseguem crescer nele.",
+      "arte": "lampada",
+      "fundo": "cinza",
+      "ate": "2027-01-08"
+    },
+    {
       "tipo": "video",
-      "titulo": "(TV) Contagem: falta 1 dia para o Natal",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@969505ad6fc0de5483481f3b1c1432ec1448f4bd/videos-auto/2026-12-24-contagem-natal.mp4",
-      "de": "2026-12-24",
-      "ate": "2026-12-24"
+      "titulo": "(TV) Você sabia: a Torre Eiffel fica mais alta no verão",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@ea2601ad7fd7bb821b3330fc9c0638c049e1e8bd/videos-auto/2026-12-28-sabia-torre-eiffel.mp4",
+      "ate": "2027-01-09"
+    },
+    {
+      "tipo": "video",
+      "titulo": "(TV) Contagem: faltam 4 dias para o Ano Novo",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@24f30aba4b4d88905f642e03a7e76ba66cd1e8a6/videos-auto/2026-12-28-contagem-ano-novo.mp4",
+      "de": "2026-12-28",
+      "ate": "2026-12-28"
     }
   ],
   "aguardando_aprovacao": [
@@ -456,6 +447,17 @@
         "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f37ea6369b167865bd3d338c34aa963b625759df/social-posts/2027-01-03-saliva-protege-os-dentes-normal.mp4"
       },
       "ate": "2027-01-24"
+    },
+    {
+      "tipo": "video",
+      "saude": true,
+      "aprovado": false,
+      "id": "robo-2026-12-28-video-aparelho",
+      "tag": "Vai para: TV",
+      "titulo": "(TV) Você sabia: o aparelho ortodôntico mexe os dentes bem devagar",
+      "texto": "O aparelho faz uma força leve e constante. Assim o dente muda de lugar aos pouquinhos, e é por isso que o tratamento leva meses.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@e18c07a020ffc95b4bc35c1fa11a2f4ea5de9a6f/videos-auto/2026-12-28-saude-aparelho-devagar.mp4",
+      "ate": "2027-01-18"
     }
   ],
   "aprovados_saude": [],
