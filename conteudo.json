@@ -472,5 +472,8 @@
     "imagens/04-carie.jpg",
     "imagens/05-retorno.jpg",
     "imagens/06-canal.jpg"
+  ],
+  "ideias": [
+    {"de": "agentes", "data": "2026-12-28", "tema": "Protetor bucal no esporte: ajuda a proteger os dentes em jogos e lutas", "onde": ["tv", "instagram", "tiktok"], "motivo": "Nas férias há mais esporte e brincadeira, e o tema ainda não apareceu."}
   ]
 }
