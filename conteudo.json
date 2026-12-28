@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T06:52:48-03:00",
+  "atualizado_em": "2026-12-28T11:47:37-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -458,6 +458,18 @@
       "texto": "O aparelho faz uma força leve e constante. Assim o dente muda de lugar aos pouquinhos, e é por isso que o tratamento leva meses.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@e18c07a020ffc95b4bc35c1fa11a2f4ea5de9a6f/videos-auto/2026-12-28-saude-aparelho-devagar.mp4",
       "ate": "2027-01-18"
+    },
+    {
+      "tipo": "video",
+      "saude": true,
+      "aprovado": false,
+      "id": "robo-2026-12-28-video-aparelho-v2",
+      "refaz": "robo-2026-12-28-video-aparelho",
+      "tag": "Vai para: TV",
+      "titulo": "(TV) Você sabia: o aparelho ortodôntico movimenta os dentes bem devagar (corrigido)",
+      "texto": "O aparelho faz uma força leve e constante nos dentes. Assim eles se movimentam aos pouquinhos, e é por isso que o tratamento leva meses.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@c5f22687a0dcfc78ed2e2420e0235da81c6bf481/videos-auto/2026-12-28-saude-aparelho-devagar-v2.mp4",
+      "ate": "2027-01-18"
     }
   ],
   "aprovados_saude": [],
@@ -474,6 +486,16 @@
     "imagens/06-canal.jpg"
   ],
   "ideias": [
-    {"de": "agentes", "data": "2026-12-28", "tema": "Protetor bucal no esporte: ajuda a proteger os dentes em jogos e lutas", "onde": ["tv", "instagram", "tiktok"], "motivo": "Nas férias há mais esporte e brincadeira, e o tema ainda não apareceu."}
+    {
+      "de": "agentes",
+      "data": "2026-12-28",
+      "tema": "Protetor bucal no esporte: ajuda a proteger os dentes em jogos e lutas",
+      "onde": [
+        "tv",
+        "instagram",
+        "tiktok"
+      ],
+      "motivo": "Nas férias há mais esporte e brincadeira, e o tema ainda não apareceu."
+    }
   ]
 }
