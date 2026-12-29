@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T11:47:37-03:00",
+  "atualizado_em": "2026-12-29T06:52:43-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -14,24 +14,9 @@
     },
     {
       "tipo": "video",
-      "titulo": "(TV) Mito ou verdade: dá para ver a Muralha da China lá da Lua?",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@fc5ca0044a75cdce0dc3a8c933b34ee16edbe701/videos-auto/2026-12-21-mito-muralha.mp4",
-      "ate": "2027-01-04"
-    },
-    {
-      "tipo": "video",
       "titulo": "(TV) Você sabia: o flamingo fica cor-de-rosa por causa do que come",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@efec6cc50940dd0e14ee71340cd8ef41b636fc71/videos-auto/2026-12-22-sabia-flamingo.mp4",
       "ate": "2027-01-04"
-    },
-    {
-      "tipo": "card",
-      "tag": "Mito ou verdade?",
-      "titulo": "Raio nunca cai duas vezes no mesmo lugar?",
-      "texto": "Mito! Prédio alto leva raio várias vezes. O Empire State, em Nova York, é atingido cerca de 20 vezes por ano.",
-      "arte": "quiz",
-      "fundo": "cinza",
-      "ate": "2027-01-05"
     },
     {
       "tipo": "card",
@@ -41,24 +26,6 @@
       "arte": "calendario",
       "fundo": "vermelho",
       "ate": "2027-01-01"
-    },
-    {
-      "tipo": "card",
-      "tag": "Curiosidade",
-      "titulo": "O polvo tem três corações",
-      "texto": "Dois mandam o sangue para onde ele pega o ar e o terceiro leva para o resto do corpo. E o sangue dele é azul.",
-      "arte": "lampada",
-      "fundo": "vermelho",
-      "ate": "2027-01-05"
-    },
-    {
-      "tipo": "card",
-      "tag": "Moda",
-      "titulo": "O cardigã leva o nome de um conde britânico",
-      "texto": "O casaco de lã aberto na frente ficou famoso com o Conde de Cardigan, oficial do exército britânico no século 19, que vivia com a peça.",
-      "arte": "lampada",
-      "fundo": "cinza",
-      "ate": "2027-01-04"
     },
     {
       "tipo": "card",
@@ -161,11 +128,53 @@
       "ate": "2027-01-09"
     },
     {
+      "tipo": "card",
+      "tag": "Curiosidade",
+      "titulo": "Em Vênus, um dia dura mais que um ano",
+      "texto": "Vênus leva 243 dias da Terra para dar uma volta em torno de si mesmo e só 225 para dar a volta no Sol.",
+      "arte": "lampada",
+      "fundo": "vermelho",
+      "ate": "2027-01-11"
+    },
+    {
+      "tipo": "card",
+      "tag": "Mito ou verdade?",
+      "titulo": "O avestruz enfia a cabeça na terra quando tem medo?",
+      "texto": "Mito! Para se esconder, ele deita no chão com o pescoço esticado. De longe, parece que a cabeça sumiu na terra.",
+      "arte": "quiz",
+      "fundo": "cinza",
+      "ate": "2027-01-12"
+    },
+    {
+      "tipo": "card",
+      "tag": "Moda",
+      "titulo": "A calça jeans nasceu como roupa de trabalho",
+      "texto": "Em 1873, Levi Strauss e Jacob Davis registraram nos Estados Unidos a calça de brim com rebites, feita para aguentar serviço pesado.",
+      "arte": "lampada",
+      "fundo": "vermelho",
+      "ate": "2027-01-11"
+    },
+    {
+      "tipo": "card",
+      "tag": "Curiosidade",
+      "titulo": "A casquinha de sorvete ficou famosa numa feira de 1904",
+      "texto": "Foi na Feira Mundial de St. Louis, nos Estados Unidos. Conta-se que um sorveteiro ficou sem pratinhos e o vizinho de barraca enrolou um waffle para ajudar.",
+      "arte": "lampada",
+      "fundo": "cinza",
+      "ate": "2027-01-12"
+    },
+    {
       "tipo": "video",
-      "titulo": "(TV) Contagem: faltam 4 dias para o Ano Novo",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@24f30aba4b4d88905f642e03a7e76ba66cd1e8a6/videos-auto/2026-12-28-contagem-ano-novo.mp4",
-      "de": "2026-12-28",
-      "ate": "2026-12-28"
+      "titulo": "(TV) Mito ou verdade: Napoleão era baixinho?",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@462a9132700e22d901363708c3b338956afd01b6/videos-auto/2026-12-29-mito-napoleao.mp4",
+      "ate": "2027-01-10"
+    },
+    {
+      "tipo": "video",
+      "titulo": "(TV) Contagem: faltam 3 dias para o Ano Novo",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@a08206971d84f0bface28ef4226539c0110855ea/videos-auto/2026-12-29-contagem-ano-novo.mp4",
+      "de": "2026-12-29",
+      "ate": "2026-12-29"
     }
   ],
   "aguardando_aprovacao": [
@@ -470,6 +479,17 @@
       "texto": "O aparelho faz uma força leve e constante nos dentes. Assim eles se movimentam aos pouquinhos, e é por isso que o tratamento leva meses.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@c5f22687a0dcfc78ed2e2420e0235da81c6bf481/videos-auto/2026-12-28-saude-aparelho-devagar-v2.mp4",
       "ate": "2027-01-18"
+    },
+    {
+      "tipo": "video",
+      "saude": true,
+      "aprovado": false,
+      "id": "robo-2026-12-29-video-pouca-pasta",
+      "tag": "Vai para: TV",
+      "titulo": "(TV) Você sabia: criança precisa de bem pouca pasta de dente",
+      "texto": "Até os 3 anos, basta um tiquinho de pasta do tamanho de um grão de arroz. Dos 3 aos 6 anos, a quantidade de um grão de ervilha já resolve.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@d0f09206da47bd43c9d8842e5e9caef0e0086152/videos-auto/2026-12-29-saude-pouca-pasta.mp4",
+      "ate": "2027-01-19"
     }
   ],
   "aprovados_saude": [],
