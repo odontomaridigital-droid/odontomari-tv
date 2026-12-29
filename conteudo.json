@@ -490,6 +490,48 @@
       "texto": "Até os 3 anos, basta um tiquinho de pasta do tamanho de um grão de arroz. Dos 3 aos 6 anos, a quantidade de um grão de ervilha já resolve.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@d0f09206da47bd43c9d8842e5e9caef0e0086152/videos-auto/2026-12-29-saude-pouca-pasta.mp4",
       "ate": "2027-01-19"
+    },
+    {
+      "tipo": "imagem",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "post-2026-12-30-onde-guardar-a-escova",
+      "tag": "Post Instagram",
+      "titulo": "(Post Instagram) Onde você guarda a sua escova de dentes?",
+      "texto": "Só Instagram, post no feed em 30/12. Carrossel de 5 imagens. Público: seguidores. O Muse publica depois da aprovação.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@36dbe9efd75b1ba083fe79fb8c4c14e0c0f0be82/social-posts/2026-12-30-onde-guardar-a-escova-previa.jpg",
+      "legenda": "Onde você guarda a sua escova de dentes? 🪥\n\nEnxágue bem, guarde em pé para secar, não deixe encostar em outras escovas e não empreste.\n\nSalve para lembrar depois.\n\n#Americana #SaudeBucal #EscovaDeDentes #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nOdontomari · Americana-SP",
+      "post": {
+        "data": "2026-12-30",
+        "imagens": [
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@36dbe9efd75b1ba083fe79fb8c4c14e0c0f0be82/social-posts/2026-12-30-onde-guardar-a-escova-1.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@36dbe9efd75b1ba083fe79fb8c4c14e0c0f0be82/social-posts/2026-12-30-onde-guardar-a-escova-2.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@36dbe9efd75b1ba083fe79fb8c4c14e0c0f0be82/social-posts/2026-12-30-onde-guardar-a-escova-3.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@36dbe9efd75b1ba083fe79fb8c4c14e0c0f0be82/social-posts/2026-12-30-onde-guardar-a-escova-4.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@36dbe9efd75b1ba083fe79fb8c4c14e0c0f0be82/social-posts/2026-12-30-onde-guardar-a-escova-5.jpg"
+        ]
+      },
+      "ate": "2027-01-02",
+      "de": "2027-01-03"
+    },
+    {
+      "tipo": "video",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "social-2026-12-31-chiclete-sem-acucar",
+      "tag": "TV + Insta + TikTok",
+      "titulo": "(TV + Instagram Reels + TikTok) Chiclete sem açúcar substitui a escovação?",
+      "texto": "Vale para a TV, Instagram e TikTok em 31/12. Público: pacientes e seguidores. O robô publica na TV e o Muse no Instagram e TikTok. O vídeo diz que é mito: o chiclete sem açúcar aumenta a saliva, mas não limpa como a escova e o fio dental.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@36dbe9efd75b1ba083fe79fb8c4c14e0c0f0be82/social-posts/2026-12-31-chiclete-sem-acucar-normal.mp4",
+      "legenda": "Mito ou verdade: chiclete sem açúcar substitui a escovação? 🤔\n\nÉ mito. Ele aumenta a saliva, o que ajuda um pouco, mas não limpa os dentes como a escova e o fio dental.\n\n#Americana #SaudeBucal #MitoOuVerdade #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nOdontomari · Americana-SP",
+      "social": {
+        "nome": "2026-12-31-chiclete-sem-acucar",
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@36dbe9efd75b1ba083fe79fb8c4c14e0c0f0be82/social-posts/2026-12-31-chiclete-sem-acucar-vertical.mp4",
+        "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@36dbe9efd75b1ba083fe79fb8c4c14e0c0f0be82/social-posts/2026-12-31-chiclete-sem-acucar-normal.mp4"
+      },
+      "ate": "2027-01-21"
     }
   ],
   "aprovados_saude": [],
