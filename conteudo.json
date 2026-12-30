@@ -1,13 +1,7 @@
 {
-  "atualizado_em": "2026-12-29T08:29:59-03:00",
+  "atualizado_em": "2026-12-30T06:52:36-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
-    {
-      "tipo": "video",
-      "titulo": "(TV) Você sabia: o flamingo fica cor-de-rosa por causa do que come",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@efec6cc50940dd0e14ee71340cd8ef41b636fc71/videos-auto/2026-12-22-sabia-flamingo.mp4",
-      "ate": "2027-01-04"
-    },
     {
       "tipo": "card",
       "tag": "Ano Novo",
@@ -18,46 +12,10 @@
       "ate": "2027-01-01"
     },
     {
-      "tipo": "card",
-      "tag": "Pets",
-      "titulo": "O gato não sente o gosto doce",
-      "texto": "A língua dele não percebe esse sabor. Por isso o bolo não chama a atenção, mas o cheirinho de carne faz ele aparecer na hora.",
-      "arte": "pata",
-      "fundo": "vermelho",
-      "ate": "2027-01-06"
-    },
-    {
       "tipo": "video",
       "titulo": "(TV) Mito ou verdade: o peixinho dourado só lembra das coisas por 3 segundos?",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8352a0465cdf321c38b43806b310fc1caa94cda4/videos-auto/2026-12-23-mito-peixinho-dourado.mp4",
       "ate": "2027-01-04"
-    },
-    {
-      "tipo": "card",
-      "tag": "Esporte",
-      "titulo": "O vôlei nasceu em 1895 com outro nome",
-      "texto": "Chamava mintonette. O professor William Morgan criou o jogo nos Estados Unidos como uma opção mais calma que o basquete.",
-      "arte": "bola",
-      "fundo": "vermelho",
-      "ate": "2027-01-07"
-    },
-    {
-      "tipo": "card",
-      "tag": "Pets",
-      "titulo": "O cachorro enxerga cores, só que menos",
-      "texto": "Ele vê bem o azul e o amarelo, mas confunde o vermelho com o verde. Na grama, a bolinha vermelha quase some para ele.",
-      "arte": "focinho",
-      "fundo": "cinza",
-      "ate": "2027-01-07"
-    },
-    {
-      "tipo": "card",
-      "tag": "Mito ou verdade?",
-      "titulo": "O camelo guarda água na corcova?",
-      "texto": "Mito! A corcova é uma reserva de gordura, que vira energia quando falta comida. Ele aguenta dias sem beber porque o corpo economiza água.",
-      "arte": "quiz",
-      "fundo": "vermelho",
-      "ate": "2027-01-07"
     },
     {
       "tipo": "card",
@@ -160,11 +118,53 @@
       "ate": "2027-01-10"
     },
     {
+      "tipo": "card",
+      "tag": "Pets",
+      "titulo": "Não existe focinho igual ao outro",
+      "texto": "As marquinhas do focinho de cada cachorro não se repetem, igual à impressão digital da gente.",
+      "arte": "focinho",
+      "fundo": "vermelho",
+      "ate": "2027-01-11"
+    },
+    {
+      "tipo": "card",
+      "tag": "Esporte",
+      "titulo": "A primeira Copa do Mundo foi em 1930, no Uruguai",
+      "texto": "O Uruguai recebeu o torneio e ficou com a taça. Na final, ganhou da Argentina por 4 a 2, em Montevidéu.",
+      "arte": "bola",
+      "fundo": "cinza",
+      "ate": "2027-01-12"
+    },
+    {
+      "tipo": "card",
+      "tag": "Mito ou verdade?",
+      "titulo": "Raio nunca cai duas vezes no mesmo lugar?",
+      "texto": "Mito! Cai, sim, e prédio alto costuma levar vários por ano. O Empire State, em Nova York, é atingido muitas vezes todo ano.",
+      "arte": "quiz",
+      "fundo": "vermelho",
+      "ate": "2027-01-13"
+    },
+    {
+      "tipo": "card",
+      "tag": "Na cozinha",
+      "titulo": "Por que o milho vira pipoca?",
+      "texto": "Cada grão tem um pouquinho de água dentro. No calor, essa água vira vapor, a casca não aguenta a pressão e o grão estoura.",
+      "arte": "lampada",
+      "fundo": "cinza",
+      "ate": "2027-01-13"
+    },
+    {
       "tipo": "video",
-      "titulo": "(TV) Contagem: faltam 3 dias para o Ano Novo",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@a08206971d84f0bface28ef4226539c0110855ea/videos-auto/2026-12-29-contagem-ano-novo.mp4",
-      "de": "2026-12-29",
-      "ate": "2026-12-29"
+      "titulo": "(TV) Você sabia: o polvo tem três corações",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@91dbc08628488fab7dee1c3bcbe2cacf0757988d/videos-auto/2026-12-30-sabia-polvo.mp4",
+      "ate": "2027-01-11"
+    },
+    {
+      "tipo": "video",
+      "titulo": "(TV) Contagem: faltam 2 dias para o Ano Novo",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@d239a6821d37c8ed75e1fed56a031a452ee9c658/videos-auto/2026-12-30-contagem-ano-novo.mp4",
+      "de": "2026-12-30",
+      "ate": "2026-12-30"
     }
   ],
   "aguardando_aprovacao": [
@@ -522,6 +522,17 @@
         "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@36dbe9efd75b1ba083fe79fb8c4c14e0c0f0be82/social-posts/2026-12-31-chiclete-sem-acucar-normal.mp4"
       },
       "ate": "2027-01-21"
+    },
+    {
+      "tipo": "video",
+      "saude": true,
+      "aprovado": false,
+      "id": "robo-2026-12-30-video-dia-do-dentista",
+      "tag": "Vai para: TV",
+      "titulo": "(TV) Você sabia: o Dia do Dentista lembra os primeiros cursos do Brasil",
+      "texto": "Em 25 de outubro de 1884, um decreto criou os primeiros cursos de odontologia do país, no Rio de Janeiro e na Bahia. Por isso a data virou o Dia do Dentista.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8cabe87b5f8370fcd1ad120c68ec044936d0a1eb/videos-auto/2026-12-30-saude-dia-do-dentista.mp4",
+      "ate": "2027-01-20"
     }
   ],
   "aprovados_saude": [],
