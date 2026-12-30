@@ -533,6 +533,66 @@
       "texto": "Em 25 de outubro de 1884, um decreto criou os primeiros cursos de odontologia do país, no Rio de Janeiro e na Bahia. Por isso a data virou o Dia do Dentista.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8cabe87b5f8370fcd1ad120c68ec044936d0a1eb/videos-auto/2026-12-30-saude-dia-do-dentista.mp4",
       "ate": "2027-01-20"
+    },
+    {
+      "tipo": "imagem",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "post-2026-12-31-beliscar-o-dia-todo",
+      "tag": "Post Instagram",
+      "titulo": "(Post Instagram) Você passa o dia beliscando?",
+      "texto": "Só Instagram, post no feed em 31/12. Carrossel de 5 imagens. Público: seguidores. O Muse publica depois de aprovado.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8d97632c8220db72f74e500437c055debfd758a6/social-posts/2026-12-31-beliscar-o-dia-todo-previa.jpg",
+      "legenda": "Você passa o dia beliscando? 🍬\n\nCada vez que comemos algo com açúcar, a boca produz ácidos. Dar pausas entre uma refeição e outra ajuda a proteger os dentes. Água é a melhor companhia nesses intervalos.\n\nSalve para lembrar depois.\n\n#Americana #SaudeBucal #Alimentacao #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nOdontomari · Americana-SP",
+      "post": {
+        "data": "2026-12-31",
+        "imagens": [
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8d97632c8220db72f74e500437c055debfd758a6/social-posts/2026-12-31-beliscar-o-dia-todo-1.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8d97632c8220db72f74e500437c055debfd758a6/social-posts/2026-12-31-beliscar-o-dia-todo-2.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8d97632c8220db72f74e500437c055debfd758a6/social-posts/2026-12-31-beliscar-o-dia-todo-3.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8d97632c8220db72f74e500437c055debfd758a6/social-posts/2026-12-31-beliscar-o-dia-todo-4.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8d97632c8220db72f74e500437c055debfd758a6/social-posts/2026-12-31-beliscar-o-dia-todo-5.jpg"
+        ]
+      },
+      "ate": "2027-01-03",
+      "de": "2027-01-04"
+    },
+    {
+      "tipo": "video",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "social-2027-01-02-limpar-a-lingua",
+      "tag": "TV + Insta + TikTok",
+      "titulo": "(TV + Instagram Reels + TikTok) A língua também precisa de limpeza",
+      "texto": "Vale para a TV, Instagram e TikTok em 02/01. Público: pacientes e seguidores. O robô publica na TV e o Muse no Instagram e TikTok. O vídeo diz que a língua guarda restos de comida e bactérias e ensina a limpar com delicadeza.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8d97632c8220db72f74e500437c055debfd758a6/social-posts/2027-01-02-limpar-a-lingua-normal.mp4",
+      "legenda": "Você sabia? A língua também precisa de limpeza. 👅\n\nRestos de comida e bactérias ficam nela e podem causar mau hálito. Passe a escova ou o limpador de língua, com delicadeza.\n\n#Americana #SaudeBucal #HigieneBucal #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nOdontomari · Americana-SP",
+      "social": {
+        "nome": "2027-01-02-limpar-a-lingua",
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8d97632c8220db72f74e500437c055debfd758a6/social-posts/2027-01-02-limpar-a-lingua-vertical.mp4",
+        "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8d97632c8220db72f74e500437c055debfd758a6/social-posts/2027-01-02-limpar-a-lingua-normal.mp4"
+      },
+      "ate": "2027-01-23"
+    },
+    {
+      "tipo": "video",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "social-2027-01-05-enxaguar-depois-de-escovar",
+      "tag": "TV + Insta + TikTok",
+      "titulo": "(TV + Instagram Reels + TikTok) Depois de escovar, é melhor enxaguar com muita água?",
+      "texto": "Vale para a TV, Instagram e TikTok em 05/01. Público: pacientes e seguidores. O robô publica na TV e o Muse no Instagram e TikTok. O vídeo diz que é mito: o melhor é cuspir o excesso e evitar enxaguar muito, para o flúor continuar agindo.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8d97632c8220db72f74e500437c055debfd758a6/social-posts/2027-01-05-enxaguar-depois-de-escovar-normal.mp4",
+      "legenda": "Mito ou verdade: depois de escovar, é melhor enxaguar com muita água? 🤔\n\nÉ mito. Cuspa o excesso de espuma e evite enxaguar muito, para o flúor da pasta continuar protegendo os dentes.\n\n#Americana #SaudeBucal #MitoOuVerdade #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nOdontomari · Americana-SP",
+      "social": {
+        "nome": "2027-01-05-enxaguar-depois-de-escovar",
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8d97632c8220db72f74e500437c055debfd758a6/social-posts/2027-01-05-enxaguar-depois-de-escovar-vertical.mp4",
+        "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8d97632c8220db72f74e500437c055debfd758a6/social-posts/2027-01-05-enxaguar-depois-de-escovar-normal.mp4"
+      },
+      "ate": "2027-01-26"
     }
   ],
   "aprovados_saude": [],
