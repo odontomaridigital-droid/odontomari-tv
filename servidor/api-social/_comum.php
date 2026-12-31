@@ -89,7 +89,7 @@ function txt($v, $max) {
   return mb_substr(trim(preg_replace('/\s+/u', ' ', $v)), 0, $max, 'UTF-8');
 }
 
-const PLATAFORMAS = ['instagram', 'tiktok'];
+const PLATAFORMAS = ['instagram', 'facebook', 'tiktok'];
 const COM_CATEGORIAS = ['agendamento', 'duvida_saude', 'elogio', 'reclamacao', 'outro'];
 
 function com_dirs() {

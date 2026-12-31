@@ -227,4 +227,4 @@ function soc_nav($ativa) {
   $a = function ($k, $href, $txt) use ($ativa) { return '<a href="' . $href . '"' . ($ativa === $k ? ' class="on"' : '') . '>' . $txt . '</a>'; };
   return '<nav class="nav">' . $a('videos', './', 'Vídeos') . $a('comentarios', 'comentarios.php', 'Comentários' . ($n ? '<b>' . $n . '</b>' : '')) . $a('resultados', 'resultados.php', 'Resultados') . $a('sugestoes', 'sugestoes.php', 'Sugestões') . '</nav>';
 }
-function soc_plat($p) { return $p === 'tiktok' ? 'TikTok' : ($p === 'instagram' ? 'Instagram' : (string)$p); }
+function soc_plat($p) { return $p === 'tiktok' ? 'TikTok' : ($p === 'instagram' ? 'Instagram' : ($p === 'facebook' ? 'Facebook' : (string)$p)); }

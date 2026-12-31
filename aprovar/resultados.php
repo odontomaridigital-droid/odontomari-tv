@@ -14,7 +14,7 @@ $pct = function ($v) { return number_format($v * 100, 1, ',', '.') . '%'; };
 $exemplo = isset($_GET['exemplo']);
 $tz = new DateTimeZone('America/Sao_Paulo');
 $hoje = new DateTime('now', $tz);
-$COR = ['instagram' => '#c13584', 'tiktok' => '#0f9d9a'];
+$COR = ['instagram' => '#c13584', 'facebook' => '#1877f2', 'tiktok' => '#0f9d9a'];
 
 $posts = []; $perfis = []; $com = ['pend' => 0, 'apr' => 0, 'env' => 0, 'rec' => 0]; $ultimo = null;
 if ($exemplo) {
@@ -58,7 +58,7 @@ $tem = $posts || $perfis;
 /* ---------- cálculos ---------- */
 $limite7 = (clone $hoje)->modify('-6 days')->format('Y-m-d');
 $s7 = ['posts' => 0, 'vis' => 0, 'eng' => 0];
-$temas = []; $plat = ['instagram' => ['n' => 0, 'vis' => 0], 'tiktok' => ['n' => 0, 'vis' => 0]];
+$temas = []; $plat = ['instagram' => ['n' => 0, 'vis' => 0], 'facebook' => ['n' => 0, 'vis' => 0], 'tiktok' => ['n' => 0, 'vis' => 0]];
 foreach ($posts as $p) {
   $vis = (int)$p['visualizacoes']; $eng = (int)$p['curtidas'] + (int)$p['comentarios'] + (int)$p['compartilhamentos'] + (int)$p['salvamentos'];
   if (substr($p['nome'], 0, 10) >= $limite7) { $s7['posts']++; $s7['vis'] += $vis; $s7['eng'] += $eng; }
@@ -76,8 +76,8 @@ $seg = function ($pl) use ($perfis, $limite7) {   // seguidores hoje e variaçã
   foreach ($s as $d => $v) { if ($d >= $limite7 && isset($v['seguidores'])) { $ref = $v['seguidores']; break; } }
   return [$ult, ($ult !== null && $ref !== null) ? $ult - $ref : null];
 };
-list($segIg, $dIg) = $seg('instagram'); list($segTk, $dTk) = $seg('tiktok');
-$segTotal = ($segIg ?? 0) + ($segTk ?? 0); $dTotal = ($dIg ?? 0) + ($dTk ?? 0);
+list($segIg, $dIg) = $seg('instagram'); list($segTk, $dTk) = $seg('tiktok'); list($segFb, $dFb) = $seg('facebook');
+$segTotal = ($segIg ?? 0) + ($segTk ?? 0) + ($segFb ?? 0); $dTotal = ($dIg ?? 0) + ($dTk ?? 0) + ($dFb ?? 0);
 
 /* resumo em frases simples */
 $resumo = [];
@@ -103,7 +103,7 @@ function g_linha($serie, $cor, $campo) {
 }
 function g_barras($posts, $COR) {
   uasort($posts, function ($a, $b) { return strcmp($a['nome'] . $a['plataforma'], $b['nome'] . $b['plataforma']); });
-  $l = array_slice(array_values($posts), -14); if (!$l) return '';
+  $l = array_slice(array_values($posts), -21); if (!$l) return '';
   $W = 320; $H = 150; $pb = 22; $mx = 1; foreach ($l as $p) $mx = max($mx, (int)$p['visualizacoes']);
   $bw = ($W - 10) / count($l); $s = '<svg viewBox="0 0 ' . $W . ' ' . $H . '" role="img" aria-label="Visualizações por post">';
   foreach ($l as $i => $p) {
@@ -143,7 +143,7 @@ svg{width:100%;height:auto;display:block}
 .nota{font-size:12px;color:var(--mute);margin:8px 0 0;line-height:1.4}small.q{color:var(--mute)}
 <?= soc_nav_css() ?>
 </style></head><body>
-<header><h1>Resultados</h1><p>Instagram e TikTok · números enviados pelo Muse</p></header>
+<header><h1>Resultados</h1><p>Instagram, Facebook e TikTok · números enviados pelo Muse</p></header>
 <?= $protegida ? soc_nav('resultados') : '' ?>
 <main>
 <?php if (!$protegida): ?>
@@ -156,7 +156,7 @@ svg{width:100%;height:auto;display:block}
 
   <div class="kpis">
     <div class="kpi"><span>Visualizações (7 dias)</span><b><?= $n0($s7['vis']) ?></b><small><?= $s7['posts'] ?> publicações</small></div>
-    <div class="kpi"><span>Seguidores (Insta + TikTok)</span><b><?= $n0($segTotal ?: null) ?></b><small class="<?= $dTotal > 0 ? 'up' : ($dTotal < 0 ? 'dn' : '') ?>"><?= $dTotal ? ($dTotal > 0 ? '▲ +' : '▼ ') . $n0($dTotal) . ' em 7 dias' : 'sem variação medida' ?></small></div>
+    <div class="kpi"><span>Seguidores (as 3 redes)</span><b><?= $n0($segTotal ?: null) ?></b><small class="<?= $dTotal > 0 ? 'up' : ($dTotal < 0 ? 'dn' : '') ?>"><?= $dTotal ? ($dTotal > 0 ? '▲ +' : '▼ ') . $n0($dTotal) . ' em 7 dias' : 'sem variação medida' ?></small></div>
     <div class="kpi"><span>Engajamento (7 dias)</span><b><?= $s7['vis'] ? $pct($s7['eng'] / $s7['vis']) : '—' ?></b><small>curtidas, comentários, compart. e salvos ÷ visualizações</small></div>
     <div class="kpi"><span>Comentários</span><b><?= $n0($com['rec']) ?></b><small><?= $com['pend'] ? '<span class="dn">' . $com['pend'] . ' esperando sua aprovação</span>' : 'nenhum esperando aprovação' ?></small></div>
   </div>
@@ -165,15 +165,15 @@ svg{width:100%;height:auto;display:block}
   <div class="card"><h3><span class="plat" style="background:<?= $COR['instagram'] ?>">Instagram</span><?= $n0($segIg) ?></h3><?= g_linha($perfis['instagram'] ?? [], $COR['instagram'], 'seguidores') ?></div>
   <div class="card"><h3><span class="plat" style="background:<?= $COR['tiktok'] ?>">TikTok</span><?= $n0($segTk) ?></h3><?= g_linha($perfis['tiktok'] ?? [], $COR['tiktok'], 'seguidores') ?></div>
 
-  <h2>Visualizações dos últimos posts</h2>
-  <div class="card"><?= g_barras($posts, $COR) ?><div class="leg"><span><i style="background:<?= $COR['instagram'] ?>"></i>Instagram</span><span><i style="background:<?= $COR['tiktok'] ?>"></i>TikTok</span></div></div>
+  <div class="card"><h3><span class="plat" style="background:<?= $COR['facebook'] ?>">Facebook</span><?= $n0($segFb) ?></h3><?= g_linha($perfis['facebook'] ?? [], $COR['facebook'], 'seguidores') ?></div> <h2>Visualizações dos últimos posts</h2>
+  <div class="card"><?= g_barras($posts, $COR) ?><div class="leg"><span><i style="background:<?= $COR['instagram'] ?>"></i>Instagram</span><span><i style="background:<?= $COR['tiktok'] ?>"></i>TikTok</span><span><i style="background:<?= $COR['facebook'] ?>"></i>Facebook</span></div></div>
 
   <?php if ($temas): ?><h2>Quais temas rendem mais</h2>
     <div class="card"><?php $it = []; foreach ($temas as $t) $it[] = [$e($bonito($t['tema'])) . ' <small class="q">(' . $t['n'] . ')</small>', $t['media'], $n0(round($t['media']))]; echo g_hbar($it, '#b8121b'); ?>
       <p class="nota">Média de visualizações por post (entre parênteses, quantos posts). <?= count($posts) < 20 ? 'Com poucos posts a conta engana: só tire conclusão com uns 10 posts por tema.' : '' ?></p></div>
   <?php endif; ?>
 
-  <h2>Instagram × TikTok</h2>
+  <h2>Comparação entre as redes</h2>
   <div class="card"><?php $it = []; foreach ($plat as $pl => $d) if ($d['n']) $it[] = [soc_plat($pl) . ' <small class="q">(' . $d['n'] . ' posts)</small>', $d['vis'] / $d['n'], $n0(round($d['vis'] / $d['n']))]; ?>
     <?= g_hbar([$it[0] ?? null] ? array_filter($it) : [], '#7a7a80') ?><p class="nota">Média de visualizações por post em cada rede.</p></div>
 

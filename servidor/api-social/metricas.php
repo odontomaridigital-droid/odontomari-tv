@@ -47,7 +47,7 @@ foreach (array_slice(is_array($j['posts'] ?? null) ? $j['posts'] : [], 0, 300) a
   foreach ($campos as $c) $r[$c] = num_ou_nulo($p[$c] ?? null);
   $posts[] = $r;
 }
-if (!$posts && !$perfil) responde(400, ['ok' => false, 'erro' => 'nada aproveitável: envie "perfil" e/ou "posts" (nome AAAA-MM-DD-tema e plataforma instagram ou tiktok)', 'ignorados' => $ignorados]);
+if (!$posts && !$perfil) responde(400, ['ok' => false, 'erro' => 'nada aproveitável: envie "perfil" e/ou "posts" (nome AAAA-MM-DD-tema e plataforma instagram, facebook ou tiktok)', 'ignorados' => $ignorados]);
 
 $hoje = (new DateTime('now', new DateTimeZone('America/Sao_Paulo')))->format('Y-m-d');
 $reg = ['recebido_em' => date('c'), 'coletado_em' => txt($j['coletado_em'] ?? '', 40), 'perfil' => $perfil, 'posts' => $posts];
