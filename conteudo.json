@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-30T06:52:36-03:00",
+  "atualizado_em": "2026-12-31T07:10:00-03:00",
   "como_funciona": "A TV mostra os itens de 'itens' entre 'de' e 'ate'. Item com saude:true só aparece com aprovado:true (aprovação da Dra. Marinalva). Itens de saúde novos ficam em 'aguardando_aprovacao' e não aparecem na tela. Vídeos do robô ficam em videos-auto/ e entram como tipo 'video' com src pelo jsDelivr fixado no commit (@SHA). Conteúdo de saúde fixo (cards antigos e imagens da pasta 'imagens' do cPanel) só aparece se o id/nome estiver em 'aprovados_saude'.",
   "itens": [
     {
@@ -10,21 +10,6 @@
       "arte": "calendario",
       "fundo": "vermelho",
       "ate": "2027-01-01"
-    },
-    {
-      "tipo": "video",
-      "titulo": "(TV) Mito ou verdade: o peixinho dourado só lembra das coisas por 3 segundos?",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8352a0465cdf321c38b43806b310fc1caa94cda4/videos-auto/2026-12-23-mito-peixinho-dourado.mp4",
-      "ate": "2027-01-04"
-    },
-    {
-      "tipo": "card",
-      "tag": "Dica para os pais",
-      "titulo": "Dia de chuva nas férias pede cabana na sala",
-      "texto": "Lençol, cadeiras e almofadas já resolvem. Lá dentro dá para ler história com lanterna ou fazer um piquenique.",
-      "arte": "lampada",
-      "fundo": "cinza",
-      "ate": "2027-01-07"
     },
     {
       "tipo": "video",
@@ -61,28 +46,10 @@
       "ate": "2027-01-08"
     },
     {
-      "tipo": "card",
-      "tag": "Curiosidade",
-      "titulo": "O mel pode durar milhares de anos",
-      "texto": "Já acharam mel em tumbas do Egito antigo, guardado havia séculos, e ainda bom. Com pouca água e muito açúcar, os micróbios não conseguem crescer nele.",
-      "arte": "lampada",
-      "fundo": "cinza",
-      "ate": "2027-01-08"
-    },
-    {
       "tipo": "video",
       "titulo": "(TV) Você sabia: a Torre Eiffel fica mais alta no verão",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@ea2601ad7fd7bb821b3330fc9c0638c049e1e8bd/videos-auto/2026-12-28-sabia-torre-eiffel.mp4",
       "ate": "2027-01-09"
-    },
-    {
-      "tipo": "card",
-      "tag": "Curiosidade",
-      "titulo": "Em Vênus, um dia dura mais que um ano",
-      "texto": "Vênus leva 243 dias da Terra para dar uma volta em torno de si mesmo e só 225 para dar a volta no Sol.",
-      "arte": "lampada",
-      "fundo": "vermelho",
-      "ate": "2027-01-11"
     },
     {
       "tipo": "card",
@@ -160,11 +127,53 @@
       "ate": "2027-01-11"
     },
     {
+      "tipo": "card",
+      "tag": "Pets",
+      "titulo": "Gato dorme boa parte do dia",
+      "texto": "Um gato adulto costuma dormir de 12 a 16 horas por dia. Ele guarda energia para as horas de brincar e caçar, que são curtinhas.",
+      "arte": "pata",
+      "fundo": "vermelho",
+      "ate": "2027-01-12"
+    },
+    {
+      "tipo": "card",
+      "tag": "Dica para os pais",
+      "titulo": "Caça ao tesouro dentro de casa",
+      "texto": "Esconda um brinquedo e espalhe bilhetinhos com pistas pela casa. Quem ainda não lê pode seguir desenhos. Distrai a criançada por um bom tempo nas férias.",
+      "arte": "lampada",
+      "fundo": "cinza",
+      "ate": "2027-01-13"
+    },
+    {
+      "tipo": "card",
+      "tag": "Curiosidade",
+      "titulo": "O pescoço da girafa tem 7 ossos, igual ao nosso",
+      "texto": "A girafa tem o mesmo número de vértebras no pescoço que a gente. A diferença é o tamanho: cada uma pode passar de 25 centímetros.",
+      "arte": "lampada",
+      "fundo": "vermelho",
+      "ate": "2027-01-14"
+    },
+    {
+      "tipo": "card",
+      "tag": "Ano Novo",
+      "titulo": "Os fogos de artifício nasceram na China",
+      "texto": "A pólvora foi inventada na China há mais de mil anos, e logo os chineses passaram a usar os estouros nas festas. Hoje é difícil imaginar a virada sem eles.",
+      "arte": "calendario",
+      "fundo": "cinza",
+      "ate": "2027-01-04"
+    },
+    {
       "tipo": "video",
-      "titulo": "(TV) Contagem: faltam 2 dias para o Ano Novo",
-      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@d239a6821d37c8ed75e1fed56a031a452ee9c658/videos-auto/2026-12-30-contagem-ano-novo.mp4",
-      "de": "2026-12-30",
-      "ate": "2026-12-30"
+      "titulo": "(TV) Você sabia: a Lua se afasta um pouquinho da Terra todo ano",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@dae44a1854643cd9791c8d182c2b9a5f76a49154/videos-auto/2026-12-31-sabia-lua-se-afasta.mp4",
+      "ate": "2027-01-11"
+    },
+    {
+      "tipo": "video",
+      "titulo": "(TV) Contagem: falta 1 dia para o Ano Novo",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@11440b0f5a1ef875fbcdabaccde5ce4205542951/videos-auto/2026-12-31-contagem-ano-novo.mp4",
+      "de": "2026-12-31",
+      "ate": "2026-12-31"
     }
   ],
   "aguardando_aprovacao": [
@@ -593,6 +602,17 @@
         "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@8d97632c8220db72f74e500437c055debfd758a6/social-posts/2027-01-05-enxaguar-depois-de-escovar-normal.mp4"
       },
       "ate": "2027-01-26"
+    },
+    {
+      "tipo": "video",
+      "saude": true,
+      "aprovado": false,
+      "id": "robo-2026-12-31-video-quantos-dentes",
+      "tag": "Vai para: TV",
+      "titulo": "(TV) Você sabia: a criança tem 20 dentes de leite e o adulto, até 32",
+      "texto": "A criança tem 20 dentes de leite e o adulto, até 32. Os de leite caem aos poucos e dão lugar aos permanentes, que são maiores e precisam durar a vida toda.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@a5a9e5be7d7bc5f795a8db668b1eb95cd915a966/videos-auto/2026-12-31-saude-quantos-dentes.mp4",
+      "ate": "2027-01-21"
     }
   ],
   "aprovados_saude": [],
