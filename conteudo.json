@@ -613,6 +613,29 @@
       "texto": "A criança tem 20 dentes de leite e o adulto, até 32. Os de leite caem aos poucos e dão lugar aos permanentes, que são maiores e precisam durar a vida toda.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@a5a9e5be7d7bc5f795a8db668b1eb95cd915a966/videos-auto/2026-12-31-saude-quantos-dentes.mp4",
       "ate": "2027-01-21"
+    },
+    {
+      "tipo": "imagem",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "post-2027-01-01-escovar-antes-de-dormir",
+      "tag": "Post Instagram",
+      "titulo": "(Post Instagram) Qual escovação não pode faltar no seu dia?",
+      "texto": "Só Instagram, post no feed em 01/01. Carrossel de 4 imagens. Público: seguidores. O Muse publica depois de aprovado.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@a211eb90689d878109d6523f8266545743a20f1c/social-posts/2027-01-01-escovar-antes-de-dormir-previa.jpg",
+      "legenda": "Qual escovação não pode faltar no seu dia? 🌙\n\nA de antes de dormir. Durante o sono a boca faz menos saliva, que ajuda a proteger os dentes. Escove com pasta com flúor, use o fio dental e depois deixe só água até a hora de deitar.\n\nSalve para lembrar o ano todo.\n\n#Americana #SaudeBucal #EscovacaoNoturna #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nOdontomari · Americana-SP",
+      "post": {
+        "data": "2027-01-01",
+        "imagens": [
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@a211eb90689d878109d6523f8266545743a20f1c/social-posts/2027-01-01-escovar-antes-de-dormir-1.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@a211eb90689d878109d6523f8266545743a20f1c/social-posts/2027-01-01-escovar-antes-de-dormir-2.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@a211eb90689d878109d6523f8266545743a20f1c/social-posts/2027-01-01-escovar-antes-de-dormir-3.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@a211eb90689d878109d6523f8266545743a20f1c/social-posts/2027-01-01-escovar-antes-de-dormir-4.jpg"
+        ]
+      },
+      "ate": "2027-01-04",
+      "de": "2027-01-05"
     }
   ],
   "aprovados_saude": [],
