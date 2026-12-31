@@ -10,7 +10,7 @@ $arq = soc_raiz() . ($d === 'entrada' ? "/entrada/$n.mp4" : "/publicar/vertical/
 if (!is_file($arq)) { http_response_code(404); exit; }
 
 $tam = filesize($arq); $ini = 0; $fim = $tam - 1;
-header('Content-Type: video/mp4'); header('Accept-Ranges: bytes'); header('Cache-Control: private, no-store'); header('X-Content-Type-Options: nosniff');
+header('Content-Type: video/mp4'); header('Accept-Ranges: bytes'); header('Cache-Control: private, max-age=604800'); header('X-Content-Type-Options: nosniff');
 if (!empty($_SERVER['HTTP_RANGE']) && preg_match('/bytes=(\d*)-(\d*)/', $_SERVER['HTTP_RANGE'], $m)) {
   if ($m[1] !== '') $ini = (int)$m[1];
   if ($m[2] !== '') $fim = min((int)$m[2], $tam - 1);

@@ -14,7 +14,7 @@ $protegida = $usuario !== '';
 
 const CONTEUDO = 'https://raw.githubusercontent.com/odontomaridigital-droid/odontomari-tv/main/conteudo.json';
 $arqAprov = __DIR__ . '/../aprovacoes.json';
-require __DIR__ . '/_social.php';
+require __DIR__ . '/_social.php'; require __DIR__ . '/_par.php';
 
 // Cards de saúde que já existiam na TV antes (estão dentro da página da TV)
 $FIXOS = [
@@ -67,21 +67,14 @@ if ($protegida && $_SERVER['REQUEST_METHOD'] === 'POST') {
   if (hash_equals($_SESSION['tok'], $_POST['tok'] ?? '') && $id !== '' && in_array($acao, ['aprovar','recusar','desfazer'], true)) {
     $motivo = mb_substr(trim(preg_replace('/\s+/u', ' ', (string)($_POST['motivo'] ?? ''))), 0, 300, 'UTF-8');
     if ($acao === 'recusar' && $motivo === '') {
-      header('Location: ./?ok=' . urlencode('Não recusei ainda: escreva o motivo da recusa no campo e toque em Recusar de novo. Assim o robô e o Muse sabem o que corrigir.')); exit;
+      header('Location: ./?ok=' . urlencode('Não recusei ainda: escreva o motivo da recusa no campo e toque em Recusar de novo. Assim o robô e o Muse sabem o que corrigir.') . '#i-' . rawurlencode($id)); exit;
     }
     $cont = ($acao === 'desfazer') ? [] : (json_decode(baixa(CONTEUDO), true) ?: []);
-    $extra = '';
-    // peça do Muse com versão para a TV ("-tv"): a mesma decisão vale para as duas
-    $alvos = [$id];
-    $gemeo = soc_gemeo($id);
-    if (soc_existe_muse($gemeo)) $alvos[] = $gemeo;
-    foreach ($alvos as $alvo) {
-      if ($acao === 'aprovar') { $x = soc_aprovar($alvo, $cont); if ($extra === '') $extra = $x; }
-      if ($acao === 'recusar') soc_recusar($alvo, $motivo, $cont);
-      if ($acao === 'desfazer') soc_desfazer($alvo);
-      grava_aprov($arqAprov, $alvo, $acao, $usuario, $motivo);
-    }
-    if (count($alvos) > 1) $extra .= ' Valeu também para a versão da TV.';
+    $extra = ''; $outro = par_outro($id, $acao, le_aprov($arqAprov));
+    foreach (array_merge([$id], $outro) as $alvo) { if ($acao === 'aprovar') $extra .= soc_aprovar($alvo, $cont);
+    if ($acao === 'recusar') soc_recusar($alvo, $motivo, $cont);
+    if ($acao === 'desfazer') soc_desfazer($alvo);
+    grava_aprov($arqAprov, $alvo, $acao, $usuario, $motivo); } if ($outro && $acao !== 'aprovar') $extra = ' Vale para as redes e para a TV.';
     $msg = ['aprovar'=>'Aprovado. Aparece na TV em até 5 minutos.', 'recusar'=>'Recusado. O motivo foi guardado para o robô e o Muse corrigirem.', 'desfazer'=>'Decisão desfeita. Voltou para a fila.'][$acao] . $extra;
   }
   header('Location: ./?ok=' . urlencode($msg)); exit;
@@ -111,9 +104,37 @@ foreach ($conteudo['pendentes_fixos_saude'] ?? [] as $id) {
   if (isset($FIXOS[$id])) $itens[] = ['id'=>$id, 'tipo'=>'card', 'origem'=>'Card antigo da TV'] + $FIXOS[$id];
   elseif (strpos($id, 'imagens/') === 0) $itens[] = ['id'=>$id, 'tipo'=>'imagem', 'src'=>'../' . $id, 'origem'=>'Imagem da pasta "imagens"'];
 }
-foreach (soc_itens_muse() as $m) $itens[] = $m;
+foreach (soc_itens_muse() as $m) { if (preg_match('/^midia\.php\?d=(entrada|publicar)&n=([a-z0-9-]+)$/', $m['src'], $x)) $m['src'] .= '&v=' . (int)@filemtime(soc_raiz() . ($x[1] === 'entrada' ? '/entrada/' : '/publicar/vertical/') . $x[2] . '.mp4'); $itens[] = $m; }
 $pend = array_values(array_filter($itens, function($i) use ($decididos) { return !in_array($i['id'], $decididos, true); }));
 $feitos = array_values(array_filter($itens, function($i) use ($decididos) { return in_array($i['id'], $decididos, true); }));
+$pend = par_juntar($pend); $feitos = par_juntar($feitos, $aprov['aprovados']); // Ordem: quem publica primeiro fica em cima. Sem data (só TV) vai depois, do mais antigo para o mais novo.
+$inicio = [];
+foreach ($conteudo['aguardando_aprovacao'] ?? [] as $it) if (!empty($it['id']) && !empty($it['de'])) $inicio[$it['id']] = substr($it['de'], 0, 10);
+foreach ($pend as $k => $i) {
+  $nome = strpos($i['id'], 'muse:') === 0 ? substr($i['id'], 5) : (string)($i['social']['nome'] ?? '');
+  $pub = preg_match('/^\d{4}-\d{2}-\d{2}/', $nome, $m) ? $m[0] : ($inicio[$i['id']] ?? '');
+  $criado = preg_match('/\d{4}-\d{2}-\d{2}/', $i['id'], $m) ? $m[0] : '';
+  $redes = strpos($i['id'], 'muse:') === 0 ? empty($i['tv']) : !empty($i['social']);
+  if ($pub === '') $rotulo = $redes ? 'Sem data marcada' : 'Só TV · entra assim que aprovar';
+  else {
+    $dm = substr($pub, 8, 2) . '/' . substr($pub, 5, 2);
+    if ($pub < $hoje) $rotulo = 'Atrasado · era para ' . $dm;
+    else $rotulo = ($redes ? 'Publica ' : 'Entra na TV ') . ($pub === $hoje ? 'hoje' : 'em ' . $dm);
+  }
+  $pend[$k]['rotulo'] = $rotulo;
+  $pend[$k]['atraso'] = $pub !== '' && $pub < $hoje;
+  $pend[$k]['ordem'] = $pub !== '' ? '0' . $pub : '1' . $criado;
+}
+usort($pend, function ($a, $b) { return strcmp($a['ordem'], $b['ordem']); });
+// Já decididos: a decisão mais recente primeiro.
+$quando = [];
+foreach ($aprov['historico'] as $h) if (!empty($h['id']) && !isset($quando[$h['id']])) $quando[$h['id']] = (string)($h['quando'] ?? '');
+usort($feitos, function ($a, $b) use ($quando) { return strcmp($quando[$b['id']] ?? '', $quando[$a['id']] ?? ''); });
+$dia = function ($id) use ($quando) {
+  if (empty($quando[$id])) return '';
+  $d = new DateTime($quando[$id]); $d->setTimezone(new DateTimeZone('America/Sao_Paulo'));
+  return ' · ' . $d->format('d/m H:i');
+};
 ?><!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Aprovação da TV · Odontomari</title>
@@ -122,9 +143,10 @@ $feitos = array_values(array_filter($itens, function($i) use ($decididos) { retu
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:var(--red);color:#fff;padding:18px 16px}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;opacity:.9;font-size:14px}
 main{max-width:640px;margin:0 auto;padding:16px}
-.msg{background:#e8f5ec;color:var(--ok);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-weight:600}
+.msg{background:#e8f5ec;color:var(--ok);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-weight:600;position:sticky;top:56px;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.15)}.msg.alerta{background:#fff4e5;color:#8a4b00;border:2px solid #e0a000}
 .aviso{background:#fff4e5;color:#8a4b00;border-radius:10px;padding:14px;line-height:1.5}
 h2{font-size:16px;margin:22px 0 10px}
+.quando{padding:9px 14px;font-weight:700;font-size:14px;background:#eef4ff;color:#1b4b91}.quando.atraso{background:#fff4e5;color:#8a4b00}
 .item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px}
 .prev{display:grid;grid-template-columns:1fr 30%;min-height:150px}
 .prev .t{padding:14px}.prev .a{background:var(--red)}
@@ -133,25 +155,27 @@ h2{font-size:16px;margin:22px 0 10px}
 .img{display:block;width:100%;height:auto;background:#000}
 .cap{padding:12px 14px 0}.cap h3{margin:8px 0 6px;font-size:18px;line-height:1.2}.cap p{margin:0;color:var(--mute);font-size:14px;line-height:1.4}
 .orig{font-size:12px;color:var(--mute);padding:8px 14px 0}
-.bt{display:block;padding:12px 14px 14px}.bt textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:14px;margin-bottom:10px;resize:vertical}.dois{display:flex;gap:10px}.dois button{flex:1}.leg{margin:10px 14px 0;padding:10px 12px;background:#f6f6f7;border-radius:10px;font-size:13px;line-height:1.45;color:#333}
+.bt{display:block;padding:12px 14px 14px}.bt textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:14px;margin-bottom:10px;resize:vertical}.dois{display:flex;gap:10px}.mic{display:block;width:100%;margin:-2px 0 10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14px}.mic.ouvindo{background:#fde8e8;border-color:#c0392b;color:#c0392b;font-weight:700}textarea.falta{border:2px solid #c0392b!important;background:#fff6f6}.dois button{flex:1}.leg{margin:10px 14px 0;padding:10px 12px;background:#f6f6f7;border-radius:10px;font-size:13px;line-height:1.45;color:#333}
 .bt button{width:100%;padding:13px;border-radius:10px;font-size:16px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink)}
 .bt .sim{background:var(--ok);color:#fff;border-color:var(--ok)}
 .vazio{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mute)}
 .feito{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
 .feito b.s{color:var(--ok)}.feito b.n{color:var(--red)}.feito button{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
-</style></head><body>
+</style><style><?= soc_nav_css() ?></style></head><body>
 <header><h1>Aprovação da TV</h1><p>Odontomari · conteúdo de saúde para a sala de espera</p></header>
+<?= $protegida ? soc_nav('videos') : '' ?>
 <main>
 <?php if (!$protegida): ?>
   <div class="aviso"><b>Página ainda sem senha.</b> Por segurança ela só funciona depois que a pasta <b>tv/aprovar</b> for protegida no cPanel, em "Privacidade de diretórios".</div>
 <?php else: ?>
-  <?php if ($msg): ?><div class="msg"><?= $e($msg) ?></div><?php endif; ?>
+  <?php if ($msg): ?><div class="msg<?= strpos($msg, 'Não recusei') === 0 ? ' alerta' : '' ?>"><?= $e($msg) ?></div><?php endif; ?>
   <h2><?= count($pend) ?> aguardando sua aprovação</h2>
   <?php if (!$pend): ?><div class="vazio">Nada para aprovar agora.</div><?php endif; ?>
   <?php foreach ($pend as $i): ?>
-    <div class="item">
+    <div class="item" id="<?= $e('i-' . $i['id']) ?>">
+      <div class="quando<?= $i['atraso'] ? ' atraso' : '' ?>"><?= $e($i['rotulo']) ?></div>
       <?php if ($i['tipo'] === 'video'): ?>
-        <video class="img" src="<?= $e($i['src']) ?>" controls playsinline preload="metadata"></video>
+        <video class="img" src="<?= $e($i['src']) ?>" controls playsinline preload="none"></video>
         <div class="cap"><span class="tag"><?= $e($i['tag']) ?></span><h3><?= $e($i['titulo']) ?></h3><?php if ($i['texto'] !== ''): ?><p><?= $e($i['texto']) ?></p><?php endif; ?></div>
       <?php elseif ($i['tipo'] === 'imagem'): ?>
         <img class="img" src="<?= $e($i['src']) ?>" alt="">
@@ -159,11 +183,12 @@ h2{font-size:16px;margin:22px 0 10px}
       <?php else: ?>
         <div class="prev"><div class="t"><span class="tag"><?= $e($i['tag']) ?></span><h3><?= $e($i['titulo']) ?></h3><p><?= $e($i['texto']) ?></p></div><div class="a"></div></div>
       <?php endif; ?>
-      <?php if (!empty($i['legenda'])): ?><div class="leg"><b>Legenda que vai para o Instagram e o TikTok:</b><br><?= nl2br($e($i['legenda'])) ?></div><?php endif; ?>
-      <div class="orig"><?= $e($i['origem']) ?><?= !empty($i['social']) ? ' · também vai para as redes' : '' ?></div>
+      <?php if (!empty($i['legenda'])): ?><div class="leg"><b><?= !empty($i['tv']) ? 'Descrição interna (não aparece na tela da TV):' : 'Legenda que vai para o Instagram e o TikTok:' ?></b><br><?= nl2br($e($i['legenda'])) ?></div><?php endif; ?>
+      <?php if (!empty($i['src_tv'])): ?><div class="leg"><a href="<?= $e($i['src_tv']) ?>" target="_blank">Ver versão da TV</a></div><?php endif; ?><div class="orig"><?= $e($i['origem']) ?><?= !empty($i['social']) ? ' · também vai para as redes' : '' ?></div>
       <form method="post" class="bt">
         <input type="hidden" name="tok" value="<?= $e($_SESSION['tok']) ?>"><input type="hidden" name="id" value="<?= $e($i['id']) ?>">
         <textarea name="motivo" rows="2" maxlength="300" placeholder="Motivo da recusa (obrigatório para recusar; o robô e o Muse leem e corrigem)"></textarea>
+        <button type="button" class="mic" hidden>🎤 Falar o motivo</button>
         <div class="dois"><button name="acao" value="recusar">✕ Recusar</button><button name="acao" value="aprovar" class="sim">✓ Aprovar</button></div>
       </form>
     </div>
@@ -171,9 +196,36 @@ h2{font-size:16px;margin:22px 0 10px}
   <?php if ($feitos): ?>
     <h2>Já decididos</h2>
     <?php foreach ($feitos as $i): $ok = in_array($i['id'], $aprov['aprovados'], true); ?>
-      <div class="feito"><span><?= $ok ? '<b class="s">Aprovado</b>' : '<b class="n">Recusado</b>' ?> · <?= $e(($i['tipo'] === 'imagem' && empty($i['titulo'])) ? basename($i['id']) : $i['titulo']) ?></span>
+      <div class="feito"><span><?= $ok ? '<b class="s">Aprovado</b>' : '<b class="n">Recusado</b>' ?> · <?= $e(($i['tipo'] === 'imagem' && empty($i['titulo'])) ? basename($i['id']) : $i['titulo']) ?><small><?= $e($dia($i['id'])) ?></small></span>
         <form method="post"><input type="hidden" name="tok" value="<?= $e($_SESSION['tok']) ?>"><input type="hidden" name="id" value="<?= $e($i['id']) ?>"><input type="hidden" name="acao" value="desfazer"><button>Desfazer</button></form></div>
     <?php endforeach; ?>
   <?php endif; ?>
 <?php endif; ?>
+<script>
+document.querySelectorAll('form.bt').forEach(function(f){
+  var ta=f.querySelector('textarea[name=motivo]'), mic=f.querySelector('.mic');
+  f.addEventListener('submit',function(ev){
+    var b=ev.submitter;
+    if(b && b.value==='recusar' && !ta.value.trim()){
+      ev.preventDefault(); ta.classList.add('falta');
+      ta.placeholder='Escreva ou fale o motivo aqui e toque em Recusar de novo';
+      ta.scrollIntoView({block:'center'}); ta.focus();
+    }
+  });
+  ta.addEventListener('input',function(){ta.classList.remove('falta');});
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR && mic){
+    mic.hidden=false; var rec=null;
+    mic.addEventListener('click',function(){
+      if(rec){rec.stop();return;}
+      rec=new SR(); rec.lang='pt-BR'; rec.interimResults=false; rec.continuous=false;
+      mic.classList.add('ouvindo'); mic.textContent='🎤 Ouvindo… toque para parar';
+      rec.onresult=function(e){var t='';for(var i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;
+        ta.value=(ta.value?ta.value+' ':'')+t.trim(); ta.value=ta.value.slice(0,300); ta.classList.remove('falta');};
+      rec.onend=rec.onerror=function(){rec=null;mic.classList.remove('ouvindo');mic.textContent='🎤 Falar o motivo';};
+      try{rec.start();}catch(x){rec=null;mic.classList.remove('ouvindo');mic.textContent='🎤 Falar o motivo';}
+    });
+  }
+});
+</script>
 </main></body></html>
