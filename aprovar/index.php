@@ -71,10 +71,17 @@ if ($protegida && $_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $cont = ($acao === 'desfazer') ? [] : (json_decode(baixa(CONTEUDO), true) ?: []);
     $extra = '';
-    if ($acao === 'aprovar') $extra = soc_aprovar($id, $cont);
-    if ($acao === 'recusar') soc_recusar($id, $motivo, $cont);
-    if ($acao === 'desfazer') soc_desfazer($id);
-    grava_aprov($arqAprov, $id, $acao, $usuario, $motivo);
+    // peça do Muse com versão para a TV ("-tv"): a mesma decisão vale para as duas
+    $alvos = [$id];
+    $gemeo = soc_gemeo($id);
+    if (soc_existe_muse($gemeo)) $alvos[] = $gemeo;
+    foreach ($alvos as $alvo) {
+      if ($acao === 'aprovar') { $x = soc_aprovar($alvo, $cont); if ($extra === '') $extra = $x; }
+      if ($acao === 'recusar') soc_recusar($alvo, $motivo, $cont);
+      if ($acao === 'desfazer') soc_desfazer($alvo);
+      grava_aprov($arqAprov, $alvo, $acao, $usuario, $motivo);
+    }
+    if (count($alvos) > 1) $extra .= ' Valeu também para a versão da TV.';
     $msg = ['aprovar'=>'Aprovado. Aparece na TV em até 5 minutos.', 'recusar'=>'Recusado. O motivo foi guardado para o robô e o Muse corrigirem.', 'desfazer'=>'Decisão desfeita. Voltou para a fila.'][$acao] . $extra;
   }
   header('Location: ./?ok=' . urlencode($msg)); exit;

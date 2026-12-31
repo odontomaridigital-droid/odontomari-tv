@@ -134,6 +134,19 @@ function soc_recusar($id, $motivo, $conteudo) {
   file_put_contents(soc_raiz() . '/temas.txt', $linha . "\n", FILE_APPEND | LOCK_EX);
 }
 
+/* Par redes + TV do Muse: "muse:NOME" e "muse:NOME-tv" são o mesmo assunto.
+   Uma decisão da Dra. vale para os dois (pedido do Fernando em 31/12/2026). */
+function soc_gemeo($id) {
+  if (strpos($id, 'muse:') !== 0) return '';
+  return substr($id, -3) === '-tv' ? substr($id, 0, -3) : $id . '-tv';
+}
+function soc_existe_muse($id) {
+  if ($id === '' || strpos($id, 'muse:') !== 0) return false;
+  $n = substr($id, 5);
+  if (!soc_nome_valido($n)) return false;
+  return is_file(soc_raiz() . "/entrada/$n.mp4") || isset(soc_mapa_ler()[$id]);
+}
+
 /* Itens do Muse para a lista da tela: os que esperam (entrada) e os já liberados (para poder desfazer). */
 function soc_itens_muse() {
   $r = [];
@@ -152,5 +165,17 @@ function soc_itens_muse() {
     $r[] = ['id' => $id, 'tipo' => 'video', 'src' => "midia.php?d=publicar&n=$n", 'tag' => 'Vídeo do Muse', 'titulo' => $n,
             'texto' => '', 'origem' => 'Criado pelo Muse', 'legenda' => $ler($n, 'publicar/vertical'), 'social' => null];
   }
-  return $r;
+  // junta o par: esconde a versão "-tv" quando existe a versão das redes e avisa que a decisão vale para os dois
+  $ids = array_column($r, 'id');
+  $saida = [];
+  foreach ($r as $it) {
+    $g = soc_gemeo($it['id']);
+    if (substr($it['id'], -3) === '-tv' && in_array($g, $ids, true)) continue;
+    if (substr($it['id'], -3) !== '-tv' && in_array($g, $ids, true)) {
+      $it['tag'] = 'Vídeo do Muse (redes + TV)';
+      $it['texto'] = 'Uma decisão vale para os dois: redes (Instagram, Facebook e TikTok) e a versão deitada da TV.';
+    }
+    $saida[] = $it;
+  }
+  return $saida;
 }
