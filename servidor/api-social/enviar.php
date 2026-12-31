@@ -1,5 +1,6 @@
 <?php
 /* POST /api-social/enviar.php   (multipart/form-data)
+   Nome terminando em -tv = vídeo horizontal 1280x720 para a TV da sala de espera (não vai para as redes).
    Envia um vídeo do Muse para a pasta "entrada", onde espera a aprovação da Dra. Marinalva.
    Campos:  nome    = AAAA-MM-DD-tema-sem-acento  (data = dia da publicação; "-fixo" no fim se a data for fixa)
             video   = arquivo .mp4 vertical 1080x1920
