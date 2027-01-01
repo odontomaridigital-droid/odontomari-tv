@@ -659,6 +659,67 @@
       "texto": "Um dente amarelado com 2026 escrito. O polidor passa, o dente fica branco e brilhando e o número vira 2027. No final: Feliz 2027! Que o ano novo comece com um sorriso bonito.",
       "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@969a48e629797f98e5d89ad56ac2e88929a58171/videos-auto/2026-12-31-saude-feliz-2027.mp4",
       "ate": "2027-01-03"
+    },
+    {
+      "tipo": "video",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "social-2027-01-04-esperar-para-escovar",
+      "tag": "Insta+Face+TikTok",
+      "titulo": "(Instagram Reels + Facebook + TikTok) É bom escovar os dentes logo depois do suco de limão?",
+      "texto": "Vale para Instagram, Facebook e TikTok em 04/01. Uma aprovação vale para todos. O vídeo diz que é mito: melhor beber água e esperar cerca de 30 minutos.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@c5ca431e7e6a0aedb7223a5cf848b261ce85f207/social-posts/2027-01-04-esperar-para-escovar-normal.mp4",
+      "legenda": "Mito ou verdade: é bom escovar os dentes logo depois de tomar suco de limão? 🍋\n\nÉ mito. O ácido deixa o esmalte sensível ao desgaste por um tempo. Beba água e espere cerca de 30 minutos para escovar. Cuide do seu sorriso todos os dias!\n\n#Americana #SaudeBucal #MitoOuVerdade #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nOdontomari · Americana-SP",
+      "social": {
+        "nome": "2027-01-04-esperar-para-escovar",
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@c5ca431e7e6a0aedb7223a5cf848b261ce85f207/social-posts/2027-01-04-esperar-para-escovar-vertical.mp4",
+        "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@c5ca431e7e6a0aedb7223a5cf848b261ce85f207/social-posts/2027-01-04-esperar-para-escovar-normal.mp4"
+      },
+      "ate": "2027-01-25",
+      "de": "2027-01-26"
+    },
+    {
+      "tipo": "video",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "social-2027-01-07-agua-com-fluor",
+      "tag": "Insta+Face+TikTok",
+      "titulo": "(Instagram Reels + Facebook + TikTok) A água tratada também ajuda a prevenir a cárie",
+      "texto": "Vale para Instagram, Facebook e TikTok em 07/01. Uma aprovação vale para todos. O vídeo diz que em muitas cidades a água recebe flúor, mas isso não substitui a escovação.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@c5ca431e7e6a0aedb7223a5cf848b261ce85f207/social-posts/2027-01-07-agua-com-fluor-normal.mp4",
+      "legenda": "Você sabia? A água tratada também ajuda a prevenir a cárie. 💧\n\nEm muitas cidades do Brasil, ela recebe flúor. Mas isso não substitui a escovação com creme dental. Cuide do seu sorriso todos os dias!\n\n#Americana #SaudeBucal #Fluor #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nOdontomari · Americana-SP",
+      "social": {
+        "nome": "2027-01-07-agua-com-fluor",
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@c5ca431e7e6a0aedb7223a5cf848b261ce85f207/social-posts/2027-01-07-agua-com-fluor-vertical.mp4",
+        "normal": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@c5ca431e7e6a0aedb7223a5cf848b261ce85f207/social-posts/2027-01-07-agua-com-fluor-normal.mp4"
+      },
+      "ate": "2027-01-28",
+      "de": "2027-01-29"
+    },
+    {
+      "tipo": "imagem",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "post-2027-01-04-enxaguante-nao-substitui",
+      "tag": "Post Insta + Face",
+      "titulo": "(Post Instagram + Facebook) Enxaguante bucal substitui a escovação?",
+      "texto": "Instagram e Facebook, post no feed em 04/01. Carrossel de 4 imagens. Uma aprovação vale para os dois.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@c5ca431e7e6a0aedb7223a5cf848b261ce85f207/social-posts/2027-01-04-enxaguante-nao-substitui-previa.jpg",
+      "legenda": "Enxaguante bucal substitui a escovação? 🪥\n\nNão substitui, e também não faz o papel do fio dental. Ele pode ser um complemento, quando o dentista indicar. O principal é o cuidado de todos os dias.\n\nSalve para lembrar depois.\n\n#Americana #SaudeBucal #HigieneBucal #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nOdontomari · Americana-SP",
+      "post": {
+        "data": "2027-01-04",
+        "imagens": [
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@c5ca431e7e6a0aedb7223a5cf848b261ce85f207/social-posts/2027-01-04-enxaguante-nao-substitui-1.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@c5ca431e7e6a0aedb7223a5cf848b261ce85f207/social-posts/2027-01-04-enxaguante-nao-substitui-2.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@c5ca431e7e6a0aedb7223a5cf848b261ce85f207/social-posts/2027-01-04-enxaguante-nao-substitui-3.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@c5ca431e7e6a0aedb7223a5cf848b261ce85f207/social-posts/2027-01-04-enxaguante-nao-substitui-4.jpg"
+        ]
+      },
+      "ate": "2027-01-07",
+      "de": "2027-01-08"
     }
   ],
   "aprovados_saude": [],
