@@ -39,7 +39,7 @@ function le_aprov($arq) {
   if (!is_array($j)) $j = [];
   return ['aprovados'=>array_values($j['aprovados'] ?? []), 'recusados'=>array_values($j['recusados'] ?? []), 'historico'=>$j['historico'] ?? []];
 }
-function grava_aprov($arq, $id, $acao, $quem, $motivo = '') {
+function grava_aprov($arq, $id, $acao, $quem, $motivo = '', $junto = '') {
   $f = fopen($arq, 'c+'); if (!$f) return false;
   flock($f, LOCK_EX);
   $j = json_decode(stream_get_contents($f), true); if (!is_array($j)) $j = [];
@@ -50,6 +50,8 @@ function grava_aprov($arq, $id, $acao, $quem, $motivo = '') {
   $h = $j['historico'] ?? [];
   $reg = ['id'=>$id, 'acao'=>$acao, 'quando'=>date('c')];
   if ($acao === 'recusar' && $motivo !== '') $reg['motivo'] = $motivo;   // o robô lê este motivo para corrigir e refazer
+  if ($junto !== '') $reg['junto_com'] = $junto;   // decidida junto com a outra versão do mesmo vídeo (redes/TV)
+  soc_reg_gravar($reg + ['quem'=>$quem], $h);
   array_unshift($h, $reg);
   $novo = ['aprovados'=>$a, 'recusados'=>$r, 'historico'=>array_slice($h, 0, 200)];
   ftruncate($f, 0); rewind($f);
@@ -62,7 +64,7 @@ $e = function($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); };
 if (empty($_SESSION['tok'])) $_SESSION['tok'] = bin2hex(random_bytes(16));
 $msg = '';
 if ($protegida && $_SERVER['REQUEST_METHOD'] === 'POST') {
-  $id = preg_replace('/[^A-Za-z0-9._:\/-]/', '', $_POST['id'] ?? '');
+  $id = preg_replace('/[^A-Za-z0-9._:%\/-]/', '', $_POST['id'] ?? '');
   $acao = $_POST['acao'] ?? '';
   if (hash_equals($_SESSION['tok'], $_POST['tok'] ?? '') && $id !== '' && in_array($acao, ['aprovar','recusar','desfazer'], true)) {
     $motivo = mb_substr(trim(preg_replace('/\s+/u', ' ', (string)($_POST['motivo'] ?? ''))), 0, 300, 'UTF-8');
@@ -74,7 +76,7 @@ if ($protegida && $_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach (array_merge([$id], $outro) as $alvo) { if ($acao === 'aprovar') $extra .= soc_aprovar($alvo, $cont);
     if ($acao === 'recusar') soc_recusar($alvo, $motivo, $cont);
     if ($acao === 'desfazer') soc_desfazer($alvo);
-    grava_aprov($arqAprov, $alvo, $acao, $usuario, $motivo); } if ($outro && $acao !== 'aprovar') $extra = ' Vale para as redes e para a TV.';
+    grava_aprov($arqAprov, $alvo, $acao, $usuario, $motivo, $alvo === $id ? '' : $id); } if ($outro && $acao !== 'aprovar') $extra = ' Vale para as redes e para a TV.';
     $msg = ['aprovar'=>'Aprovado. Aparece na TV em até 5 minutos.', 'recusar'=>'Recusado. O motivo foi guardado para o robô e o Muse corrigirem.', 'desfazer'=>'Decisão desfeita. Voltou para a fila.'][$acao] . $extra;
   }
   header('Location: ./?ok=' . urlencode($msg)); exit;
@@ -104,6 +106,7 @@ foreach ($conteudo['pendentes_fixos_saude'] ?? [] as $id) {
   if (isset($FIXOS[$id])) $itens[] = ['id'=>$id, 'tipo'=>'card', 'origem'=>'Card antigo da TV'] + $FIXOS[$id];
   elseif (strpos($id, 'imagens/') === 0) $itens[] = ['id'=>$id, 'tipo'=>'imagem', 'src'=>'../' . $id, 'origem'=>'Imagem da pasta "imagens"'];
 }
+foreach (soc_videos_pasta() as $v) $itens[] = $v;
 foreach (soc_itens_muse() as $m) { if (preg_match('/^midia\.php\?d=(entrada|publicar)&n=([a-z0-9-]+)$/', $m['src'], $x)) $m['src'] .= '&v=' . (int)@filemtime(soc_raiz() . ($x[1] === 'entrada' ? '/entrada/' : '/publicar/vertical/') . $x[2] . '.mp4'); $itens[] = $m; }
 $pend = array_values(array_filter($itens, function($i) use ($decididos) { return !in_array($i['id'], $decididos, true); }));
 $feitos = array_values(array_filter($itens, function($i) use ($decididos) { return in_array($i['id'], $decididos, true); }));
@@ -127,13 +130,12 @@ foreach ($pend as $k => $i) {
 }
 usort($pend, function ($a, $b) { return strcmp($a['ordem'], $b['ordem']); });
 // Já decididos: a decisão mais recente primeiro.
-$quando = [];
-foreach ($aprov['historico'] as $h) if (!empty($h['id']) && !isset($quando[$h['id']])) $quando[$h['id']] = (string)($h['quando'] ?? '');
+$quando = []; $quem = [];
+foreach (soc_reg_ler($aprov['historico']) as $h) if (!empty($h['id']) && !isset($quando[$h['id']])) { $quando[$h['id']] = (string)($h['quando'] ?? ''); $quem[$h['id']] = (string)($h['quem'] ?? ''); }
 usort($feitos, function ($a, $b) use ($quando) { return strcmp($quando[$b['id']] ?? '', $quando[$a['id']] ?? ''); });
-$dia = function ($id) use ($quando) {
-  if (empty($quando[$id])) return '';
-  $d = new DateTime($quando[$id]); $d->setTimezone(new DateTimeZone('America/Sao_Paulo'));
-  return ' · ' . $d->format('d/m H:i');
+$dia = function ($id) use ($quando, $quem) {
+  $d = soc_data_hora($quando[$id] ?? '');
+  return ($d === '' ? 'Sem data registrada' : 'em ' . $d) . (!empty($quem[$id]) ? ' · usuário ' . $quem[$id] : '');
 };
 ?><!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -160,7 +162,7 @@ h2{font-size:16px;margin:22px 0 10px}
 .bt .sim{background:var(--ok);color:#fff;border-color:var(--ok)}
 .vazio{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mute)}
 .feito{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
-.feito b.s{color:var(--ok)}.feito b.n{color:var(--red)}.feito button{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.feito .dh{display:block;color:var(--mute);margin-top:3px}.feito b.s{color:var(--ok)}.feito b.n{color:var(--red)}.feito button{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
 </style><style><?= soc_nav_css() ?></style></head><body>
 <header><h1>Aprovação da TV</h1><p>Odontomari · conteúdo de saúde para a sala de espera</p></header>
 <?= $protegida ? soc_nav('videos') : '' ?>
@@ -194,9 +196,9 @@ h2{font-size:16px;margin:22px 0 10px}
     </div>
   <?php endforeach; ?>
   <?php if ($feitos): ?>
-    <h2>Já decididos</h2>
+    <h2>Já decididos</h2><p class="orig" style="padding:0 0 8px">A lista completa, com data e hora, está em <a href="historico.php">Histórico</a>.</p>
     <?php foreach ($feitos as $i): $ok = in_array($i['id'], $aprov['aprovados'], true); ?>
-      <div class="feito"><span><?= $ok ? '<b class="s">Aprovado</b>' : '<b class="n">Recusado</b>' ?> · <?= $e(($i['tipo'] === 'imagem' && empty($i['titulo'])) ? basename($i['id']) : $i['titulo']) ?><small><?= $e($dia($i['id'])) ?></small></span>
+      <div class="feito"><span><?= $ok ? '<b class="s">Aprovado</b>' : '<b class="n">Recusado</b>' ?> · <?= $e(($i['tipo'] === 'imagem' && empty($i['titulo'])) ? basename($i['id']) : $i['titulo']) ?><small class="dh"><?= $e($dia($i['id'])) ?></small></span>
         <form method="post"><input type="hidden" name="tok" value="<?= $e($_SESSION['tok']) ?>"><input type="hidden" name="id" value="<?= $e($i['id']) ?>"><input type="hidden" name="acao" value="desfazer"><button>Desfazer</button></form></div>
     <?php endforeach; ?>
   <?php endif; ?>
