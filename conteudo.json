@@ -764,6 +764,24 @@
       },
       "ate": "2027-01-11",
       "de": "2027-01-12"
+    },
+    {
+      "tipo": "video",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "social-2027-01-05-enxaguante-nao-substitui-do-post",
+      "tag": "Insta+Face+TikTok",
+      "titulo": "(Instagram Reels + Facebook + TikTok) Vídeo do post: enxaguante substitui a escovação?",
+      "texto": "Instagram, Facebook e TikTok em 05/01, às 17h. Uma aprovação vale para todos. É o segundo vídeo do dia, feito do post de 04/01. Ideia do Fernando: aproveitar o assunto do dia anterior.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4c76896686e5dcfe20c8f3768ff8437a91857af3/social-posts/2027-01-05-enxaguante-nao-substitui-do-post-vertical.mp4",
+      "legenda": "Enxaguante bucal substitui a escovação? 🪥\n\nNão. Quem remove a placa dos dentes é a escova, com creme dental. Entre os dentes, é o fio dental. O enxaguante pode ajudar, quando o dentista indicar.\n\nO principal é o cuidado de todo dia.\n\n#Americana #SaudeBucal #HigieneBucal #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nOdontomari · Americana-SP",
+      "social": {
+        "nome": "2027-01-05-enxaguante-nao-substitui-do-post",
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4c76896686e5dcfe20c8f3768ff8437a91857af3/social-posts/2027-01-05-enxaguante-nao-substitui-do-post-vertical.mp4"
+      },
+      "ate": "2027-01-26",
+      "de": "2027-01-27"
     }
   ],
   "aprovados_saude": [],
