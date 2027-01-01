@@ -220,11 +220,59 @@ function soc_itens_muse() {
 
 /* Barra de navegação das páginas de aprovação (vídeos, comentários, resultados). */
 function soc_nav_css() {
-  return '.nav{display:flex;gap:6px;background:#8f0e15;padding:8px 10px;position:sticky;top:0;z-index:9}.nav a{flex:1;text-align:center;color:#fff;text-decoration:none;padding:9px 4px;border-radius:8px;font-size:14px;font-weight:600;background:rgba(255,255,255,.12)}.nav a.on{background:#fff;color:#b8121b}.nav b{background:#ffd34d;color:#5a3d00;border-radius:10px;padding:0 6px;margin-left:4px;font-size:12px}';
+  return '.nav{display:flex;flex-wrap:wrap;gap:6px;background:#8f0e15;padding:8px 10px;position:sticky;top:0;z-index:9}.nav a{flex:1 1 auto;text-align:center;color:#fff;text-decoration:none;padding:9px 4px;border-radius:8px;font-size:14px;font-weight:600;background:rgba(255,255,255,.12)}.nav a.on{background:#fff;color:#b8121b}.nav b{background:#ffd34d;color:#5a3d00;border-radius:10px;padding:0 6px;margin-left:4px;font-size:12px}';
 }
 function soc_nav($ativa) {
   $n = count(glob(soc_raiz() . '/comentarios/pendentes/*.json') ?: []);
   $a = function ($k, $href, $txt) use ($ativa) { return '<a href="' . $href . '"' . ($ativa === $k ? ' class="on"' : '') . '>' . $txt . '</a>'; };
-  return '<nav class="nav">' . $a('videos', './', 'Vídeos') . $a('comentarios', 'comentarios.php', 'Comentários' . ($n ? '<b>' . $n . '</b>' : '')) . $a('resultados', 'resultados.php', 'Resultados') . $a('sugestoes', 'sugestoes.php', 'Sugestões') . '</nav>';
+  return '<nav class="nav">' . $a('videos', './', 'Vídeos') . $a('comentarios', 'comentarios.php', 'Comentários' . ($n ? '<b>' . $n . '</b>' : '')) . $a('resultados', 'resultados.php', 'Resultados') . $a('sugestoes', 'sugestoes.php', 'Sugestões') . $a('historico', 'historico.php', 'Histórico') . '</nav>';
 }
 function soc_plat($p) { return $p === 'tiktok' ? 'TikTok' : ($p === 'instagram' ? 'Instagram' : ($p === 'facebook' ? 'Facebook' : (string)$p)); }
+
+/* Registro completo das decisões: o que foi decidido, quando e com qual usuário.
+   Fica em social/ (fechada para a internet), porque o aprovacoes.json é público: o usuário nunca vai para lá.
+   O aprovacoes.json guarda só as 200 últimas; este guarda todas. */
+function soc_reg_arq() { return soc_raiz() . '/registro-decisoes.json'; }
+function soc_reg_ler($publico) {
+  $j = is_file(soc_reg_arq()) ? json_decode((string)file_get_contents(soc_reg_arq()), true) : null;
+  return soc_reg_juntar(is_array($j) ? $j : [], $publico);
+}
+/* Junta o registro com o histórico público (decisões de antes do registro), sem repetir. Mais recente primeiro. */
+function soc_reg_juntar($reg, $publico) {
+  $tem = [];
+  foreach ($reg as $h) $tem[($h['id'] ?? '') . '|' . ($h['quando'] ?? '') . '|' . ($h['acao'] ?? '')] = true;
+  foreach ($publico as $h) {
+    $k = ($h['id'] ?? '') . '|' . ($h['quando'] ?? '') . '|' . ($h['acao'] ?? '');
+    if (!empty($h['id']) && !isset($tem[$k])) { $reg[] = $h; $tem[$k] = true; }
+  }
+  usort($reg, function ($a, $b) { return strtotime($b['quando'] ?? '') <=> strtotime($a['quando'] ?? ''); });
+  return $reg;
+}
+function soc_reg_gravar($novo, $publico) {
+  soc_dirs();
+  $f = fopen(soc_reg_arq(), 'c+'); if (!$f) return;
+  flock($f, LOCK_EX);
+  $j = json_decode(stream_get_contents($f), true);
+  $j = soc_reg_juntar(array_merge([$novo], is_array($j) ? $j : []), $publico);
+  $t = json_encode($j, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+  if ($t !== false) { ftruncate($f, 0); rewind($f); fwrite($f, $t); }
+  fflush($f); flock($f, LOCK_UN); fclose($f);
+}
+function soc_data_hora($q) {
+  if (empty($q)) return '';
+  try { $d = new DateTime($q); } catch (Exception $x) { return ''; }
+  $d->setTimezone(new DateTimeZone('America/Sao_Paulo'));
+  return $d->format('d/m/Y') . ' às ' . $d->format('H:i');
+}
+/* Vídeos da pasta tv/videos (colocados direto pelo cPanel): também precisam de aprovação para a TV mostrar. */
+function soc_videos_pasta() {
+  $r = [];
+  foreach (glob(dirname(__DIR__) . '/videos/*') ?: [] as $f) {
+    if (!is_file($f) || !in_array(strtolower(pathinfo($f, PATHINFO_EXTENSION)), ['mp4', 'webm'], true)) continue;
+    $id = 'videos/' . rawurlencode(basename($f));
+    $t = ucfirst(str_replace(['-', '_'], ' ', preg_replace('/^\d+[-_ ]*/', '', pathinfo($f, PATHINFO_FILENAME))));
+    $r[] = ['id' => $id, 'tipo' => 'video', 'src' => '../' . $id, 'tag' => 'Vai para: TV', 'titulo' => '(TV) ' . $t, 'texto' => '',
+            'origem' => 'Vídeo antigo da TV, colocado na pasta "videos"', 'legenda' => '', 'social' => null];
+  }
+  return $r;
+}

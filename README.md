@@ -29,3 +29,8 @@ O `index.html`, o `sw.js` e o `.htaccess` daqui são cópias dos que estão no c
 3. Baixar cada mp3 no navegador e subir para `tv/musicas/` (UAPI Fileman/upload_files), com nome
    `titulo-autor.mp3` (minúsculas, sem acento).
 4. Apagar as 6 músicas mais antigas da pasta (ficam sempre 12) e conferir na TV que a playlist toca e troca.
+
+## Quem aprovou e quando
+- Página **Histórico** (`tv.odontomari.com.br/aprovar/historico.php`): data e hora de cada decisão e o que está na TV e nas redes sem aprovação registrada.
+- O registro completo, com o usuário, fica em `social/registro-decisoes.json` no servidor (não abre pela internet). O `aprovacoes.json` é público e nunca leva o usuário.
+- Vídeos da pasta `videos` do cPanel também entram na fila e só aparecem na TV depois de aprovados.

@@ -444,6 +444,8 @@ const init = async () => {
   // As imagens da pasta "imagens" são todas de saúde: só aparecem se aprovadas pelo nome do arquivo.
   const base = CONFIG.playlist.filter(it => !it.saude || aprovados.has(it.id)).concat(extras);
   midia = midia.filter(m => !String(m.src).startsWith('imagens/') || aprovados.has(decodeURIComponent(m.src)));
+  // Vídeos da pasta "videos" também: só aparecem depois de aprovados na página de aprovação.
+  midia = midia.filter(m => !String(m.src).startsWith('videos/') || aprovados.has(m.src));
   // intercala: 2 itens da playlist, 1 vídeo/imagem
   let m = 0;
   base.forEach((it, i) => { plan.push(it); if (i % 2 === 1 && m < midia.length) plan.push(midia[m++]); });
