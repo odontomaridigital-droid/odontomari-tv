@@ -720,6 +720,50 @@
       },
       "ate": "2027-01-07",
       "de": "2027-01-08"
+    },
+    {
+      "tipo": "imagem",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "post-2027-01-06-dente-nao-e-ferramenta",
+      "tag": "Post Insta + Face",
+      "titulo": "(Post Instagram + Facebook) Seu dente não é tesoura",
+      "texto": "Instagram e Facebook, post no feed em 06/01. Imagem única. Uma aprovação vale para os dois.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f3310169ee9e8ced5648682ec7d8402fe3591524/social-posts/2027-01-06-dente-nao-e-ferramenta-previa.jpg",
+      "legenda": "Quem nunca abriu um pacote com os dentes? ✂️\n\nParece prático, mas o dente pode lascar ou trincar. Dente é para mastigar, falar e sorrir. Para o resto, tem a tesoura.\n\nMarque aquele amigo que faz isso.\n\n#Americana #SaudeBucal #CuidadoComOsDentes #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nOdontomari · Americana-SP",
+      "post": {
+        "data": "2027-01-06",
+        "imagens": [
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f3310169ee9e8ced5648682ec7d8402fe3591524/social-posts/2027-01-06-dente-nao-e-ferramenta-1.jpg"
+        ]
+      },
+      "ate": "2027-01-09",
+      "de": "2027-01-10"
+    },
+    {
+      "tipo": "imagem",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "post-2027-01-08-implante-nao-tem-carie",
+      "tag": "Post Insta + Face",
+      "titulo": "(Post Instagram + Facebook) Implante não tem cárie. Então não precisa de cuidado?",
+      "texto": "Instagram e Facebook, post no feed em 08/01. Carrossel de 5 imagens. Uma aprovação vale para os dois.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f3310169ee9e8ced5648682ec7d8402fe3591524/social-posts/2027-01-08-implante-nao-tem-carie-previa.jpg",
+      "legenda": "Implante não tem cárie. Mas precisa de cuidado, sim. 🦷\n\nQuando a placa de bactérias se acumula, a gengiva em volta do implante pode inflamar. Por isso a limpeza é de todo dia, e a avaliação do dentista faz parte do cuidado.\n\nSalve para lembrar depois.\n\n#Americana #SaudeBucal #ImplanteDentario #HigieneBucal #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nOdontomari · Americana-SP",
+      "post": {
+        "data": "2027-01-08",
+        "imagens": [
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f3310169ee9e8ced5648682ec7d8402fe3591524/social-posts/2027-01-08-implante-nao-tem-carie-1.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f3310169ee9e8ced5648682ec7d8402fe3591524/social-posts/2027-01-08-implante-nao-tem-carie-2.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f3310169ee9e8ced5648682ec7d8402fe3591524/social-posts/2027-01-08-implante-nao-tem-carie-3.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f3310169ee9e8ced5648682ec7d8402fe3591524/social-posts/2027-01-08-implante-nao-tem-carie-4.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@f3310169ee9e8ced5648682ec7d8402fe3591524/social-posts/2027-01-08-implante-nao-tem-carie-5.jpg"
+        ]
+      },
+      "ate": "2027-01-11",
+      "de": "2027-01-12"
     }
   ],
   "aprovados_saude": [],
