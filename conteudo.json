@@ -782,6 +782,121 @@
       },
       "ate": "2027-01-26",
       "de": "2027-01-27"
+    },
+    {
+      "tipo": "video",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "social-2027-01-06-dois-minutos-de-escovacao",
+      "tag": "Insta+Face+TikTok",
+      "titulo": "(Instagram Reels + Facebook + TikTok) Quanto tempo você escova os dentes?",
+      "texto": "Instagram, Facebook e TikTok em 06/01. Uma aprovação vale para todos. Explica que o recomendado são 2 minutos, divididos pelas 4 partes da boca. Ideia dos agentes: veio das orientações de saúde sobre escovação e foi escolhida porque é simples de fazer no mesmo dia.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4adb2444e67cdce19c5dac7599f6633341cbd576/social-posts/2027-01-06-dois-minutos-de-escovacao-vertical.mp4",
+      "legenda": "Você sabe quanto tempo leva a sua escovação? ⏱️\n\nO recomendado são 2 minutos. Uma dica é dividir a boca em 4 partes e ficar uns 30 segundos em cada uma, com escova macia e sem força.\n\nConte nos comentários: você chega aos 2 minutos?\n\n#Americana #SaudeBucal #Escovacao #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nOdontomari · Americana-SP",
+      "social": {
+        "nome": "2027-01-06-dois-minutos-de-escovacao",
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4adb2444e67cdce19c5dac7599f6633341cbd576/social-posts/2027-01-06-dois-minutos-de-escovacao-vertical.mp4"
+      },
+      "ate": "2027-01-27",
+      "de": "2027-01-28"
+    },
+    {
+      "tipo": "video",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "social-2027-01-08-crianca-escova-sozinha",
+      "tag": "Insta+Face+TikTok",
+      "titulo": "(Instagram Reels + Facebook + TikTok) Seu filho já escova os dentes sozinho?",
+      "texto": "Instagram, Facebook e TikTok em 08/01. Uma aprovação vale para todos. Explica que, até uns 7 anos, a criança ainda precisa de ajuda na escovação. Ideia dos agentes: veio das dúvidas de pais em sites de saúde e foi escolhida porque janeiro é mês de férias, com as crianças em casa.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4adb2444e67cdce19c5dac7599f6633341cbd576/social-posts/2027-01-08-crianca-escova-sozinha-vertical.mp4",
+      "legenda": "Seu filho já quer escovar os dentes sozinho? 👧🪥\n\nDeixe ele começar e termine você. Até uns 7 anos, a criança ainda precisa de ajuda para alcançar todos os cantinhos. Depois disso, olhar de perto continua ajudando.\n\nMande para quem tem criança em casa.\n\n#Americana #SaudeBucal #Criancas #Ferias\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nOdontomari · Americana-SP",
+      "social": {
+        "nome": "2027-01-08-crianca-escova-sozinha",
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4adb2444e67cdce19c5dac7599f6633341cbd576/social-posts/2027-01-08-crianca-escova-sozinha-vertical.mp4"
+      },
+      "ate": "2027-01-29",
+      "de": "2027-01-30"
+    },
+    {
+      "tipo": "video",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "social-2027-01-06-mau-halito-estomago-do-post",
+      "tag": "Insta+Face+TikTok",
+      "titulo": "(Instagram Reels + Facebook + TikTok) Vídeo do post: mau hálito vem do estômago?",
+      "texto": "Instagram, Facebook e TikTok em 06/01, às 17h. Uma aprovação vale para todos. É o segundo vídeo do dia, feito do post de 05/01. Ideia do Fernando: aproveitar o assunto do dia anterior.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4adb2444e67cdce19c5dac7599f6633341cbd576/social-posts/2027-01-06-mau-halito-estomago-do-post-vertical.mp4",
+      "legenda": "Mau hálito vem do estômago? Na maioria das vezes, não.\n\nEle costuma começar na própria boca: na língua, entre os dentes, na gengiva inflamada ou quando falta saliva.\n\nVocê também achava que era do estômago?\n\n#Americana #SaudeBucal #MauHalito #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nOdontomari · Americana-SP",
+      "social": {
+        "nome": "2027-01-06-mau-halito-estomago-do-post",
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4adb2444e67cdce19c5dac7599f6633341cbd576/social-posts/2027-01-06-mau-halito-estomago-do-post-vertical.mp4"
+      },
+      "ate": "2027-01-27",
+      "de": "2027-01-28"
+    },
+    {
+      "tipo": "video",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "social-2027-01-07-dente-nao-e-ferramenta-do-post",
+      "tag": "Insta+Face+TikTok",
+      "titulo": "(Instagram Reels + Facebook + TikTok) Vídeo do post: seu dente não é tesoura",
+      "texto": "Instagram, Facebook e TikTok em 07/01, às 17h. Uma aprovação vale para todos. É o segundo vídeo do dia, feito do post de 06/01. Ideia do Fernando: aproveitar o assunto do dia anterior.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4adb2444e67cdce19c5dac7599f6633341cbd576/social-posts/2027-01-07-dente-nao-e-ferramenta-do-post-vertical.mp4",
+      "legenda": "Abrir pacote com os dentes parece prático, mas o dente pode lascar ou trincar. ✂️\n\nDente é para mastigar, falar e sorrir. Para o resto, tem a tesoura.\n\nQuem da sua casa faz isso?\n\n#Americana #SaudeBucal #CuidadoComOsDentes #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nOdontomari · Americana-SP",
+      "social": {
+        "nome": "2027-01-07-dente-nao-e-ferramenta-do-post",
+        "vertical": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4adb2444e67cdce19c5dac7599f6633341cbd576/social-posts/2027-01-07-dente-nao-e-ferramenta-do-post-vertical.mp4"
+      },
+      "ate": "2027-01-28",
+      "de": "2027-01-29"
+    },
+    {
+      "tipo": "imagem",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "post-2027-01-05-mau-halito-estomago",
+      "tag": "Post Insta + Face",
+      "titulo": "(Post Instagram + Facebook) Mau hálito vem do estômago?",
+      "texto": "Instagram e Facebook, post no feed em 05/01. Carrossel de 4 imagens. Uma aprovação vale para os dois. Ideia dos agentes: veio das dúvidas mais repetidas em sites de saúde e foi escolhida porque muita gente acredita que a causa é o estômago.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4adb2444e67cdce19c5dac7599f6633341cbd576/social-posts/2027-01-05-mau-halito-estomago-previa.jpg",
+      "legenda": "Mau hálito vem do estômago? Na maioria das vezes, não.\n\nEle costuma começar na própria boca: na língua, entre os dentes, na gengiva inflamada ou quando falta saliva.\n\nEscovar os dentes e a língua, passar o fio dental e beber água ajudam todo dia. Se ele não vai embora, vale descobrir a causa.\n\nSalve para lembrar depois.\n\n#Americana #SaudeBucal #MauHalito #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nOdontomari · Americana-SP",
+      "post": {
+        "data": "2027-01-05",
+        "imagens": [
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4adb2444e67cdce19c5dac7599f6633341cbd576/social-posts/2027-01-05-mau-halito-estomago-1.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4adb2444e67cdce19c5dac7599f6633341cbd576/social-posts/2027-01-05-mau-halito-estomago-2.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4adb2444e67cdce19c5dac7599f6633341cbd576/social-posts/2027-01-05-mau-halito-estomago-3.jpg",
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4adb2444e67cdce19c5dac7599f6633341cbd576/social-posts/2027-01-05-mau-halito-estomago-4.jpg"
+        ]
+      },
+      "ate": "2027-01-08",
+      "de": "2027-01-09"
+    },
+    {
+      "tipo": "imagem",
+      "origem": "clinica",
+      "saude": true,
+      "aprovado": false,
+      "id": "post-2027-01-07-dentes-encostados",
+      "tag": "Post Insta + Face",
+      "titulo": "(Post Instagram + Facebook) Seus dentes estão encostados agora?",
+      "texto": "Instagram e Facebook, post no feed em 07/01. Imagem única. Uma aprovação vale para os dois. Ideia dos agentes: veio de conteúdos sobre o hábito de apertar os dentes e foi escolhida porque a pessoa confere na hora.",
+      "src": "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4adb2444e67cdce19c5dac7599f6633341cbd576/social-posts/2027-01-07-dentes-encostados-previa.jpg",
+      "legenda": "Repare agora: seus dentes estão encostados? 👀\n\nDurante o dia, o ideal é que eles fiquem separados. O contato acontece quando você come ou fala. Muita gente aperta os dentes sem perceber, no trânsito, no computador ou no celular.\n\nPercebeu? Solte o maxilar e relaxe.\n\nConte nos comentários: estavam encostados?\n\n#Americana #SaudeBucal #Bruxismo #DicaDeSaude\n\nDra. Marinalva Cordeiro · CRO-SP 108.613\nOdontomari · Americana-SP",
+      "post": {
+        "data": "2027-01-07",
+        "imagens": [
+          "https://cdn.jsdelivr.net/gh/odontomaridigital-droid/odontomari-tv@4adb2444e67cdce19c5dac7599f6633341cbd576/social-posts/2027-01-07-dentes-encostados-1.jpg"
+        ]
+      },
+      "ate": "2027-01-10",
+      "de": "2027-01-11"
     }
   ],
   "aprovados_saude": [],
